@@ -1,0 +1,18 @@
+{
+  "id":"study-planner","title":"Mini-project: a small evening plan","minutes":10,"project":"Evening planner",
+  "theory":"Let's connect input, decisions, loops, and output in a useful little program. The planner spends five minutes per complete session and reports what's left.\n\nSketch the steps first: read a budget; reject a negative value; repeatedly spend five minutes; display the count and remainder. Initialize every counter before using it.\n\nA small project is a good place to practice boundaries. Exactly five minutes should fit one session. Four should fit none. Empty input should terminate rather than repeatedly retrying forever.",
+  "examples":[
+    {"code":"#include <stdio.h>\nint main(void) {\n    int budget = 12, sessions = 0;\n    while (budget >= 5) {\n        budget -= 5;\n        ++sessions;\n    }\n    printf(\"%d sessions, %d spare\\n\", sessions, budget);\n    return 0;\n}\n","output":"2 sessions, 2 spare\n","annotation":"Each iteration consumes one complete session and preserves the remaining budget."},
+    {"code":"#include <stdio.h>\nint main(void) {\n    int sessions = 0;\n    if (sessions == 0) puts(\"Rest is welcome.\");\n    return 0;\n}\n","output":"Rest is welcome.\n","annotation":"The planner can encourage rest when a session doesn't fit."}
+  ],
+  "mistakes":"Use >= 5 so exactly five minutes counts. Reject negative input before the loop instead of displaying a negative remainder.",
+  "exercise":{
+    "task":"Read a small integer budget. Print Invalid budget. and stop if it is negative. Otherwise use a while loop to spend five minutes per session. Print Sessions: N and Remaining: M. If N is zero, also print Rest is welcome.",
+    "starter":"#include <stdio.h>\nint main(void) {\n    int budget = 0, sessions = 0;\n    if (scanf(\"%d\", &budget) != 1) return 0;\n    /* Validate, plan, and display the result. */\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\nint main(void) {\n    int budget = 0, sessions = 0;\n    if (scanf(\"%d\", &budget) != 1) return 0;\n    if (budget < 0) {\n        puts(\"Invalid budget.\");\n        return 0;\n    }\n    while (budget >= 5) {\n        budget -= 5;\n        ++sessions;\n    }\n    printf(\"Sessions: %d\\nRemaining: %d\\n\", sessions, budget);\n    if (sessions == 0) puts(\"Rest is welcome.\");\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"\\bwhile\\s*\\(","description":"a while loop"}],
+    "tests":[{"stdin":"12\n","stdout":"Sessions: 2\nRemaining: 2\n"},{"stdin":"5\n","stdout":"Sessions: 1\nRemaining: 0\n"},{"stdin":"4\n","stdout":"Sessions: 0\nRemaining: 4\nRest is welcome.\n"},{"stdin":"0\n","stdout":"Sessions: 0\nRemaining: 0\nRest is welcome.\n"},{"stdin":"-2\n","stdout":"Invalid budget.\n"}],
+    "hints":["Handle a negative budget as an early exit, then perform the regular planning loop.","Each iteration subtracts five from budget and adds one to sessions.","After printing both counts, use if (sessions == 0) for the final rest message."],
+    "why":"Your planner has a clear validation step, a bounded calculation, and helpful output. The same pattern will support commands in your final terminal app."
+  }
+}

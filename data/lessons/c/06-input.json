@@ -1,0 +1,18 @@
+{
+  "id":"input","title":"Read a value carefully","minutes":7,
+  "theory":"scanf can read formatted input. For an int, use scanf(\"%d\", &minutes). The & supplies the address where scanf should store the result. We'll explore addresses properly in the memory level.\n\nCheck scanf's return value: it reports how many conversions succeeded. Our starter already handles a failed conversion with an if statement; conditions are the next topic. Never use a value that wasn't read successfully.\n\n%d expects an int address; %lf expects a double address. For truly untrusted numeric text, scanf alone isn't enough to handle every out-of-range value safely. Later we'll use a line plus strtol. Inputs for this exercise are ordinary small integers or non-numeric words.",
+  "examples":[
+    {"code":"#include <stdio.h>\nint main(void) {\n    int minutes = 12;\n    printf(\"You entered %d minutes.\\n\", minutes);\n    return 0;\n}\n","output":"You entered 12 minutes.\n","annotation":"This runnable example supplies a value directly; the exercise reads it from Luar's test input instead."},
+    {"code":"#include <stdio.h>\nint main(void) {\n    int successful_conversions = 1;\n    printf(\"Read values: %d\\n\", successful_conversions);\n    return 0;\n}\n","output":"Read values: 1\n","annotation":"A successful single integer conversion is reported as 1, not as the entered number."}
+  ],
+  "mistakes":"scanf(\"%d\", minutes) is missing &: it doesn't provide a valid destination address. Don't add prompts in this exercise because prompts also count as output.",
+  "exercise":{
+    "task":"Complete the starter's scanf call so it reads into minutes. For valid input, print Full lessons: N where each lesson lasts 5 minutes. Leave the existing invalid-input message unchanged. Tests supply integers from 0 to 1000, or a word.",
+    "starter":"#include <stdio.h>\nint main(void) {\n    int minutes = 0;\n    /* Replace the 0 below with the result of reading one integer. */\n    int read_count = 0;\n    if (read_count != 1) {\n        puts(\"Please enter a whole number.\");\n        return 0;\n    }\n    /* Display the number of full five-minute lessons. */\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\nint main(void) {\n    int minutes = 0;\n    int read_count = scanf(\"%d\", &minutes);\n    if (read_count != 1) {\n        puts(\"Please enter a whole number.\");\n        return 0;\n    }\n    printf(\"Full lessons: %d\\n\", minutes / 5);\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"\\bscanf\\s*\\([^;]*&\\s*minutes","description":"scanf() with the address of minutes"}],
+    "tests":[{"stdin":"23\n","stdout":"Full lessons: 4\n"},{"stdin":"0\n","stdout":"Full lessons: 0\n"},{"stdin":"15\n","stdout":"Full lessons: 3\n"},{"stdin":"moon\n","stdout":"Please enter a whole number.\n"}],
+    "hints":["scanf returns a status and also writes to the variable whose address you pass.","Set read_count = scanf(\"%d\", &minutes).","After the existing if block, print minutes / 5 using a %d placeholder."],
+    "why":"You check that input succeeded before using it. Passing &minutes gives scanf a real destination, while integer division counts only complete lessons."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id":"numbers","title":"Let Python do the arithmetic","minutes":5,
+  "theory":"Python can calculate with numbers. Whole numbers such as 7 are integers; numbers with a decimal point such as 2.5 are floats.\n\nUse + to add, - to subtract, * to multiply, and / to divide. Division with / produces a float, even if the answer is a whole number. Use // for floor division and % for the remainder. Parentheses choose which calculation happens first.\n\nNumbers don't need quotes. \"2\" is text, while 2 is a number. Store calculations in variables when that makes your instructions easier to read.",
+  "examples":[
+    {"code":"print(3 + 4)\nprint(6 * 2)","output":"7\n12\n","annotation":"The expression is calculated before print() displays the result."},
+    {"code":"print(9 / 2)\nprint(9 // 2)\nprint(9 % 2)","output":"4.5\n4\n1\n","annotation":"Division, floor division, and remainder answer three different questions."}
+  ],
+  "mistakes":"Multiplication uses *, not the letter x. Write 2.5, not 2,5. Parentheses help avoid surprises: (2 + 3) * 4 is different from 2 + 3 * 4.",
+  "exercise":{
+    "task":"You have 18 minutes tonight and want to study for 3 minutes per lesson. Set minutes = 18 and per_lesson = 3. Calculate a variable named lessons using //, and a variable named remaining using %. Print lessons then remaining.",
+    "starter":"minutes = 18\nper_lesson = 3\n# Calculate lessons and remaining, then print them.\n",
+    "solution":"minutes = 18\nper_lesson = 3\nlessons = minutes // per_lesson\nremaining = minutes % per_lesson\nprint(lessons)\nprint(remaining)",
+    "rules":[{"type":"ast","node":"FloorDiv","description":"floor division (//)"},{"type":"ast","node":"Mod","description":"the remainder operator (%)"}],
+    "tests":[{"assertions":"assert learner.lessons == 6\nassert learner.remaining == 0","stdout":"6\n0\n"}],
+    "hints":["The quotient tells you how many full lessons fit. The remainder tells you what's left.","Use minutes // per_lesson for full lessons, and minutes % per_lesson for spare minutes.","Assign lessons = minutes // per_lesson and remaining = minutes % per_lesson, then print those variables in order."],
+    "why":"Floor division counts complete groups of three minutes. The remainder is zero because eighteen divides evenly into those groups."
+  }
+}

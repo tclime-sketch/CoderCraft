@@ -1,0 +1,18 @@
+{
+  "id":"hello","title":"Hello from a compiled world","minutes":5,
+  "theory":"C source code is text, but your computer doesn't run that text directly. A compiler translates it into an executable. Luar uses GCC locally, then runs the result in a temporary folder. If GCC isn't installed, you'll see a setup guide; you can still read every lesson.\n\n#include <stdio.h> declares the standard input/output tools. int main(void) is where a C program begins. Braces group its statements, semicolons finish most statements, and return 0 signals successful completion.\n\nputs(\"Hello\") displays text followed by a newline. Text uses double quotes. We'll keep the surrounding program small so you can focus on one discovery at a time.",
+  "examples":[
+    {"code":"#include <stdio.h>\nint main(void) {\n    puts(\"Hello, moon!\");\n    return 0;\n}\n","output":"Hello, moon!\n","annotation":"The compiler builds the program; main runs and puts displays one line."},
+    {"code":"#include <stdio.h>\nint main(void) {\n    puts(\"Read\");\n    puts(\"Try\");\n    return 0;\n}\n","output":"Read\nTry\n","annotation":"Statements run in order. Each puts call finishes with a newline."}
+  ],
+  "mistakes":"A missing semicolon is common and fixable. Use double quotes for text. Compiler diagnostics refer to source lines; they are clues, not a judgment.",
+  "exercise":{
+    "task":"Inside main, use two puts calls to display Hello, moon! then I am learning C. on separate lines. Preserve the include, braces, and return 0.",
+    "starter":"#include <stdio.h>\nint main(void) {\n    /* Display your two messages here. */\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\nint main(void) {\n    puts(\"Hello, moon!\");\n    puts(\"I am learning C.\");\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"\\bputs\\s*\\(","description":"a puts() call"}],
+    "tests":[{"stdout":"Hello, moon!\nI am learning C.\n"}],
+    "hints":["Keep the starter's structure and add statements inside its braces.","A line of output can be written as puts(\"your text\");.","Write puts(\"Hello, moon!\"); and then a similar call for the second message."],
+    "why":"Your source was compiled into a local executable. main calls puts twice in order, and each call supplies its own newline."
+  }
+}

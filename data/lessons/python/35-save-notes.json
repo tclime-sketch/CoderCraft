@@ -1,0 +1,19 @@
+{
+  "id":"save-notes","title":"Moon Notes · remember tomorrow","minutes":10,"project":"Moon Notes · 5 / 6",
+  "theory":"Persistence joins the JSON and file lessons. A notes app should load its list when it opens and save it after changes.\n\nFor safer saves, write complete JSON to a neighboring temporary file, then replace the old file. A failed write is less likely to leave a half-written main file. This is an atomic replacement, not a backup or a guarantee against every hardware failure.\n\nKeep file functions separate from Tkinter. A callback can catch OSError and display a friendly message, while tests can call the same helpers in an isolated temporary directory.",
+  "examples":[
+    {"code":"import json\nnotes = [\"Ler\", \"Criar\"]\nprint(json.dumps(notes, ensure_ascii=False))","output":"[\"Ler\", \"Criar\"]\n","annotation":"JSON preserves the list structure, not just a display string."},
+    {"code":"from pathlib import Path\npath = Path(\"notes.json\")\nprint(path.with_suffix(path.suffix + \".tmp\").name)","output":"notes.json.tmp\n","annotation":"A neighboring temporary file can be replaced into the final path after a complete write."}
+  ],
+  "mistakes":"Don't save to the installed app directory; an AppImage is read-only. Let the caller supply a writable data path. Don't silently swallow permission errors.",
+  "exercise":{
+    "mode":"console",
+    "task":"Implement save_notes(path, notes) using UTF-8 JSON with ensure_ascii=False. Create parent folders if needed. Write to path.with_suffix(path.suffix + \".tmp\"), then replace the target. Implement load_notes(path) returning a list of strings, or [] for missing/malformed/wrong-shaped JSON. Leave unrelated OS errors visible.",
+    "starter":"import json\nfrom pathlib import Path\n\ndef save_notes(path, notes):\n    pass\n\ndef load_notes(path):\n    pass\n",
+    "solution":"import json\nfrom pathlib import Path\n\ndef save_notes(path, notes):\n    path = Path(path)\n    path.parent.mkdir(parents=True, exist_ok=True)\n    temporary = path.with_suffix(path.suffix + \".tmp\")\n    temporary.write_text(json.dumps(notes, ensure_ascii=False, indent=2), encoding=\"utf-8\")\n    temporary.replace(path)\n\ndef load_notes(path):\n    try:\n        value = json.loads(Path(path).read_text(encoding=\"utf-8\"))\n    except (FileNotFoundError, json.JSONDecodeError):\n        return []\n    if isinstance(value, list) and all(isinstance(item, str) for item in value):\n        return value\n    return []",
+    "rules":[{"type":"ast","node":"Call","call":"replace","description":"atomic Path.replace()"},{"type":"ast","node":"Call","call":"dumps","description":"json.dumps()"}],
+    "tests":[{"assertions":"import json\nfrom pathlib import Path\npath = Path('nested/notes.json')\nlearner.save_notes(path, ['Olá', 'Build'])\nassert learner.load_notes(path) == ['Olá', 'Build']\nassert 'Olá' in path.read_text(encoding='utf-8')\nassert not path.with_suffix('.json.tmp').exists()\nlearner.save_notes(path, ['New'])\nassert json.loads(path.read_text(encoding='utf-8')) == ['New']\nassert learner.load_notes('absent.json') == []\nfor bad in ['bad', '{}', '[1]']:\n    path.write_text(bad, encoding='utf-8')\n    assert learner.load_notes(path) == []","stdout":""}],
+    "hints":["Convert the path to Path, ensure its parent exists, then use a temporary neighboring file.","Serialize with json.dumps(notes, ensure_ascii=False, indent=2), write UTF-8, and call temporary.replace(path).","For loading, reuse the list-of-strings validation from the JSON lesson and catch only missing-file and JSON parsing errors."],
+    "why":"The storage helpers are independent of any interface and accept caller-controlled paths. Atomic replacement avoids exposing a partially written JSON file as the current saved state."
+  }
+}

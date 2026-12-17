@@ -1,0 +1,18 @@
+{
+  "id":"scope","title":"Keep a name close to its job","minutes":6,
+  "theory":"A local variable exists within its block. A function parameter is local to that function call. Reusing the same name in another block doesn't give you shared storage, although shadowing can make code harder to read.\n\nUse const for a value that shouldn't be reassigned through that name. Prefer function parameters over hidden global dependencies. A helper that receives its configuration is easier to test and reuse.\n\nLocal arrays and variables stop being alive when their block ends. Don't return a pointer to a local array; later memory lessons will explain safe alternatives.",
+  "examples":[
+    {"code":"#include <stdio.h>\nint add_bonus(int value) {\n    const int bonus = 2;\n    return value + bonus;\n}\nint main(void) {\n    int value = 5;\n    printf(\"%d %d\\n\", add_bonus(value), value);\n    return 0;\n}\n","output":"7 5\n","annotation":"The function receives a copy of the integer; the caller's value stays unchanged."},
+    {"code":"#include <stdio.h>\nint main(void) {\n    const int duration = 5;\n    int sessions = 2;\n    {\n        int extra = 1;\n        sessions += extra;\n    }\n    printf(\"%d\\n\", sessions * duration);\n    return 0;\n}\n","output":"15\n","annotation":"The inner variable is used while its block is active, then goes out of scope."}
+  ],
+  "mistakes":"const is not a universal compile-time-constant mechanism in C. Don't assume a local const int can be used in every place requiring an integer constant expression.",
+  "exercise":{
+    "task":"Implement int study_minutes(int sessions, int duration). Use a local const int max_sessions = 12. Clamp sessions into 0–12. Return 0 for non-positive duration, otherwise return the clamped count times duration. Tests use duration up to 60; don't use global variables.",
+    "starter":"#include <stdio.h>\nint study_minutes(int sessions, int duration) {\n    return 0;\n}\nint main(void) {\n    printf(\"%d\\n\", study_minutes(3, 5));\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\nint study_minutes(int sessions, int duration) {\n    const int max_sessions = 12;\n    if (duration <= 0) return 0;\n    if (sessions < 0) sessions = 0;\n    if (sessions > max_sessions) sessions = max_sessions;\n    return sessions * duration;\n}\nint main(void) {\n    printf(\"%d\\n\", study_minutes(3, 5));\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"\\bconst\\s+int\\s+max_sessions\\s*=","description":"a local const session limit"}],
+    "tests":[{"assertions":"assert(study_minutes(3, 5) == 15);\nassert(study_minutes(-1, 5) == 0);\nassert(study_minutes(30, 5) == 60);\nassert(study_minutes(2, 0) == 0);\nassert(study_minutes(2, -3) == 0);\nassert(study_minutes(12, 60) == 720);","stdout":""}],
+    "hints":["Clamp the parameter copies; doing so doesn't alter the caller's integers.","Return early for an invalid duration, then handle sessions below zero or above the local limit.","After validation and clamping, return sessions * duration."],
+    "why":"The function's behavior depends only on explicit arguments and a clearly named local rule. Its limits keep every tested result small and predictable."
+  }
+}

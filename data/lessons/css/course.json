@@ -1,0 +1,2249 @@
+{
+  "id": "css",
+  "title": "CSS",
+  "language": "css",
+  "symbol": "#",
+  "order": 7,
+  "description": "Responsive layouts, coherent themes, thoughtful interaction.",
+  "outcome": "Build and export a complete rose-and-charcoal portfolio with responsive cards, keyboard states, reduced motion, and print styles.",
+  "levels": [
+    {
+      "id": "fundamentals",
+      "title": "How styles reach content",
+      "description": "Rules, selectors, cascade, and relative units.",
+      "lessons": [
+        {
+          "id": "rules",
+          "title": "A selector and a declaration",
+          "minutes": 7,
+          "theory": "CSS styles a structured document. A rule has a selector and a brace-enclosed declaration block; each declaration is a property:value pair. Semicolons separate declarations.\n\nLink a local styles.css from HTML with rel=stylesheet. Luar parses CSS locally but doesn't claim to be a full browser renderer. Export your stylesheet and companion page to inspect real layout. Unsupported or misspelled properties can be ignored by browsers, so parser success alone isn't proof of a useful style.",
+          "examples": [
+            {
+              "code": "p { color: #ffb4cc; }",
+              "output": "",
+              "annotation": "Every matched paragraph gets the rose text color."
+            },
+            {
+              "code": "body { background: #19171c; color: #f5eef3; }",
+              "output": "",
+              "annotation": "Background and foreground should be chosen together."
+            }
+          ],
+          "mistakes": "A CSS comment uses /* ... */, not an HTML comment.",
+          "project": "",
+          "exercise": {
+            "task": "Style body with background:#19171c and color:#f5eef3; style p with color:#ffb4cc.",
+            "starter": "body {\n /* Add background and text colors. */\n}\np {\n}\n",
+            "solution": "body { background: #19171c; color: #f5eef3; }\np { color: #ffb4cc; }",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Put declarations inside braces.",
+              "Separate property and value with a colon.",
+              "End each declaration with a semicolon."
+            ],
+            "why": "The stylesheet separates appearance from document meaning.",
+            "rules": [
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "background",
+                "description": "body: background: #19171c",
+                "value": "#19171c"
+              },
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "color",
+                "description": "body: color: #f5eef3",
+                "value": "#f5eef3"
+              },
+              {
+                "type": "css",
+                "selector": "p",
+                "property": "color",
+                "description": "p: color: #ffb4cc",
+                "value": "#ffb4cc"
+              }
+            ]
+          }
+        },
+        {
+          "id": "selectors",
+          "title": "Target the element you mean",
+          "minutes": 7,
+          "theory": "A type selector matches an element name, .card matches a class, and #content matches a unique ID. Classes are reusable styling hooks; IDs primarily identify unique document targets.\n\nA descendant selector such as .card p matches paragraphs anywhere inside a card. > requires a direct child. Commas group selectors. Avoid excessively specific chains that become hard to override later.",
+          "examples": [
+            {
+              "code": ".card { padding: 1rem; }",
+              "output": "",
+              "annotation": "A reusable class styles every matching card."
+            },
+            {
+              "code": ".card p { color: #d0beca; }\nnav > a { font-weight: 700; }",
+              "output": "",
+              "annotation": "Descendant and direct-child relationships are different."
+            }
+          ],
+          "mistakes": "A bare card selector targets a tag named card, not class=card.",
+          "project": "",
+          "exercise": {
+            "task": "Use .card to set padding:1rem, .card p to set color:#d0beca, and nav > a to set font-weight:700.",
+            "starter": "/* Add three targeted rules. */",
+            "solution": ".card { padding: 1rem; }\n.card p { color: #d0beca; }\nnav > a { font-weight: 700; }",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "A class selector begins with a dot.",
+              "A space describes a descendant.",
+              "Use > for the direct child."
+            ],
+            "why": "Each rule communicates a deliberate structural target.",
+            "rules": [
+              {
+                "type": "css",
+                "selector": ".card",
+                "property": "padding",
+                "description": ".card: padding: 1rem",
+                "value": "1rem"
+              },
+              {
+                "type": "css",
+                "selector": ".card p",
+                "property": "color",
+                "description": ".card p: color: #d0beca",
+                "value": "#d0beca"
+              },
+              {
+                "type": "css",
+                "selector": "nav > a",
+                "property": "font-weight",
+                "description": "nav > a: font-weight: 700",
+                "value": "700"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cascade",
+          "title": "Understand why one rule wins",
+          "minutes": 7,
+          "theory": "The cascade considers origin, importance, layers, specificity, and source order. Within the simple author styles used here, a class selector is more specific than a type selector, and later equal-specificity declarations win.\n\nSome properties such as color and font-family inherit; margin usually doesn't. Don't solve every conflict with !important. Keep a small, readable selector system and use browser developer tools to inspect the actual winning declaration.",
+          "examples": [
+            {
+              "code": "p { color: #f5eef3; }\n.note { color: #ffb4cc; }",
+              "output": "",
+              "annotation": "A paragraph with class=note gets the more specific class rule."
+            },
+            {
+              "code": ".note { color: #d0beca; }\n.note { color: #ffb4cc; }",
+              "output": "",
+              "annotation": "Among equal specificity in this simple case, the later declaration wins."
+            }
+          ],
+          "mistakes": "Matching a declaration structurally doesn't compute the full cascade; inspect it in a browser.",
+          "project": "",
+          "exercise": {
+            "task": "Set body color:#f5eef3, .note color:#d0beca, and .note strong color:#ffb4cc without !important.",
+            "starter": "/* Define a clear inherited base and specific accents. */",
+            "solution": "body { color: #f5eef3; }\n.note { color: #d0beca; }\n.note strong { color: #ffb4cc; }",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Give the document a base text color.",
+              "Override the note deliberately.",
+              "Target strong only inside the note."
+            ],
+            "why": "A small selector hierarchy is easier to maintain than escalating importance.",
+            "rules": [
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "color",
+                "description": "body: color: #f5eef3",
+                "value": "#f5eef3"
+              },
+              {
+                "type": "css",
+                "selector": ".note",
+                "property": "color",
+                "description": ".note: color: #d0beca",
+                "value": "#d0beca"
+              },
+              {
+                "type": "css",
+                "selector": ".note strong",
+                "property": "color",
+                "description": ".note strong: color: #ffb4cc",
+                "value": "#ffb4cc"
+              }
+            ]
+          }
+        },
+        {
+          "id": "units",
+          "title": "Sizes that respond to their context",
+          "minutes": 7,
+          "theory": "rem relates to the root font size; em often relates to the current element's font; percentages depend on the property's containing context. px is a CSS reference pixel, not necessarily one physical screen pixel.\n\nUse unitless line-height so it scales naturally with text. max-width in ch can limit approximate reading measure, although ch measures the zero glyph rather than exact characters. Avoid fixed heights that clip enlarged text.",
+          "examples": [
+            {
+              "code": "p { max-width: 65ch; line-height: 1.6; }",
+              "output": "",
+              "annotation": "A readable measure and scalable line spacing."
+            },
+            {
+              "code": ".page { width: 90%; max-width: 70rem; margin-inline: auto; }",
+              "output": "",
+              "annotation": "A fluid width is bounded on larger displays."
+            }
+          ],
+          "mistakes": "A fixed pixel height can hide content at high zoom.",
+          "project": "",
+          "exercise": {
+            "task": "Style .page width:90%, max-width:70rem, margin-inline:auto; set p max-width:65ch and line-height:1.6.",
+            "starter": ".page {\n}\np {\n}\n",
+            "solution": ".page { width: 90%; max-width: 70rem; margin-inline: auto; }\np { max-width: 65ch; line-height: 1.6; }",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Use a percentage for the fluid outer width.",
+              "Constrain it with a rem maximum.",
+              "Keep line-height unitless."
+            ],
+            "why": "The layout adapts to both space and text settings.",
+            "rules": [
+              {
+                "type": "css",
+                "selector": ".page",
+                "property": "width",
+                "description": ".page: width: 90%",
+                "value": "90%"
+              },
+              {
+                "type": "css",
+                "selector": ".page",
+                "property": "max-width",
+                "description": ".page: max-width: 70rem",
+                "value": "70rem"
+              },
+              {
+                "type": "css",
+                "selector": ".page",
+                "property": "margin-inline",
+                "description": ".page: margin-inline: auto",
+                "value": "auto"
+              },
+              {
+                "type": "css",
+                "selector": "p",
+                "property": "max-width",
+                "description": "p: max-width: 65ch",
+                "value": "65ch"
+              },
+              {
+                "type": "css",
+                "selector": "p",
+                "property": "line-height",
+                "description": "p: line-height: 1.6",
+                "value": "1.6"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "boxes",
+      "title": "Readable surfaces and space",
+      "description": "Box sizing, spacing, palette, and typography.",
+      "lessons": [
+        {
+          "id": "box-sizing",
+          "title": "Know what the width includes",
+          "minutes": 7,
+          "theory": "The box model has content, padding, border, and margin. Under content-box, declared width excludes padding and border; border-box includes them in the declared width. Margin remains outside either calculation.\n\nA global border-box rule makes component sizing easier to predict. It doesn't remove the need to test long content, narrow screens, and intrinsic minimum sizes.",
+          "examples": [
+            {
+              "code": "* { box-sizing: border-box; }",
+              "output": "",
+              "annotation": "A predictable default for all matched elements."
+            },
+            {
+              "code": ".card { width: 100%; padding: 1rem; border: 1px solid #65515e; }",
+              "output": "",
+              "annotation": "With border-box, padding doesn't add overflow to the declared full width."
+            }
+          ],
+          "mistakes": "border-box doesn't include margin in width.",
+          "project": "",
+          "exercise": {
+            "task": "Set * box-sizing:border-box. Style .card width:100%, padding:1rem, border:1px solid #65515e.",
+            "starter": "* {\n}\n.card {\n}\n",
+            "solution": "* { box-sizing: border-box; }\n.card { width: 100%; padding: 1rem; border: 1px solid #65515e; }",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "The universal selector is *.",
+              "Padding belongs inside the border.",
+              "Margin would still be outside this width."
+            ],
+            "why": "The card's declared width accounts for its visible box.",
+            "rules": [
+              {
+                "type": "css",
+                "selector": "*",
+                "property": "box-sizing",
+                "description": "*: box-sizing: border-box",
+                "value": "border-box"
+              },
+              {
+                "type": "css",
+                "selector": ".card",
+                "property": "width",
+                "description": ".card: width: 100%",
+                "value": "100%"
+              },
+              {
+                "type": "css",
+                "selector": ".card",
+                "property": "padding",
+                "description": ".card: padding: 1rem",
+                "value": "1rem"
+              },
+              {
+                "type": "css",
+                "selector": ".card",
+                "property": "border",
+                "description": ".card: border: 1px solid #65515e",
+                "value": "1px solid #65515e"
+              }
+            ]
+          }
+        },
+        {
+          "id": "spacing",
+          "title": "A calm spacing rhythm",
+          "minutes": 7,
+          "theory": "Padding creates space within a box; margin separates it from neighbors. Logical properties such as margin-block and padding-inline follow the document's writing direction instead of assuming left-to-right text.\n\ngap separates flex/grid items without special last-child margins. Vertical margins can collapse in normal block layout, so don't assume adjacent margins always add. Prefer a simple spacing scale rather than many unrelated values.",
+          "examples": [
+            {
+              "code": ".card { padding: 1rem; }\nsection { margin-block: 2rem; }",
+              "output": "",
+              "annotation": "Inner and outer space have different jobs."
+            },
+            {
+              "code": ".stack { display: flex; flex-direction: column; gap: 1rem; }",
+              "output": "",
+              "annotation": "A gap gives consistent separation between children."
+            }
+          ],
+          "mistakes": "Normal block margins and flex gaps don't follow identical rules.",
+          "project": "",
+          "exercise": {
+            "task": "Set .stack display:flex, flex-direction:column, gap:1rem. Set .card padding:1rem and section margin-block:2rem.",
+            "starter": ".stack {\n}\n.card {\n}\nsection {\n}\n",
+            "solution": ".stack { display: flex; flex-direction: column; gap: 1rem; }\n.card { padding: 1rem; }\nsection { margin-block: 2rem; }",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "A column flex container creates the stack.",
+              "gap separates its direct children.",
+              "Use padding inside cards and margin outside sections."
+            ],
+            "why": "A small spacing scale creates consistent rhythm without fragile per-item offsets.",
+            "rules": [
+              {
+                "type": "css",
+                "selector": ".stack",
+                "property": "display",
+                "description": ".stack: display: flex",
+                "value": "flex"
+              },
+              {
+                "type": "css",
+                "selector": ".stack",
+                "property": "flex-direction",
+                "description": ".stack: flex-direction: column",
+                "value": "column"
+              },
+              {
+                "type": "css",
+                "selector": ".stack",
+                "property": "gap",
+                "description": ".stack: gap: 1rem",
+                "value": "1rem"
+              },
+              {
+                "type": "css",
+                "selector": ".card",
+                "property": "padding",
+                "description": ".card: padding: 1rem",
+                "value": "1rem"
+              },
+              {
+                "type": "css",
+                "selector": "section",
+                "property": "margin-block",
+                "description": "section: margin-block: 2rem",
+                "value": "2rem"
+              }
+            ]
+          }
+        },
+        {
+          "id": "colors",
+          "title": "A coherent, readable palette",
+          "minutes": 7,
+          "theory": "Choose foreground and background together. Hex colors can express RGB, with an optional alpha channel. Transparency blends with what is behind the element, so contrast can change with the background.\n\nA palette isn't automatically accessible because it looks pleasant. Measure contrast for text and controls, don't use color as the only signal, and inspect states. The rose/charcoal values here provide the project's starting visual direction.",
+          "examples": [
+            {
+              "code": "body { background: #19171c; color: #f5eef3; }",
+              "output": "",
+              "annotation": "The document defines an explicit foreground/background pair."
+            },
+            {
+              "code": ".card { background: #29252e; border: 1px solid #65515e; }",
+              "output": "",
+              "annotation": "A solid surface is more predictable than excessive transparency."
+            }
+          ],
+          "mistakes": "Color alone must not distinguish an error or completed state.",
+          "project": "",
+          "exercise": {
+            "task": "Set body background:#19171c and color:#f5eef3; .card background:#29252e; a color:#ffb4cc; .muted color:#d0beca.",
+            "starter": "/* Create the rose-and-charcoal base palette. */",
+            "solution": "body { background: #19171c; color: #f5eef3; }\n.card { background: #29252e; }\na { color: #ffb4cc; }\n.muted { color: #d0beca; }",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Start with the paired body colors.",
+              "Use a separate surface color for cards.",
+              "Keep link and supporting text roles distinct."
+            ],
+            "why": "The palette expresses surface and text roles consistently.",
+            "rules": [
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "background",
+                "description": "body: background: #19171c",
+                "value": "#19171c"
+              },
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "color",
+                "description": "body: color: #f5eef3",
+                "value": "#f5eef3"
+              },
+              {
+                "type": "css",
+                "selector": ".card",
+                "property": "background",
+                "description": ".card: background: #29252e",
+                "value": "#29252e"
+              },
+              {
+                "type": "css",
+                "selector": "a",
+                "property": "color",
+                "description": "a: color: #ffb4cc",
+                "value": "#ffb4cc"
+              },
+              {
+                "type": "css",
+                "selector": ".muted",
+                "property": "color",
+                "description": ".muted: color: #d0beca",
+                "value": "#d0beca"
+              }
+            ]
+          }
+        },
+        {
+          "id": "typography",
+          "title": "Let content stay readable",
+          "minutes": 7,
+          "theory": "A system font stack works offline without downloading web fonts. Body text benefits from comfortable line-height and a bounded measure. Headings need a clear scale rather than arbitrary giant sizes.\n\nText remains user content: avoid clipping with fixed heights or forcing unbroken words to overflow. overflow-wrap:anywhere can help with long URLs. Don't disable zoom or reduce text merely to fit a layout.",
+          "examples": [
+            {
+              "code": "body { font-family: system-ui, sans-serif; line-height: 1.6; }",
+              "output": "",
+              "annotation": "The font stack needs no network asset."
+            },
+            {
+              "code": "h1 { font-size: 2.5rem; line-height: 1.15; }\np { max-width: 65ch; overflow-wrap: anywhere; }",
+              "output": "",
+              "annotation": "Headings and paragraphs have different rhythm."
+            }
+          ],
+          "mistakes": "A web font URL is a network dependency even if the rest of the site is static.",
+          "project": "",
+          "exercise": {
+            "task": "Set body font-family:system-ui, sans-serif and line-height:1.6; h1 font-size:2.5rem and line-height:1.15; p max-width:65ch and overflow-wrap:anywhere.",
+            "starter": "body {\n}\nh1 {\n}\np {\n}\n",
+            "solution": "body { font-family: system-ui, sans-serif; line-height: 1.6; }\nh1 { font-size: 2.5rem; line-height: 1.15; }\np { max-width: 65ch; overflow-wrap: anywhere; }",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Use a local system font stack.",
+              "Keep line-height unitless.",
+              "Limit measure without setting a fixed paragraph height."
+            ],
+            "why": "Typography remains useful offline, at zoom, and with long content.",
+            "rules": [
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "font-family",
+                "description": "body: font-family: system-ui, sans-serif",
+                "value": "system-ui, sans-serif"
+              },
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "line-height",
+                "description": "body: line-height: 1.6",
+                "value": "1.6"
+              },
+              {
+                "type": "css",
+                "selector": "h1",
+                "property": "font-size",
+                "description": "h1: font-size: 2.5rem",
+                "value": "2.5rem"
+              },
+              {
+                "type": "css",
+                "selector": "h1",
+                "property": "line-height",
+                "description": "h1: line-height: 1.15",
+                "value": "1.15"
+              },
+              {
+                "type": "css",
+                "selector": "p",
+                "property": "max-width",
+                "description": "p: max-width: 65ch",
+                "value": "65ch"
+              },
+              {
+                "type": "css",
+                "selector": "p",
+                "property": "overflow-wrap",
+                "description": "p: overflow-wrap: anywhere",
+                "value": "anywhere"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "title": "Let layout systems do the work",
+      "description": "Flexbox, alignment, grid, and fluid cards.",
+      "lessons": [
+        {
+          "id": "flex",
+          "title": "One-dimensional layout with room to wrap",
+          "minutes": 7,
+          "theory": "Flexbox arranges direct children along a main axis. display:flex creates the container; flex-direction chooses row or column. flex-wrap:wrap lets items move to another line when necessary.\n\ngap handles separation. Flex is useful for navigation and small control rows. Visual order shouldn't contradict reading/keyboard order: prefer changing the source order over cosmetic order tricks.",
+          "examples": [
+            {
+              "code": "nav { display: flex; flex-wrap: wrap; gap: 1rem; }",
+              "output": "",
+              "annotation": "Navigation can wrap rather than overflow."
+            },
+            {
+              "code": ".stack { display: flex; flex-direction: column; gap: .5rem; }",
+              "output": "",
+              "annotation": "The same layout model can form a vertical stack."
+            }
+          ],
+          "mistakes": "Only direct children become flex items.",
+          "project": "",
+          "exercise": {
+            "task": "Style nav with display:flex, flex-wrap:wrap, and gap:1rem. Style .stack with display:flex and flex-direction:column.",
+            "starter": "nav {\n}\n.stack {\n}\n",
+            "solution": "nav { display: flex; flex-wrap: wrap; gap: 1rem; }\n.stack { display: flex; flex-direction: column; }",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "The parent becomes the flex container.",
+              "Enable wrapping for the navigation.",
+              "Column changes the stack's main axis."
+            ],
+            "why": "The navigation adapts to available width without reordering its meaning.",
+            "rules": [
+              {
+                "type": "css",
+                "selector": "nav",
+                "property": "display",
+                "description": "nav: display: flex",
+                "value": "flex"
+              },
+              {
+                "type": "css",
+                "selector": "nav",
+                "property": "flex-wrap",
+                "description": "nav: flex-wrap: wrap",
+                "value": "wrap"
+              },
+              {
+                "type": "css",
+                "selector": "nav",
+                "property": "gap",
+                "description": "nav: gap: 1rem",
+                "value": "1rem"
+              },
+              {
+                "type": "css",
+                "selector": ".stack",
+                "property": "display",
+                "description": ".stack: display: flex",
+                "value": "flex"
+              },
+              {
+                "type": "css",
+                "selector": ".stack",
+                "property": "flex-direction",
+                "description": ".stack: flex-direction: column",
+                "value": "column"
+              }
+            ]
+          }
+        },
+        {
+          "id": "alignment",
+          "title": "Align on the correct axis",
+          "minutes": 7,
+          "theory": "justify-content aligns items along the main axis; align-items aligns across it. Their visible direction changes with flex-direction. space-between distributes spare main-axis space.\n\nAlignment isn't a replacement for wrapping and intrinsic sizing. A header can combine a brand with a link group while allowing both to wrap. Test translated text and a narrow viewport rather than assuming fixed label lengths.",
+          "examples": [
+            {
+              "code": ".header { display: flex; justify-content: space-between; align-items: center; }",
+              "output": "",
+              "annotation": "A row header separates groups and aligns them across its axis."
+            },
+            {
+              "code": ".center { display: flex; justify-content: center; align-items: center; min-height: 8rem; }",
+              "output": "",
+              "annotation": "Centering uses the container's spare space."
+            }
+          ],
+          "mistakes": "justify-content isn't always horizontal; it follows the main axis.",
+          "project": "",
+          "exercise": {
+            "task": "Set .header display:flex, flex-wrap:wrap, justify-content:space-between, align-items:center, and gap:1rem.",
+            "starter": ".header {\n /* Align two header groups and allow wrapping. */\n}\n",
+            "solution": ".header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Start by creating the flex container.",
+              "Use main-axis distribution and cross-axis alignment separately.",
+              "Retain wrapping and gap for small screens."
+            ],
+            "why": "The header has deliberate alignment without rigid positioning.",
+            "rules": [
+              {
+                "type": "css",
+                "selector": ".header",
+                "property": "display",
+                "description": ".header: display: flex",
+                "value": "flex"
+              },
+              {
+                "type": "css",
+                "selector": ".header",
+                "property": "flex-wrap",
+                "description": ".header: flex-wrap: wrap",
+                "value": "wrap"
+              },
+              {
+                "type": "css",
+                "selector": ".header",
+                "property": "justify-content",
+                "description": ".header: justify-content: space-between",
+                "value": "space-between"
+              },
+              {
+                "type": "css",
+                "selector": ".header",
+                "property": "align-items",
+                "description": ".header: align-items: center",
+                "value": "center"
+              },
+              {
+                "type": "css",
+                "selector": ".header",
+                "property": "gap",
+                "description": ".header: gap: 1rem",
+                "value": "1rem"
+              }
+            ]
+          }
+        },
+        {
+          "id": "grid",
+          "title": "Two-dimensional layout without manual coordinates",
+          "minutes": 7,
+          "theory": "Grid defines rows and columns. grid-template-columns:repeat(3,1fr) creates three equal flexible tracks, while gap separates cells. fr divides free space, not necessarily total content width.\n\nminmax(0,1fr) allows a track to shrink below its content's automatic minimum, useful with long content. A grid item's minimum size can still need attention. Don't position every card with absolute coordinates when a layout system can do it.",
+          "examples": [
+            {
+              "code": ".cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }",
+              "output": "",
+              "annotation": "Three equal columns describe a relationship rather than fixed positions."
+            },
+            {
+              "code": ".sidebar-layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); }",
+              "output": "",
+              "annotation": "Tracks can combine a bounded sidebar and flexible content."
+            }
+          ],
+          "mistakes": "Three fixed columns alone aren't a complete small-screen design.",
+          "project": "",
+          "exercise": {
+            "task": "Set .cards display:grid, grid-template-columns:repeat(3, minmax(0, 1fr)), and gap:1rem.",
+            "starter": ".cards {\n}\n",
+            "solution": ".cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Grid is declared on the parent.",
+              "Use repeat for three identical tracks.",
+              "minmax allows the tracks to shrink."
+            ],
+            "why": "The card layout is a maintainable track system.",
+            "rules": [
+              {
+                "type": "css",
+                "selector": ".cards",
+                "property": "display",
+                "description": ".cards: display: grid",
+                "value": "grid"
+              },
+              {
+                "type": "css",
+                "selector": ".cards",
+                "property": "grid-template-columns",
+                "description": ".cards: grid-template-columns: repeat(3, minmax(0, 1fr))",
+                "value": "repeat(3, minmax(0, 1fr))"
+              },
+              {
+                "type": "css",
+                "selector": ".cards",
+                "property": "gap",
+                "description": ".cards: gap: 1rem",
+                "value": "1rem"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fluid-grid",
+          "title": "Cards that choose their own column count",
+          "minutes": 7,
+          "theory": "repeat(auto-fit,...) creates as many tracks as fit the container, then shares available space. minmax defines a useful lower size and a flexible upper size.\n\nmin(100%,16rem) prevents the minimum track size from exceeding a very narrow container. Combined with 1fr, it gives cards a useful baseline without forcing horizontal scrolling. Still test long words, zoom, and actual content.",
+          "examples": [
+            {
+              "code": ".cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }",
+              "output": "",
+              "annotation": "A fluid grid can adapt without a single device-specific breakpoint."
+            },
+            {
+              "code": ".card { min-width: 0; overflow-wrap: anywhere; }",
+              "output": "",
+              "annotation": "Long content shouldn't force a track wider than its space."
+            }
+          ],
+          "mistakes": "Responsive CSS still needs manual inspection with real content.",
+          "project": "",
+          "exercise": {
+            "task": "Create .cards with display:grid, grid-template-columns:repeat(auto-fit, minmax(min(100%, 16rem), 1fr)), gap:1rem. Set .card min-width:0 and overflow-wrap:anywhere.",
+            "starter": ".cards {\n}\n.card {\n}\n",
+            "solution": ".cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }\n.card { min-width: 0; overflow-wrap: anywhere; }",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Start from the fluid-grid example.",
+              "The nested min keeps the lower bound inside the viewport.",
+              "Allow card content to wrap."
+            ],
+            "why": "Column count follows available space instead of a list of device widths.",
+            "rules": [
+              {
+                "type": "css",
+                "selector": ".cards",
+                "property": "display",
+                "description": ".cards: display: grid",
+                "value": "grid"
+              },
+              {
+                "type": "css",
+                "selector": ".cards",
+                "property": "grid-template-columns",
+                "description": ".cards: grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr))",
+                "value": "repeat(auto-fit, minmax(min(100%, 16rem), 1fr))"
+              },
+              {
+                "type": "css",
+                "selector": ".cards",
+                "property": "gap",
+                "description": ".cards: gap: 1rem",
+                "value": "1rem"
+              },
+              {
+                "type": "css",
+                "selector": ".card",
+                "property": "min-width",
+                "description": ".card: min-width: 0",
+                "value": "0"
+              },
+              {
+                "type": "css",
+                "selector": ".card",
+                "property": "overflow-wrap",
+                "description": ".card: overflow-wrap: anywhere",
+                "value": "anywhere"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "interaction",
+      "title": "States and design tokens",
+      "description": "Visible focus, restrained transitions, reduced motion, and custom properties.",
+      "lessons": [
+        {
+          "id": "focus",
+          "title": "Keyboard states are part of the design",
+          "minutes": 7,
+          "theory": ":hover describes pointer hover; :focus-visible lets the browser show focus for interactions that need it, often keyboard navigation. Provide a clear outline with enough offset and contrast.\n\nDon't remove focus indicators simply because they look unfamiliar. A hover-only action excludes keyboard and touch users. Native links and buttons should remain recognizable, and state must not rely on color alone.",
+          "examples": [
+            {
+              "code": "a:hover { text-decoration-thickness: .18em; }",
+              "output": "",
+              "annotation": "A pointer state reinforces link affordance."
+            },
+            {
+              "code": "a:focus-visible { outline: 3px solid #ffb4cc; outline-offset: 4px; }",
+              "output": "",
+              "annotation": "A clear focus ring shows keyboard position."
+            }
+          ],
+          "mistakes": "outline:none without a replacement removes essential navigation feedback.",
+          "project": "",
+          "exercise": {
+            "task": "Set a:hover text-decoration-thickness:.18em. Give a:focus-visible and button:focus-visible outline:3px solid #ffb4cc and outline-offset:4px.",
+            "starter": "/* Add pointer and keyboard states. */",
+            "solution": "a:hover { text-decoration-thickness: .18em; }\na:focus-visible, button:focus-visible { outline: 3px solid #ffb4cc; outline-offset: 4px; }",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Group the two focus selectors with a comma.",
+              "Apply both outline and offset.",
+              "Keep the separate hover underline cue."
+            ],
+            "why": "Keyboard position stays visible alongside pointer feedback.",
+            "rules": [
+              {
+                "type": "css",
+                "selector": "a:hover",
+                "property": "text-decoration-thickness",
+                "description": "a:hover: text-decoration-thickness: .18em",
+                "value": ".18em"
+              },
+              {
+                "type": "css",
+                "selector": "a:focus-visible",
+                "property": "outline",
+                "description": "a:focus-visible: outline: 3px solid #ffb4cc",
+                "value": "3px solid #ffb4cc"
+              },
+              {
+                "type": "css",
+                "selector": "button:focus-visible",
+                "property": "outline",
+                "description": "button:focus-visible: outline: 3px solid #ffb4cc",
+                "value": "3px solid #ffb4cc"
+              },
+              {
+                "type": "css",
+                "selector": "a:focus-visible",
+                "property": "outline-offset",
+                "description": "a:focus-visible: outline-offset: 4px",
+                "value": "4px"
+              },
+              {
+                "type": "css",
+                "selector": "button:focus-visible",
+                "property": "outline-offset",
+                "description": "button:focus-visible: outline-offset: 4px",
+                "value": "4px"
+              }
+            ]
+          }
+        },
+        {
+          "id": "transitions",
+          "title": "A small motion, not constant distraction",
+          "minutes": 7,
+          "theory": "transition animates a change between values. Name only the property you intend to animate rather than using all. A short transform can give a card subtle pointer feedback without changing document flow.\n\nMotion should not be required to understand an action. Users may prefer reduced motion, which we'll honor next. Avoid perpetual decorative movement and consider battery/CPU use as well as comfort.",
+          "examples": [
+            {
+              "code": ".card { transition: transform 150ms ease; }\n.card:hover { transform: translateY(-3px); }",
+              "output": "",
+              "annotation": "A brief lift responds to interaction."
+            },
+            {
+              "code": ".button { transition: background-color 120ms ease; }",
+              "output": "",
+              "annotation": "A targeted transition avoids accidentally animating layout changes."
+            }
+          ],
+          "mistakes": "transition:all can animate changes you never intended.",
+          "project": "",
+          "exercise": {
+            "task": "Set .card transition:transform 150ms ease and .card:hover transform:translateY(-3px).",
+            "starter": ".card {\n}\n.card:hover {\n}\n",
+            "solution": ".card { transition: transform 150ms ease; }\n.card:hover { transform: translateY(-3px); }",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "The transition belongs on the resting rule.",
+              "The hover rule supplies the changed value.",
+              "Use transform rather than repositioning margins."
+            ],
+            "why": "Feedback is brief and tied to interaction rather than constantly consuming attention.",
+            "rules": [
+              {
+                "type": "css",
+                "selector": ".card",
+                "property": "transition",
+                "description": ".card: transition: transform 150ms ease",
+                "value": "transform 150ms ease"
+              },
+              {
+                "type": "css",
+                "selector": ".card:hover",
+                "property": "transform",
+                "description": ".card:hover: transform: translateY(-3px)",
+                "value": "translateY(-3px)"
+              }
+            ]
+          }
+        },
+        {
+          "id": "reduced-motion",
+          "title": "Honor a preference for less movement",
+          "minutes": 7,
+          "theory": "@media(prefers-reduced-motion:reduce) detects a system preference. Remove nonessential transitions and transforms there, and disable smooth scrolling. It is an alternative presentation, not a feature to dismiss.\n\nThe rule should follow the base styles so its equal-specificity declarations win in this simple stylesheet. Ensure the nonmoving state still communicates everything through text, outline, and structure.",
+          "examples": [
+            {
+              "code": "@media (prefers-reduced-motion: reduce) { .card { transition: none; } }",
+              "output": "",
+              "annotation": "The preference disables decorative interpolation."
+            },
+            {
+              "code": "@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card:hover { transform: none; } }",
+              "output": "",
+              "annotation": "Scrolling and hover motion are both considered."
+            }
+          ],
+          "mistakes": "Setting transition:none alone still permits an abrupt moving hover transform.",
+          "project": "",
+          "exercise": {
+            "task": "Keep .card transition:transform 150ms ease, then add a reduced-motion media query setting .card transition:none, .card:hover transform:none, and html scroll-behavior:auto.",
+            "starter": ".card { transition: transform 150ms ease; }\n/* Add the preference override below. */",
+            "solution": ".card { transition: transform 150ms ease; }\n@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } html { scroll-behavior: auto; } }",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Use @media with prefers-reduced-motion:reduce.",
+              "Put overrides inside that query.",
+              "Disable the transform as well as the transition."
+            ],
+            "why": "The layout remains informative without decorative motion.",
+            "rules": [
+              {
+                "type": "css",
+                "check": "at_rule",
+                "name": "media",
+                "prelude_contains": "prefers-reduced-motion",
+                "description": "@media including prefers-reduced-motion"
+              },
+              {
+                "type": "css",
+                "selector": ".card",
+                "property": "transition",
+                "description": ".card: transition: none",
+                "at": "prefers-reduced-motion",
+                "value": "none"
+              },
+              {
+                "type": "css",
+                "selector": ".card:hover",
+                "property": "transform",
+                "description": ".card:hover: transform: none",
+                "at": "prefers-reduced-motion",
+                "value": "none"
+              },
+              {
+                "type": "css",
+                "selector": "html",
+                "property": "scroll-behavior",
+                "description": "html: scroll-behavior: auto",
+                "at": "prefers-reduced-motion",
+                "value": "auto"
+              }
+            ]
+          }
+        },
+        {
+          "id": "variables",
+          "title": "Design tokens with a clear role",
+          "minutes": 7,
+          "theory": "Custom properties begin with -- and are read with var(). Defining semantic tokens in :root gives the document a coherent palette and spacing system. They participate in the cascade and inherit.\n\nChoose names by role, such as --accent and --panel, rather than tying every component to a one-off literal. A fallback var(--accent,#ffb4cc) can help when a token may be absent, but it doesn't validate every possible value.",
+          "examples": [
+            {
+              "code": ":root { --accent: #ffb4cc; }\na { color: var(--accent); }",
+              "output": "",
+              "annotation": "A semantic token connects shared design choices."
+            },
+            {
+              "code": ":root { --space: 1rem; }\n.cards { gap: var(--space); }",
+              "output": "",
+              "annotation": "Tokens can describe spacing as well as color."
+            }
+          ],
+          "mistakes": "Custom property names are case-sensitive.",
+          "project": "",
+          "exercise": {
+            "task": "Define :root --accent:#ffb4cc, --panel:#29252e, --space:1rem. Use a color:var(--accent), .card background:var(--panel), and .cards gap:var(--space).",
+            "starter": ":root {\n /* Define semantic tokens. */\n}\n",
+            "solution": ":root { --accent: #ffb4cc; --panel: #29252e; --space: 1rem; }\na { color: var(--accent); }\n.card { background: var(--panel); }\n.cards { gap: var(--space); }",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Custom properties keep both leading hyphens.",
+              "Read them through var(...).",
+              "Use role names consistently across components."
+            ],
+            "why": "A future palette adjustment can update the whole design coherently.",
+            "rules": [
+              {
+                "type": "css",
+                "selector": ":root",
+                "property": "--accent",
+                "description": ":root: --accent: #ffb4cc",
+                "value": "#ffb4cc"
+              },
+              {
+                "type": "css",
+                "selector": ":root",
+                "property": "--panel",
+                "description": ":root: --panel: #29252e",
+                "value": "#29252e"
+              },
+              {
+                "type": "css",
+                "selector": ":root",
+                "property": "--space",
+                "description": ":root: --space: 1rem",
+                "value": "1rem"
+              },
+              {
+                "type": "css",
+                "selector": "a",
+                "property": "color",
+                "description": "a: color: var(--accent)",
+                "value": "var(--accent)"
+              },
+              {
+                "type": "css",
+                "selector": ".card",
+                "property": "background",
+                "description": ".card: background: var(--panel)",
+                "value": "var(--panel)"
+              },
+              {
+                "type": "css",
+                "selector": ".cards",
+                "property": "gap",
+                "description": ".cards: gap: var(--space)",
+                "value": "var(--space)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "responsive",
+      "title": "Adapt beyond a desktop screenshot",
+      "description": "Breakpoints, fluid sizes, feature enhancements, and print.",
+      "lessons": [
+        {
+          "id": "breakpoints",
+          "title": "Start small, expand when space permits",
+          "minutes": 7,
+          "theory": "A mobile-first stylesheet begins with a readable narrow layout, then adds a min-width media query where content has enough room for another column. A breakpoint should follow the content's needs rather than a particular phone model.\n\nThe viewport metadata belongs in HTML. CSS still needs fluid widths and sensible intrinsic sizing. Inspect both sides of each breakpoint and try 200% zoom.",
+          "examples": [
+            {
+              "code": ".hero { display: grid; grid-template-columns: 1fr; }\n@media (min-width: 48rem) { .hero { grid-template-columns: 2fr 1fr; } }",
+              "output": "",
+              "annotation": "The narrow single column is the default."
+            },
+            {
+              "code": ".page { width: min(100%, 70rem); margin-inline: auto; }",
+              "output": "",
+              "annotation": "A fluid container avoids fixed desktop widths."
+            }
+          ],
+          "mistakes": "A media query alone doesn't fix overflowing fixed-width children.",
+          "project": "",
+          "exercise": {
+            "task": "Set .hero display:grid, grid-template-columns:1fr, gap:2rem. In @media(min-width:48rem), change its grid-template-columns to 2fr 1fr.",
+            "starter": ".hero {\n}\n/* Add the wide-screen enhancement. */",
+            "solution": ".hero { display: grid; grid-template-columns: 1fr; gap: 2rem; }\n@media (min-width: 48rem) { .hero { grid-template-columns: 2fr 1fr; } }",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Define the usable small layout first.",
+              "The wider layout belongs inside @media.",
+              "Keep the breakpoint enhancement below the base rule."
+            ],
+            "why": "Content has a deliberate layout on both narrow and wide screens.",
+            "rules": [
+              {
+                "type": "css",
+                "selector": ".hero",
+                "property": "display",
+                "description": ".hero: display: grid",
+                "value": "grid"
+              },
+              {
+                "type": "css",
+                "selector": ".hero",
+                "property": "grid-template-columns",
+                "description": ".hero: grid-template-columns: 1fr",
+                "value": "1fr"
+              },
+              {
+                "type": "css",
+                "selector": ".hero",
+                "property": "gap",
+                "description": ".hero: gap: 2rem",
+                "value": "2rem"
+              },
+              {
+                "type": "css",
+                "check": "at_rule",
+                "name": "media",
+                "prelude_contains": "min-width: 48rem",
+                "description": "@media including min-width: 48rem"
+              },
+              {
+                "type": "css",
+                "selector": ".hero",
+                "property": "grid-template-columns",
+                "description": ".hero: grid-template-columns: 2fr 1fr",
+                "at": "min-width: 48rem",
+                "value": "2fr 1fr"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fluid-type",
+          "title": "Bound a fluid size",
+          "minutes": 7,
+          "theory": "clamp(min,preferred,max) lets a value respond while staying within useful limits. Combining rem and viewport units gives a heading a controlled size range. min and max can also cap container widths.\n\nResponsive images need max-width:100% and height:auto to preserve proportions. Don't force every image to stretch or crop without considering its purpose and available resolution.",
+          "examples": [
+            {
+              "code": "h1 { font-size: clamp(2rem, 6vw, 3.8rem); }",
+              "output": "",
+              "annotation": "The heading's fluid size has lower and upper bounds."
+            },
+            {
+              "code": "img { max-width: 100%; height: auto; }",
+              "output": "",
+              "annotation": "The image shrinks without distorting its aspect ratio."
+            }
+          ],
+          "mistakes": "Pure viewport font sizing can resist a user's preferred text scale.",
+          "project": "",
+          "exercise": {
+            "task": "Set h1 font-size:clamp(2rem, 6vw, 3.8rem) and line-height:1.15. Set img max-width:100% and height:auto.",
+            "starter": "h1 {\n}\nimg {\n}\n",
+            "solution": "h1 { font-size: clamp(2rem, 6vw, 3.8rem); line-height: 1.15; }\nimg { max-width: 100%; height: auto; }",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "clamp takes three ordered values.",
+              "Use rem bounds around the viewport-based preferred size.",
+              "Preserve the image's natural aspect ratio."
+            ],
+            "why": "Typography and images can respond without growing indefinitely.",
+            "rules": [
+              {
+                "type": "css",
+                "selector": "h1",
+                "property": "font-size",
+                "description": "h1: font-size: clamp(2rem, 6vw, 3.8rem)",
+                "value": "clamp(2rem, 6vw, 3.8rem)"
+              },
+              {
+                "type": "css",
+                "selector": "h1",
+                "property": "line-height",
+                "description": "h1: line-height: 1.15",
+                "value": "1.15"
+              },
+              {
+                "type": "css",
+                "selector": "img",
+                "property": "max-width",
+                "description": "img: max-width: 100%",
+                "value": "100%"
+              },
+              {
+                "type": "css",
+                "selector": "img",
+                "property": "height",
+                "description": "img: height: auto",
+                "value": "auto"
+              }
+            ]
+          }
+        },
+        {
+          "id": "supports",
+          "title": "Enhance without breaking the fallback",
+          "minutes": 7,
+          "theory": "@supports tests whether a browser recognizes a property/value combination. Supply a useful fallback first, then enhance it. This is feature detection, not a proof of identical rendering in every browser.\n\nFor example, a simple block stack can become a grid when grid support is available. Don't make essential content depend on a fancy effect. Unsupported enhancement should leave a readable document.",
+          "examples": [
+            {
+              "code": ".cards { display: block; }\n@supports (display: grid) { .cards { display: grid; gap: 1rem; } }",
+              "output": "",
+              "annotation": "The fallback still exposes all content."
+            },
+            {
+              "code": ".card { margin-block: 1rem; }",
+              "output": "",
+              "annotation": "Normal flow can provide a readable baseline."
+            }
+          ],
+          "mistakes": "Don't confuse feature recognition with a full cross-browser compatibility test.",
+          "project": "",
+          "exercise": {
+            "task": "Set .cards display:block as a fallback. In @supports(display:grid), set .cards display:grid and gap:1rem.",
+            "starter": ".cards { display: block; }\n/* Add a feature-tested enhancement. */",
+            "solution": ".cards { display: block; }\n@supports (display: grid) { .cards { display: grid; gap: 1rem; } }",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Keep the fallback before the query.",
+              "The test is a property/value pair.",
+              "Put enhanced declarations inside @supports."
+            ],
+            "why": "The page remains readable even when an enhancement is unavailable.",
+            "rules": [
+              {
+                "type": "css",
+                "selector": ".cards",
+                "property": "display",
+                "description": ".cards: display: block",
+                "value": "block"
+              },
+              {
+                "type": "css",
+                "check": "at_rule",
+                "name": "supports",
+                "prelude_contains": "display: grid",
+                "description": "@supports including display: grid"
+              },
+              {
+                "type": "css",
+                "selector": ".cards",
+                "property": "display",
+                "description": ".cards: display: grid",
+                "at": "display: grid",
+                "value": "grid"
+              },
+              {
+                "type": "css",
+                "selector": ".cards",
+                "property": "gap",
+                "description": ".cards: gap: 1rem",
+                "at": "display: grid",
+                "value": "1rem"
+              }
+            ]
+          }
+        },
+        {
+          "id": "print",
+          "title": "The page may leave the screen",
+          "minutes": 7,
+          "theory": "@media print adapts a page for printing or PDF. Use a readable light background and dark text, remove nonessential controls, and avoid heavy shadows. Content should remain available rather than disappearing with navigation.\n\nBrowser print dialogs may impose margins and background preferences. Inspect a print preview: CSS declarations alone don't prove pagination quality. Keep meaningful text readable independently of decorative color.",
+          "examples": [
+            {
+              "code": "@media print { body { background: white; color: black; } }",
+              "output": "",
+              "annotation": "Printing doesn't require a large dark ink surface."
+            },
+            {
+              "code": "@media print { nav, form { display: none; } .card { box-shadow: none; } }",
+              "output": "",
+              "annotation": "Interactive controls and decorative shadows can be omitted."
+            }
+          ],
+          "mistakes": "Hiding all main content would defeat the purpose of a print stylesheet.",
+          "project": "",
+          "exercise": {
+            "task": "In @media print, set body background:white and color:black; nav and form display:none; .card box-shadow:none.",
+            "starter": "/* Add print-specific presentation. */",
+            "solution": "@media print { body { background: white; color: black; } nav, form { display: none; } .card { box-shadow: none; } }",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Put all changes inside the print query.",
+              "Group nav and form with a comma.",
+              "Remove the shadow without removing card content."
+            ],
+            "why": "The same semantic document has a sensible print presentation.",
+            "rules": [
+              {
+                "type": "css",
+                "check": "at_rule",
+                "name": "media",
+                "prelude_contains": "print",
+                "description": "@media including print"
+              },
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "background",
+                "description": "body: background: white",
+                "at": "print",
+                "value": "white"
+              },
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "color",
+                "description": "body: color: black",
+                "at": "print",
+                "value": "black"
+              },
+              {
+                "type": "css",
+                "selector": "nav",
+                "property": "display",
+                "description": "nav: display: none",
+                "at": "print",
+                "value": "none"
+              },
+              {
+                "type": "css",
+                "selector": "form",
+                "property": "display",
+                "description": "form: display: none",
+                "at": "print",
+                "value": "none"
+              },
+              {
+                "type": "css",
+                "selector": ".card",
+                "property": "box-shadow",
+                "description": ".card: box-shadow: none",
+                "at": "print",
+                "value": "none"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "Style Moon Studio",
+      "description": "Build, inspect, and export a complete responsive offline portfolio.",
+      "lessons": [
+        {
+          "id": "studio-tokens",
+          "title": "Moon Studio · a coherent foundation",
+          "minutes": 12,
+          "theory": "The supplied semantic HTML is your final project's content. This checkpoint establishes a small rose/charcoal token system, predictable box sizing, and readable system-font typography.\n\nExport includes your current styles.css, index.html, and a local SVG asset. Extract the ZIP together and open index.html. The browser loads no remote font, script, or image. Later checkpoints supply a reference foundation; preserve your customized stylesheet separately if you want to carry personal changes forward.",
+          "examples": [
+            {
+              "code": ":root{--bg:#19171c;--text:#f5eef3}body{background:var(--bg);color:var(--text)}",
+              "output": "",
+              "annotation": "Roles connect the palette to components."
+            },
+            {
+              "code": "*{box-sizing:border-box}body{font-family:system-ui,sans-serif;line-height:1.6}",
+              "output": "",
+              "annotation": "The baseline needs no network dependency."
+            }
+          ],
+          "mistakes": "A palette alone isn't a finished layout or a contrast audit.",
+          "project": "Moon Studio CSS · 1 / 4",
+          "exercise": {
+            "task": "Create :root tokens --bg:#19171c, --panel:#29252e, --text:#f5eef3, --accent:#ffb4cc, --space:1rem. Set universal border-box and body background/color through tokens, font-family:system-ui,sans-serif, line-height:1.6.",
+            "starter": "/* Define your portfolio foundation. */",
+            "solution": ":root{\n  --bg:#19171c; --panel:#29252e; --text:#f5eef3; --muted:#d0beca;\n  --accent:#ffb4cc; --line:#65515e; --space:1rem;\n}\n*{box-sizing:border-box}\nhtml{scroll-behavior:smooth}\nbody{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}\nimg{max-width:100%;height:auto}\na{color:var(--accent);text-underline-offset:.2em}\na:hover{text-decoration-thickness:.18em}\na:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{\n  outline:3px solid var(--accent);outline-offset:4px;\n}\n.skip{position:absolute;top:-5rem;left:1rem;padding:.7rem;background:var(--bg)}\n.skip:focus{top:1rem;z-index:10}\n.site-header,main,footer{width:min(100%,70rem);margin-inline:auto;padding:clamp(1rem,4vw,2rem)}\n.site-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space)}\nnav{display:flex;flex-wrap:wrap;gap:var(--space)}\n.brand{font-weight:700}\n.hero{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}\nh1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.15;max-width:18ch}\np{max-width:65ch}\n.eyebrow{color:var(--muted)}\nsection{margin-block:2rem;scroll-margin-top:1rem}\n.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--space)}\n.card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:1.3rem;box-shadow:0 .7rem 2rem #0005;transition:transform 150ms ease}\n.card:hover{transform:translateY(-3px)}\n.button,button{display:inline-block;background:var(--accent);color:var(--bg);padding:.7rem 1rem;border:0;border-radius:.6rem;font:inherit;font-weight:700}\nlabel{display:block;margin-block-start:1rem}\ninput,textarea{display:block;width:100%;max-width:38rem;padding:.7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--panel);color:var(--text);font:inherit}\nbutton{margin-block-start:1rem}\nfooter{color:var(--muted)}\n@media(min-width:48rem){.hero{grid-template-columns:2fr 1fr}}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}\n@media print{body{background:white;color:black}.site-header,form,.skip{display:none}.card{box-shadow:none;border:1px solid black}a{color:black}footer{color:black}}\n",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Name palette tokens by their roles.",
+              "Read tokens through var().",
+              "Apply the type and box-sizing baseline before components."
+            ],
+            "why": "The site has a consistent, offline-ready visual foundation.",
+            "rules": [
+              {
+                "type": "css",
+                "selector": ":root",
+                "property": "--bg",
+                "description": ":root: --bg: #19171c",
+                "value": "#19171c"
+              },
+              {
+                "type": "css",
+                "selector": ":root",
+                "property": "--panel",
+                "description": ":root: --panel: #29252e",
+                "value": "#29252e"
+              },
+              {
+                "type": "css",
+                "selector": ":root",
+                "property": "--text",
+                "description": ":root: --text: #f5eef3",
+                "value": "#f5eef3"
+              },
+              {
+                "type": "css",
+                "selector": ":root",
+                "property": "--accent",
+                "description": ":root: --accent: #ffb4cc",
+                "value": "#ffb4cc"
+              },
+              {
+                "type": "css",
+                "selector": ":root",
+                "property": "--space",
+                "description": ":root: --space: 1rem",
+                "value": "1rem"
+              },
+              {
+                "type": "css",
+                "selector": "*",
+                "property": "box-sizing",
+                "description": "*: box-sizing: border-box",
+                "value": "border-box"
+              },
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "background",
+                "description": "body: background: var(--bg)",
+                "value": "var(--bg)"
+              },
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "color",
+                "description": "body: color: var(--text)",
+                "value": "var(--text)"
+              },
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "font-family",
+                "description": "body: font-family: system-ui,sans-serif",
+                "value": "system-ui,sans-serif"
+              },
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "line-height",
+                "description": "body: line-height: 1.6",
+                "value": "1.6"
+              }
+            ],
+            "export_name": "styles.css",
+            "companion_files": {
+              "index.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Moon Studio · responsive portfolio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<a class=\"skip\" href=\"#content\">Skip to content</a>\n<header class=\"site-header\"><a class=\"brand\" href=\"#content\">Moon Studio</a><nav aria-label=\"Main\"><a href=\"#projects\">Projects</a><a href=\"#about\">About</a><a href=\"#contact\">Contact</a></nav></header>\n<main id=\"content\"><section class=\"hero\"><div><p class=\"eyebrow\">Offline · thoughtful · accessible</p><h1>Small projects, bright ideas</h1><p>A quiet portfolio built one useful step at a time.</p><a class=\"button\" href=\"#projects\">Explore projects</a></div><img src=\"assets/moon.svg\" alt=\"Rose crescent moon against a charcoal sky\" width=\"240\" height=\"160\"></section>\n<section id=\"projects\"><h2>Projects</h2><div class=\"cards\"><article class=\"card\"><h3>Moon Notes</h3><p>A local notebook for a quieter evening.</p><a href=\"#about\">About the approach</a></article><article class=\"card\"><h3>Night Planner</h3><p>One small step, with room for rest.</p><a href=\"#contact\">Contact demo</a></article><article class=\"card\"><h3>Moon Ledger</h3><p>Useful data, clearly presented.</p><a href=\"#about\">Read more</a></article></div></section>\n<section id=\"about\"><h2>About</h2><p>We favor small steps, semantic pages, and offline-first projects.</p></section>\n<section id=\"contact\"><h2>Contact</h2><p id=\"demo-note\">Offline demonstration: no message is sent or saved.</p><form aria-describedby=\"demo-note\"><label for=\"name\">Name</label><input id=\"name\" name=\"name\" autocomplete=\"name\" required><label for=\"email\">Email</label><input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"email\" required><label for=\"message\">Message</label><textarea id=\"message\" name=\"message\" rows=\"4\" required></textarea><button type=\"button\">Demo only · nothing is sent</button></form></section></main>\n<footer><p>Moon Studio · built with care · works offline</p></footer>\n</body>\n</html>\n",
+              "assets/moon.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"160\" viewBox=\"0 0 240 160\"><rect width=\"240\" height=\"160\" fill=\"#19171c\"/><circle cx=\"120\" cy=\"80\" r=\"52\" fill=\"#ffb4cc\"/><circle cx=\"143\" cy=\"62\" r=\"48\" fill=\"#19171c\"/></svg>"
+            }
+          }
+        },
+        {
+          "id": "studio-cards",
+          "title": "Moon Studio · useful components",
+          "minutes": 12,
+          "theory": "Build the project grid and card surfaces on the supplied token foundation. Reusable class rules keep all cards coherent. A subtle border, rounded corners, and restrained shadow distinguish the surface without hiding content.\n\nKeyboard focus is a component state, not final decoration. Include clear rings for links and buttons now. View the exported page at both narrow and wide widths before continuing.",
+          "examples": [
+            {
+              "code": ".cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--space)}",
+              "output": "",
+              "annotation": "The grid adapts around the actual available space."
+            },
+            {
+              "code": ".card{background:var(--panel);border-radius:1rem;padding:1.3rem}",
+              "output": "",
+              "annotation": "Shared rules style every project card."
+            }
+          ],
+          "mistakes": "A structural check can't prove that an outline is visually unobscured in every layout.",
+          "project": "Moon Studio CSS · 2 / 4",
+          "exercise": {
+            "task": "Add .cards grid with an auto-fit minmax column template and gap:var(--space). Give .card background:var(--panel), border-radius:1rem, padding:1.3rem. Add a:focus-visible and button:focus-visible outline:3px solid var(--accent). Keep the supplied foundation.",
+            "starter": ":root{--bg:#19171c;--panel:#29252e;--text:#f5eef3;--accent:#ffb4cc;--space:1rem}\n*{box-sizing:border-box}body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}\n/* Build the cards and focus states. */",
+            "solution": ":root{\n  --bg:#19171c; --panel:#29252e; --text:#f5eef3; --muted:#d0beca;\n  --accent:#ffb4cc; --line:#65515e; --space:1rem;\n}\n*{box-sizing:border-box}\nhtml{scroll-behavior:smooth}\nbody{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}\nimg{max-width:100%;height:auto}\na{color:var(--accent);text-underline-offset:.2em}\na:hover{text-decoration-thickness:.18em}\na:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{\n  outline:3px solid var(--accent);outline-offset:4px;\n}\n.skip{position:absolute;top:-5rem;left:1rem;padding:.7rem;background:var(--bg)}\n.skip:focus{top:1rem;z-index:10}\n.site-header,main,footer{width:min(100%,70rem);margin-inline:auto;padding:clamp(1rem,4vw,2rem)}\n.site-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space)}\nnav{display:flex;flex-wrap:wrap;gap:var(--space)}\n.brand{font-weight:700}\n.hero{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}\nh1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.15;max-width:18ch}\np{max-width:65ch}\n.eyebrow{color:var(--muted)}\nsection{margin-block:2rem;scroll-margin-top:1rem}\n.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--space)}\n.card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:1.3rem;box-shadow:0 .7rem 2rem #0005;transition:transform 150ms ease}\n.card:hover{transform:translateY(-3px)}\n.button,button{display:inline-block;background:var(--accent);color:var(--bg);padding:.7rem 1rem;border:0;border-radius:.6rem;font:inherit;font-weight:700}\nlabel{display:block;margin-block-start:1rem}\ninput,textarea{display:block;width:100%;max-width:38rem;padding:.7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--panel);color:var(--text);font:inherit}\nbutton{margin-block-start:1rem}\nfooter{color:var(--muted)}\n@media(min-width:48rem){.hero{grid-template-columns:2fr 1fr}}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}\n@media print{body{background:white;color:black}.site-header,form,.skip{display:none}.card{box-shadow:none;border:1px solid black}a{color:black}footer{color:black}}\n",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Use the fluid-grid pattern rather than fixed card widths.",
+              "Keep the surface tokens.",
+              "Include keyboard states alongside visual polish."
+            ],
+            "why": "The repeated project content shares a responsive, keyboard-aware component system.",
+            "rules": [
+              {
+                "type": "css",
+                "selector": ":root",
+                "property": "--bg",
+                "description": ":root: --bg: #19171c",
+                "value": "#19171c"
+              },
+              {
+                "type": "css",
+                "selector": ":root",
+                "property": "--panel",
+                "description": ":root: --panel: #29252e",
+                "value": "#29252e"
+              },
+              {
+                "type": "css",
+                "selector": ":root",
+                "property": "--text",
+                "description": ":root: --text: #f5eef3",
+                "value": "#f5eef3"
+              },
+              {
+                "type": "css",
+                "selector": ":root",
+                "property": "--accent",
+                "description": ":root: --accent: #ffb4cc",
+                "value": "#ffb4cc"
+              },
+              {
+                "type": "css",
+                "selector": ":root",
+                "property": "--space",
+                "description": ":root: --space: 1rem",
+                "value": "1rem"
+              },
+              {
+                "type": "css",
+                "selector": "*",
+                "property": "box-sizing",
+                "description": "*: box-sizing: border-box",
+                "value": "border-box"
+              },
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "background",
+                "description": "body: background: var(--bg)",
+                "value": "var(--bg)"
+              },
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "color",
+                "description": "body: color: var(--text)",
+                "value": "var(--text)"
+              },
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "font-family",
+                "description": "body: font-family: system-ui,sans-serif",
+                "value": "system-ui,sans-serif"
+              },
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "line-height",
+                "description": "body: line-height: 1.6",
+                "value": "1.6"
+              },
+              {
+                "type": "css",
+                "selector": ".cards",
+                "property": "display",
+                "description": ".cards: display: grid",
+                "value": "grid"
+              },
+              {
+                "type": "css",
+                "selector": ".cards",
+                "property": "grid-template-columns",
+                "description": ".cards: grid-template-columns",
+                "value_contains": "auto-fit"
+              },
+              {
+                "type": "css",
+                "selector": ".cards",
+                "property": "gap",
+                "description": ".cards: gap: var(--space)",
+                "value": "var(--space)"
+              },
+              {
+                "type": "css",
+                "selector": ".card",
+                "property": "background",
+                "description": ".card: background: var(--panel)",
+                "value": "var(--panel)"
+              },
+              {
+                "type": "css",
+                "selector": ".card",
+                "property": "border-radius",
+                "description": ".card: border-radius: 1rem",
+                "value": "1rem"
+              },
+              {
+                "type": "css",
+                "selector": ".card",
+                "property": "padding",
+                "description": ".card: padding: 1.3rem",
+                "value": "1.3rem"
+              },
+              {
+                "type": "css",
+                "selector": "a:focus-visible",
+                "property": "outline",
+                "description": "a:focus-visible: outline: 3px solid var(--accent)",
+                "value": "3px solid var(--accent)"
+              },
+              {
+                "type": "css",
+                "selector": "button:focus-visible",
+                "property": "outline",
+                "description": "button:focus-visible: outline: 3px solid var(--accent)",
+                "value": "3px solid var(--accent)"
+              }
+            ],
+            "export_name": "styles.css",
+            "companion_files": {
+              "index.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Moon Studio · responsive portfolio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<a class=\"skip\" href=\"#content\">Skip to content</a>\n<header class=\"site-header\"><a class=\"brand\" href=\"#content\">Moon Studio</a><nav aria-label=\"Main\"><a href=\"#projects\">Projects</a><a href=\"#about\">About</a><a href=\"#contact\">Contact</a></nav></header>\n<main id=\"content\"><section class=\"hero\"><div><p class=\"eyebrow\">Offline · thoughtful · accessible</p><h1>Small projects, bright ideas</h1><p>A quiet portfolio built one useful step at a time.</p><a class=\"button\" href=\"#projects\">Explore projects</a></div><img src=\"assets/moon.svg\" alt=\"Rose crescent moon against a charcoal sky\" width=\"240\" height=\"160\"></section>\n<section id=\"projects\"><h2>Projects</h2><div class=\"cards\"><article class=\"card\"><h3>Moon Notes</h3><p>A local notebook for a quieter evening.</p><a href=\"#about\">About the approach</a></article><article class=\"card\"><h3>Night Planner</h3><p>One small step, with room for rest.</p><a href=\"#contact\">Contact demo</a></article><article class=\"card\"><h3>Moon Ledger</h3><p>Useful data, clearly presented.</p><a href=\"#about\">Read more</a></article></div></section>\n<section id=\"about\"><h2>About</h2><p>We favor small steps, semantic pages, and offline-first projects.</p></section>\n<section id=\"contact\"><h2>Contact</h2><p id=\"demo-note\">Offline demonstration: no message is sent or saved.</p><form aria-describedby=\"demo-note\"><label for=\"name\">Name</label><input id=\"name\" name=\"name\" autocomplete=\"name\" required><label for=\"email\">Email</label><input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"email\" required><label for=\"message\">Message</label><textarea id=\"message\" name=\"message\" rows=\"4\" required></textarea><button type=\"button\">Demo only · nothing is sent</button></form></section></main>\n<footer><p>Moon Studio · built with care · works offline</p></footer>\n</body>\n</html>\n",
+              "assets/moon.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"160\" viewBox=\"0 0 240 160\"><rect width=\"240\" height=\"160\" fill=\"#19171c\"/><circle cx=\"120\" cy=\"80\" r=\"52\" fill=\"#ffb4cc\"/><circle cx=\"143\" cy=\"62\" r=\"48\" fill=\"#19171c\"/></svg>"
+            }
+          }
+        },
+        {
+          "id": "studio-responsive",
+          "title": "Moon Studio · adapt the full page",
+          "minutes": 12,
+          "theory": "The header should wrap, not clip navigation. The hero starts as one column and gains a second at 48rem. Images retain their aspect ratio, while a clamped heading responds within sensible bounds.\n\nInspect the supplied form and long text as well as the cards. A responsive page is a whole experience: no horizontal overflow, clipped labels, or unreachable controls. Use the browser's narrow viewport and zoom rather than assuming a passed media-query rule proves the layout.",
+          "examples": [
+            {
+              "code": ".site-header{display:flex;flex-wrap:wrap}nav{display:flex;flex-wrap:wrap}",
+              "output": "",
+              "annotation": "Both levels can wrap."
+            },
+            {
+              "code": ".hero{display:grid;grid-template-columns:1fr}@media(min-width:48rem){.hero{grid-template-columns:2fr 1fr}}",
+              "output": "",
+              "annotation": "Content determines the enhancement breakpoint."
+            }
+          ],
+          "mistakes": "A large desktop screenshot alone doesn't validate responsive behavior.",
+          "project": "Moon Studio CSS · 3 / 4",
+          "exercise": {
+            "task": "Complete a wrapping flex .site-header and nav, responsive img max-width:100%/height:auto, .hero single-column default and 2fr 1fr inside @media(min-width:48rem), and clamped h1 sizing. Keep the token/card foundation.",
+            "starter": ":root{\n  --bg:#19171c; --panel:#29252e; --text:#f5eef3; --muted:#d0beca;\n  --accent:#ffb4cc; --line:#65515e; --space:1rem;\n}\n*{box-sizing:border-box}\nhtml{scroll-behavior:smooth}\nbody{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}\nimg{max-width:100%;height:auto}\na{color:var(--accent);text-underline-offset:.2em}\na:hover{text-decoration-thickness:.18em}\na:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{\n  outline:3px solid var(--accent);outline-offset:4px;\n}\n.skip{position:absolute;top:-5rem;left:1rem;padding:.7rem;background:var(--bg)}\n.skip:focus{top:1rem;z-index:10}\n\n/* Add full-page layout, cards, and responsive enhancement. */",
+            "solution": ":root{\n  --bg:#19171c; --panel:#29252e; --text:#f5eef3; --muted:#d0beca;\n  --accent:#ffb4cc; --line:#65515e; --space:1rem;\n}\n*{box-sizing:border-box}\nhtml{scroll-behavior:smooth}\nbody{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}\nimg{max-width:100%;height:auto}\na{color:var(--accent);text-underline-offset:.2em}\na:hover{text-decoration-thickness:.18em}\na:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{\n  outline:3px solid var(--accent);outline-offset:4px;\n}\n.skip{position:absolute;top:-5rem;left:1rem;padding:.7rem;background:var(--bg)}\n.skip:focus{top:1rem;z-index:10}\n.site-header,main,footer{width:min(100%,70rem);margin-inline:auto;padding:clamp(1rem,4vw,2rem)}\n.site-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space)}\nnav{display:flex;flex-wrap:wrap;gap:var(--space)}\n.brand{font-weight:700}\n.hero{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}\nh1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.15;max-width:18ch}\np{max-width:65ch}\n.eyebrow{color:var(--muted)}\nsection{margin-block:2rem;scroll-margin-top:1rem}\n.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--space)}\n.card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:1.3rem;box-shadow:0 .7rem 2rem #0005;transition:transform 150ms ease}\n.card:hover{transform:translateY(-3px)}\n.button,button{display:inline-block;background:var(--accent);color:var(--bg);padding:.7rem 1rem;border:0;border-radius:.6rem;font:inherit;font-weight:700}\nlabel{display:block;margin-block-start:1rem}\ninput,textarea{display:block;width:100%;max-width:38rem;padding:.7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--panel);color:var(--text);font:inherit}\nbutton{margin-block-start:1rem}\nfooter{color:var(--muted)}\n@media(min-width:48rem){.hero{grid-template-columns:2fr 1fr}}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}\n@media print{body{background:white;color:black}.site-header,form,.skip{display:none}.card{box-shadow:none;border:1px solid black}a{color:black}footer{color:black}}\n",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Keep a readable narrow default.",
+              "Place the two-column enhancement in the media query.",
+              "Test the actual exported page at 320px and 200% zoom."
+            ],
+            "why": "The content has a deliberate narrow-to-wide layout without remote assets.",
+            "rules": [
+              {
+                "type": "css",
+                "selector": ":root",
+                "property": "--bg",
+                "description": ":root: --bg: #19171c",
+                "value": "#19171c"
+              },
+              {
+                "type": "css",
+                "selector": ":root",
+                "property": "--panel",
+                "description": ":root: --panel: #29252e",
+                "value": "#29252e"
+              },
+              {
+                "type": "css",
+                "selector": ":root",
+                "property": "--text",
+                "description": ":root: --text: #f5eef3",
+                "value": "#f5eef3"
+              },
+              {
+                "type": "css",
+                "selector": ":root",
+                "property": "--accent",
+                "description": ":root: --accent: #ffb4cc",
+                "value": "#ffb4cc"
+              },
+              {
+                "type": "css",
+                "selector": ":root",
+                "property": "--space",
+                "description": ":root: --space: 1rem",
+                "value": "1rem"
+              },
+              {
+                "type": "css",
+                "selector": "*",
+                "property": "box-sizing",
+                "description": "*: box-sizing: border-box",
+                "value": "border-box"
+              },
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "background",
+                "description": "body: background: var(--bg)",
+                "value": "var(--bg)"
+              },
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "color",
+                "description": "body: color: var(--text)",
+                "value": "var(--text)"
+              },
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "font-family",
+                "description": "body: font-family: system-ui,sans-serif",
+                "value": "system-ui,sans-serif"
+              },
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "line-height",
+                "description": "body: line-height: 1.6",
+                "value": "1.6"
+              },
+              {
+                "type": "css",
+                "selector": ".cards",
+                "property": "display",
+                "description": ".cards: display: grid",
+                "value": "grid"
+              },
+              {
+                "type": "css",
+                "selector": ".cards",
+                "property": "grid-template-columns",
+                "description": ".cards: grid-template-columns",
+                "value_contains": "auto-fit"
+              },
+              {
+                "type": "css",
+                "selector": ".cards",
+                "property": "gap",
+                "description": ".cards: gap: var(--space)",
+                "value": "var(--space)"
+              },
+              {
+                "type": "css",
+                "selector": ".card",
+                "property": "background",
+                "description": ".card: background: var(--panel)",
+                "value": "var(--panel)"
+              },
+              {
+                "type": "css",
+                "selector": ".card",
+                "property": "border-radius",
+                "description": ".card: border-radius: 1rem",
+                "value": "1rem"
+              },
+              {
+                "type": "css",
+                "selector": ".card",
+                "property": "padding",
+                "description": ".card: padding: 1.3rem",
+                "value": "1.3rem"
+              },
+              {
+                "type": "css",
+                "selector": "a:focus-visible",
+                "property": "outline",
+                "description": "a:focus-visible: outline: 3px solid var(--accent)",
+                "value": "3px solid var(--accent)"
+              },
+              {
+                "type": "css",
+                "selector": "button:focus-visible",
+                "property": "outline",
+                "description": "button:focus-visible: outline: 3px solid var(--accent)",
+                "value": "3px solid var(--accent)"
+              },
+              {
+                "type": "css",
+                "selector": ".site-header",
+                "property": "display",
+                "description": ".site-header: display: flex",
+                "value": "flex"
+              },
+              {
+                "type": "css",
+                "selector": ".site-header",
+                "property": "flex-wrap",
+                "description": ".site-header: flex-wrap: wrap",
+                "value": "wrap"
+              },
+              {
+                "type": "css",
+                "selector": "nav",
+                "property": "display",
+                "description": "nav: display: flex",
+                "value": "flex"
+              },
+              {
+                "type": "css",
+                "selector": "nav",
+                "property": "flex-wrap",
+                "description": "nav: flex-wrap: wrap",
+                "value": "wrap"
+              },
+              {
+                "type": "css",
+                "selector": "img",
+                "property": "max-width",
+                "description": "img: max-width: 100%",
+                "value": "100%"
+              },
+              {
+                "type": "css",
+                "selector": "img",
+                "property": "height",
+                "description": "img: height: auto",
+                "value": "auto"
+              },
+              {
+                "type": "css",
+                "selector": ".hero",
+                "property": "grid-template-columns",
+                "description": ".hero: grid-template-columns: 1fr",
+                "value": "1fr"
+              },
+              {
+                "type": "css",
+                "selector": ".hero",
+                "property": "grid-template-columns",
+                "description": ".hero: grid-template-columns: 2fr 1fr",
+                "at": "min-width:48rem",
+                "value": "2fr 1fr"
+              },
+              {
+                "type": "css",
+                "selector": "h1",
+                "property": "font-size",
+                "description": "h1: font-size",
+                "value_contains": "clamp("
+              }
+            ],
+            "export_name": "styles.css",
+            "companion_files": {
+              "index.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Moon Studio · responsive portfolio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<a class=\"skip\" href=\"#content\">Skip to content</a>\n<header class=\"site-header\"><a class=\"brand\" href=\"#content\">Moon Studio</a><nav aria-label=\"Main\"><a href=\"#projects\">Projects</a><a href=\"#about\">About</a><a href=\"#contact\">Contact</a></nav></header>\n<main id=\"content\"><section class=\"hero\"><div><p class=\"eyebrow\">Offline · thoughtful · accessible</p><h1>Small projects, bright ideas</h1><p>A quiet portfolio built one useful step at a time.</p><a class=\"button\" href=\"#projects\">Explore projects</a></div><img src=\"assets/moon.svg\" alt=\"Rose crescent moon against a charcoal sky\" width=\"240\" height=\"160\"></section>\n<section id=\"projects\"><h2>Projects</h2><div class=\"cards\"><article class=\"card\"><h3>Moon Notes</h3><p>A local notebook for a quieter evening.</p><a href=\"#about\">About the approach</a></article><article class=\"card\"><h3>Night Planner</h3><p>One small step, with room for rest.</p><a href=\"#contact\">Contact demo</a></article><article class=\"card\"><h3>Moon Ledger</h3><p>Useful data, clearly presented.</p><a href=\"#about\">Read more</a></article></div></section>\n<section id=\"about\"><h2>About</h2><p>We favor small steps, semantic pages, and offline-first projects.</p></section>\n<section id=\"contact\"><h2>Contact</h2><p id=\"demo-note\">Offline demonstration: no message is sent or saved.</p><form aria-describedby=\"demo-note\"><label for=\"name\">Name</label><input id=\"name\" name=\"name\" autocomplete=\"name\" required><label for=\"email\">Email</label><input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"email\" required><label for=\"message\">Message</label><textarea id=\"message\" name=\"message\" rows=\"4\" required></textarea><button type=\"button\">Demo only · nothing is sent</button></form></section></main>\n<footer><p>Moon Studio · built with care · works offline</p></footer>\n</body>\n</html>\n",
+              "assets/moon.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"160\" viewBox=\"0 0 240 160\"><rect width=\"240\" height=\"160\" fill=\"#19171c\"/><circle cx=\"120\" cy=\"80\" r=\"52\" fill=\"#ffb4cc\"/><circle cx=\"143\" cy=\"62\" r=\"48\" fill=\"#19171c\"/></svg>"
+            }
+          }
+        },
+        {
+          "id": "moon-studio",
+          "title": "Moon Studio · finish and export",
+          "minutes": 12,
+          "theory": "Finish the site with visible skip-link focus, inherited form typography, reduced-motion overrides, and print presentation. Your output is a complete styled one-page portfolio with project cards, About content, and an honest non-submitting contact demo.\n\nExport the ZIP, extract it, and open index.html. Follow section links, use only the keyboard, try narrow and wide widths, zoom, enable reduced motion, and inspect print preview. The bundled local SVG needs no internet. The checker verifies authored properties and query contexts, not every computed style or accessibility requirement.\n\nYou can combine these techniques with the separate HTML course's three-page site. Preserve your custom earlier exports before replacing reference companion files.",
+          "examples": [
+            {
+              "code": ".skip:focus{top:1rem}input,textarea{font:inherit;width:100%}",
+              "output": "",
+              "annotation": "Keyboard access and readable controls are part of completion."
+            },
+            {
+              "code": "@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}",
+              "output": "",
+              "annotation": "Reduced motion is considered alongside screen and print states."
+            }
+          ],
+          "mistakes": "Passing declaration checks is not a full computed-style, contrast, or browser-conformance audit.",
+          "project": "Moon Studio CSS · 4 / 4",
+          "exercise": {
+            "task": "Finish all portfolio styles. Keep tokens/cards/responsive layout; make .skip:focus top:1rem, input width:100%, textarea font:inherit. In reduced motion set .card transition:none, .card:hover transform:none, html scroll-behavior:auto. In print set body background:white and form display:none. Export and manually review the complete offline page.",
+            "starter": ":root{\n  --bg:#19171c; --panel:#29252e; --text:#f5eef3; --muted:#d0beca;\n  --accent:#ffb4cc; --line:#65515e; --space:1rem;\n}\n*{box-sizing:border-box}\nhtml{scroll-behavior:smooth}\nbody{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}\nimg{max-width:100%;height:auto}\na{color:var(--accent);text-underline-offset:.2em}\na:hover{text-decoration-thickness:.18em}\na:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{\n  outline:3px solid var(--accent);outline-offset:4px;\n}\n.skip{position:absolute;top:-5rem;left:1rem;padding:.7rem;background:var(--bg)}\n.skip:focus{top:1rem;z-index:10}\n.site-header,main,footer{width:min(100%,70rem);margin-inline:auto;padding:clamp(1rem,4vw,2rem)}\n.site-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space)}\nnav{display:flex;flex-wrap:wrap;gap:var(--space)}\n.brand{font-weight:700}\n.hero{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}\nh1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.15;max-width:18ch}\np{max-width:65ch}\n.eyebrow{color:var(--muted)}\nsection{margin-block:2rem;scroll-margin-top:1rem}\n.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--space)}\n.card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:1.3rem;box-shadow:0 .7rem 2rem #0005;transition:transform 150ms ease}\n.card:hover{transform:translateY(-3px)}\n.button,button{display:inline-block;background:var(--accent);color:var(--bg);padding:.7rem 1rem;border:0;border-radius:.6rem;font:inherit;font-weight:700}\nlabel{display:block;margin-block-start:1rem}\ninput,textarea{display:block;width:100%;max-width:38rem;padding:.7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--panel);color:var(--text);font:inherit}\nbutton{margin-block-start:1rem}\nfooter{color:var(--muted)}\n@media(min-width:48rem){.hero{grid-template-columns:2fr 1fr}}\n\n/* Finish reduced-motion and print support. */",
+            "solution": ":root{\n  --bg:#19171c; --panel:#29252e; --text:#f5eef3; --muted:#d0beca;\n  --accent:#ffb4cc; --line:#65515e; --space:1rem;\n}\n*{box-sizing:border-box}\nhtml{scroll-behavior:smooth}\nbody{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}\nimg{max-width:100%;height:auto}\na{color:var(--accent);text-underline-offset:.2em}\na:hover{text-decoration-thickness:.18em}\na:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{\n  outline:3px solid var(--accent);outline-offset:4px;\n}\n.skip{position:absolute;top:-5rem;left:1rem;padding:.7rem;background:var(--bg)}\n.skip:focus{top:1rem;z-index:10}\n.site-header,main,footer{width:min(100%,70rem);margin-inline:auto;padding:clamp(1rem,4vw,2rem)}\n.site-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space)}\nnav{display:flex;flex-wrap:wrap;gap:var(--space)}\n.brand{font-weight:700}\n.hero{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}\nh1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.15;max-width:18ch}\np{max-width:65ch}\n.eyebrow{color:var(--muted)}\nsection{margin-block:2rem;scroll-margin-top:1rem}\n.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--space)}\n.card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:1.3rem;box-shadow:0 .7rem 2rem #0005;transition:transform 150ms ease}\n.card:hover{transform:translateY(-3px)}\n.button,button{display:inline-block;background:var(--accent);color:var(--bg);padding:.7rem 1rem;border:0;border-radius:.6rem;font:inherit;font-weight:700}\nlabel{display:block;margin-block-start:1rem}\ninput,textarea{display:block;width:100%;max-width:38rem;padding:.7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--panel);color:var(--text);font:inherit}\nbutton{margin-block-start:1rem}\nfooter{color:var(--muted)}\n@media(min-width:48rem){.hero{grid-template-columns:2fr 1fr}}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}\n@media print{body{background:white;color:black}.site-header,form,.skip{display:none}.card{box-shadow:none;border:1px solid black}a{color:black}footer{color:black}}\n",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "The supplied HTML already has semantic content and local assets.",
+              "Place preference/print overrides after the base declarations.",
+              "Export all companions and review keyboard, zoom, narrow layout, motion, and print."
+            ],
+            "why": "You built a complete offline responsive portfolio with a coherent palette, adaptable layout, visible keyboard states, and alternate motion/print presentations.",
+            "rules": [
+              {
+                "type": "css",
+                "selector": ":root",
+                "property": "--bg",
+                "description": ":root: --bg: #19171c",
+                "value": "#19171c"
+              },
+              {
+                "type": "css",
+                "selector": ":root",
+                "property": "--panel",
+                "description": ":root: --panel: #29252e",
+                "value": "#29252e"
+              },
+              {
+                "type": "css",
+                "selector": ":root",
+                "property": "--text",
+                "description": ":root: --text: #f5eef3",
+                "value": "#f5eef3"
+              },
+              {
+                "type": "css",
+                "selector": ":root",
+                "property": "--accent",
+                "description": ":root: --accent: #ffb4cc",
+                "value": "#ffb4cc"
+              },
+              {
+                "type": "css",
+                "selector": ":root",
+                "property": "--space",
+                "description": ":root: --space: 1rem",
+                "value": "1rem"
+              },
+              {
+                "type": "css",
+                "selector": "*",
+                "property": "box-sizing",
+                "description": "*: box-sizing: border-box",
+                "value": "border-box"
+              },
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "background",
+                "description": "body: background: var(--bg)",
+                "value": "var(--bg)"
+              },
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "color",
+                "description": "body: color: var(--text)",
+                "value": "var(--text)"
+              },
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "font-family",
+                "description": "body: font-family: system-ui,sans-serif",
+                "value": "system-ui,sans-serif"
+              },
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "line-height",
+                "description": "body: line-height: 1.6",
+                "value": "1.6"
+              },
+              {
+                "type": "css",
+                "selector": ".cards",
+                "property": "display",
+                "description": ".cards: display: grid",
+                "value": "grid"
+              },
+              {
+                "type": "css",
+                "selector": ".cards",
+                "property": "grid-template-columns",
+                "description": ".cards: grid-template-columns",
+                "value_contains": "auto-fit"
+              },
+              {
+                "type": "css",
+                "selector": ".cards",
+                "property": "gap",
+                "description": ".cards: gap: var(--space)",
+                "value": "var(--space)"
+              },
+              {
+                "type": "css",
+                "selector": ".card",
+                "property": "background",
+                "description": ".card: background: var(--panel)",
+                "value": "var(--panel)"
+              },
+              {
+                "type": "css",
+                "selector": ".card",
+                "property": "border-radius",
+                "description": ".card: border-radius: 1rem",
+                "value": "1rem"
+              },
+              {
+                "type": "css",
+                "selector": ".card",
+                "property": "padding",
+                "description": ".card: padding: 1.3rem",
+                "value": "1.3rem"
+              },
+              {
+                "type": "css",
+                "selector": "a:focus-visible",
+                "property": "outline",
+                "description": "a:focus-visible: outline: 3px solid var(--accent)",
+                "value": "3px solid var(--accent)"
+              },
+              {
+                "type": "css",
+                "selector": "button:focus-visible",
+                "property": "outline",
+                "description": "button:focus-visible: outline: 3px solid var(--accent)",
+                "value": "3px solid var(--accent)"
+              },
+              {
+                "type": "css",
+                "selector": ".site-header",
+                "property": "display",
+                "description": ".site-header: display: flex",
+                "value": "flex"
+              },
+              {
+                "type": "css",
+                "selector": ".site-header",
+                "property": "flex-wrap",
+                "description": ".site-header: flex-wrap: wrap",
+                "value": "wrap"
+              },
+              {
+                "type": "css",
+                "selector": "nav",
+                "property": "display",
+                "description": "nav: display: flex",
+                "value": "flex"
+              },
+              {
+                "type": "css",
+                "selector": "nav",
+                "property": "flex-wrap",
+                "description": "nav: flex-wrap: wrap",
+                "value": "wrap"
+              },
+              {
+                "type": "css",
+                "selector": "img",
+                "property": "max-width",
+                "description": "img: max-width: 100%",
+                "value": "100%"
+              },
+              {
+                "type": "css",
+                "selector": "img",
+                "property": "height",
+                "description": "img: height: auto",
+                "value": "auto"
+              },
+              {
+                "type": "css",
+                "selector": ".hero",
+                "property": "grid-template-columns",
+                "description": ".hero: grid-template-columns: 1fr",
+                "value": "1fr"
+              },
+              {
+                "type": "css",
+                "selector": ".hero",
+                "property": "grid-template-columns",
+                "description": ".hero: grid-template-columns: 2fr 1fr",
+                "at": "min-width:48rem",
+                "value": "2fr 1fr"
+              },
+              {
+                "type": "css",
+                "selector": "h1",
+                "property": "font-size",
+                "description": "h1: font-size",
+                "value_contains": "clamp("
+              },
+              {
+                "type": "css",
+                "selector": ".skip:focus",
+                "property": "top",
+                "description": ".skip:focus: top: 1rem",
+                "value": "1rem"
+              },
+              {
+                "type": "css",
+                "selector": "input",
+                "property": "width",
+                "description": "input: width: 100%",
+                "value": "100%"
+              },
+              {
+                "type": "css",
+                "selector": "textarea",
+                "property": "font",
+                "description": "textarea: font: inherit",
+                "value": "inherit"
+              },
+              {
+                "type": "css",
+                "selector": ".card",
+                "property": "transition",
+                "description": ".card: transition: none",
+                "at": "prefers-reduced-motion",
+                "value": "none"
+              },
+              {
+                "type": "css",
+                "selector": ".card:hover",
+                "property": "transform",
+                "description": ".card:hover: transform: none",
+                "at": "prefers-reduced-motion",
+                "value": "none"
+              },
+              {
+                "type": "css",
+                "selector": "html",
+                "property": "scroll-behavior",
+                "description": "html: scroll-behavior: auto",
+                "at": "prefers-reduced-motion",
+                "value": "auto"
+              },
+              {
+                "type": "css",
+                "selector": "body",
+                "property": "background",
+                "description": "body: background: white",
+                "at": "print",
+                "value": "white"
+              },
+              {
+                "type": "css",
+                "selector": "form",
+                "property": "display",
+                "description": "form: display: none",
+                "at": "print",
+                "value": "none"
+              }
+            ],
+            "export_name": "styles.css",
+            "companion_files": {
+              "index.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Moon Studio · responsive portfolio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<a class=\"skip\" href=\"#content\">Skip to content</a>\n<header class=\"site-header\"><a class=\"brand\" href=\"#content\">Moon Studio</a><nav aria-label=\"Main\"><a href=\"#projects\">Projects</a><a href=\"#about\">About</a><a href=\"#contact\">Contact</a></nav></header>\n<main id=\"content\"><section class=\"hero\"><div><p class=\"eyebrow\">Offline · thoughtful · accessible</p><h1>Small projects, bright ideas</h1><p>A quiet portfolio built one useful step at a time.</p><a class=\"button\" href=\"#projects\">Explore projects</a></div><img src=\"assets/moon.svg\" alt=\"Rose crescent moon against a charcoal sky\" width=\"240\" height=\"160\"></section>\n<section id=\"projects\"><h2>Projects</h2><div class=\"cards\"><article class=\"card\"><h3>Moon Notes</h3><p>A local notebook for a quieter evening.</p><a href=\"#about\">About the approach</a></article><article class=\"card\"><h3>Night Planner</h3><p>One small step, with room for rest.</p><a href=\"#contact\">Contact demo</a></article><article class=\"card\"><h3>Moon Ledger</h3><p>Useful data, clearly presented.</p><a href=\"#about\">Read more</a></article></div></section>\n<section id=\"about\"><h2>About</h2><p>We favor small steps, semantic pages, and offline-first projects.</p></section>\n<section id=\"contact\"><h2>Contact</h2><p id=\"demo-note\">Offline demonstration: no message is sent or saved.</p><form aria-describedby=\"demo-note\"><label for=\"name\">Name</label><input id=\"name\" name=\"name\" autocomplete=\"name\" required><label for=\"email\">Email</label><input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"email\" required><label for=\"message\">Message</label><textarea id=\"message\" name=\"message\" rows=\"4\" required></textarea><button type=\"button\">Demo only · nothing is sent</button></form></section></main>\n<footer><p>Moon Studio · built with care · works offline</p></footer>\n</body>\n</html>\n",
+              "assets/moon.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"160\" viewBox=\"0 0 240 160\"><rect width=\"240\" height=\"160\" fill=\"#19171c\"/><circle cx=\"120\" cy=\"80\" r=\"52\" fill=\"#ffb4cc\"/><circle cx=\"143\" cy=\"62\" r=\"48\" fill=\"#19171c\"/></svg>"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

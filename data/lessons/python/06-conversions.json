@@ -1,0 +1,18 @@
+{
+  "id":"conversions","title":"From text to numbers","minutes":6,
+  "theory":"Input arrives as text. To calculate with it, convert it: int(\"12\") creates the integer 12, and float(\"2.5\") creates the decimal value 2.5. str(12) does the reverse and creates text.\n\nYou can write minutes = int(input()) to read a line and immediately convert it. A value such as \"twelve\" can't be converted with int(); Python reports ValueError. Later you'll learn to handle that gracefully.\n\nUse type(value).__name__ when exploring a value's type. For your first complete exercise, combine input, conversion, arithmetic, and a message.",
+  "examples":[
+    {"code":"text = \"12\"\nnumber = int(text)\nprint(number + 3)","output":"15\n","annotation":"Converting first makes + perform arithmetic instead of text joining."},
+    {"code":"print(\"2\" + \"3\")\nprint(int(\"2\") + int(\"3\"))","output":"23\n5\n","annotation":"The same characters represent different kinds of values before and after conversion."}
+  ],
+  "mistakes":"int(\"2.5\") fails because that text doesn't represent a whole number. Use float() for decimals. Be careful not to add a string directly to an integer.",
+  "exercise":{
+    "task":"Read a whole number of study minutes with input(). Convert it using int(). Each lesson takes 5 minutes. Print You can study N full lessons. where N is the number of complete five-minute lessons that fit.",
+    "starter":"# Read minutes, calculate full lessons, and print a sentence.\n",
+    "solution":"minutes = int(input())\nlessons = minutes // 5\nprint(f\"You can study {lessons} full lessons.\")",
+    "rules":[{"type":"ast","node":"Call","call":"input","description":"input()"},{"type":"ast","node":"Call","call":"int","description":"int() conversion"},{"type":"ast","node":"FloorDiv","description":"floor division"}],
+    "tests":[{"stdin":"23\n","stdout":"You can study 4 full lessons.\n"},{"stdin":"0\n","stdout":"You can study 0 full lessons.\n"},{"stdin":"10\n","stdout":"You can study 2 full lessons.\n"}],
+    "hints":["Read the minutes as text, convert them, then work out complete groups of five.","Use minutes = int(input()) and lessons = minutes // 5.","Finish with print(f\"You can study {lessons} full lessons.\")."],
+    "why":"Conversion enables arithmetic. Floor division discards the leftover minutes so you only count complete lessons. You've connected all six fundamentals."
+  }
+}

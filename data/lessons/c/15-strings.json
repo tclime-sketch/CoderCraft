@@ -1,0 +1,18 @@
+{
+  "id":"strings","title":"Text is an array with an ending","minutes":7,
+  "theory":"A C string is a sequence of char values ending in a zero byte, written '\\0'. char name[] = \"Luna\"; has room for four letters plus that terminator.\n\nstrlen from <string.h> counts bytes before the terminator, not the array's full capacity. strcmp compares two strings and returns zero when their contents match. == on arrays or pointers doesn't compare text contents.\n\nA string's destination must have enough space for every byte plus the terminator. String literals should not be modified; use a writable char array when you want to change a character.",
+  "examples":[
+    {"code":"#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char name[] = \"Luna\";\n    printf(\"%zu\\n\", strlen(name));\n    printf(\"%zu\\n\", sizeof name);\n    return 0;\n}\n","output":"4\n5\n","annotation":"The storage includes a terminator that strlen doesn't count."},
+    {"code":"#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char action[] = \"list\";\n    if (strcmp(action, \"list\") == 0) puts(\"Show the list\");\n    return 0;\n}\n","output":"Show the list\n","annotation":"strcmp compares the bytes of the strings rather than their addresses."}
+  ],
+  "mistakes":"Don't use == to compare string contents. A char array without a terminating zero is not safe to pass to strlen or %s.",
+  "exercise":{
+    "task":"Read a single word into the provided 32-byte array using scanf(\"%31s\", name). If the word equals moon using strcmp, print Hello, moon. Otherwise print Not the moon. Then print Bytes: N using strlen.",
+    "starter":"#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char name[32] = {0};\n    /* Read a bounded word, compare its contents, and show its byte length. */\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char name[32] = {0};\n    if (scanf(\"%31s\", name) != 1) return 0;\n    if (strcmp(name, \"moon\") == 0) puts(\"Hello, moon.\");\n    else puts(\"Not the moon.\");\n    printf(\"Bytes: %zu\\n\", strlen(name));\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"\\bstrcmp\\s*\\(","description":"strcmp() for text comparison"},{"type":"regex","pattern":"\\bstrlen\\s*\\(","description":"strlen()"}],
+    "tests":[{"stdin":"moon\n","stdout":"Hello, moon.\nBytes: 4\n"},{"stdin":"star\n","stdout":"Not the moon.\nBytes: 4\n"},{"stdin":"C\n","stdout":"Not the moon.\nBytes: 1\n"}],
+    "hints":["A 32-byte array can safely hold 31 input characters plus '\\0'.","strcmp(name, \"moon\") == 0 means the contents match.","Use %zu for strlen's size_t result. The array name already supplies the destination for scanf's %s."],
+    "why":"Bounded input leaves room for the string terminator. Content comparison and byte counting use the appropriate standard-library operations."
+  }
+}

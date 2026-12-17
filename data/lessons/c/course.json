@@ -1,0 +1,13 @@
+{
+  "id":"c","title":"C","language":"c","symbol":"C","order":2,
+  "description":"Understand what happens underneath.",
+  "outcome":"From your first compiled program to Moon Tasks, a terminal organizer. Explore GTK only when you're ready.",
+  "levels":[
+    {"id":"fundamentals","title":"From source to a small program","description":"Understand compilation, values, output, characters, and checked input.","lessons":["01-hello.json","02-variables.json","03-arithmetic.json","04-decimals.json","05-characters.json","06-input.json"]},
+    {"id":"logic","title":"Make your program choose","description":"Conditions, boolean expressions, loops, and a little study-planning project.","lessons":["07-conditions.json","08-boolean.json","09-switch.json","10-for.json","11-while.json","12-study-planner.json"]},
+    {"id":"collections","title":"Keep related things together","description":"Arrays, bounds, C strings, line input, structures, and a tiny catalog.","lessons":["13-arrays.json","14-bounds.json","15-strings.json","16-lines.json","17-structs.json","18-catalog.json"]},
+    {"id":"functions","title":"Small jobs, clear interfaces","description":"Functions, declarations, array parameters, scope, module boundaries, and repeatable tests.","lessons":["19-functions.json","20-prototypes.json","21-array-functions.json","22-scope.json","23-modules.json","24-assertions.json"]},
+    {"id":"memory","title":"Know where your data lives","description":"Addresses, pointers, array traversal, heap allocation, resizing, and file ownership.","lessons":["25-addresses.json","26-pointers.json","27-pointer-arrays.json","28-allocation.json","29-resizing.json","30-files.json"]},
+    {"id":"projects","title":"Moon Tasks, your terminal companion","description":"An optional GTK horizon, then six automatically verified checkpoints for a safe, persistent terminal app.","lessons":["31-optional-gtk.json","32-model.json","33-add.json","34-complete.json","35-remove.json","36-storage.json","37-moon-tasks.json"]}
+  ]
+}

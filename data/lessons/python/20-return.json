@@ -1,0 +1,18 @@
+{
+  "id":"return","title":"Give a result back","minutes":6,
+  "theory":"print() displays a value; return gives a value back to the caller. A function that calculates something should usually return the result so other code can use it.\n\nreturn also stops that function call immediately. If execution reaches the end without return, Python returns None.\n\nKeep calculations separate from display. A function such as full_lessons(minutes) can then be used by a terminal program, a test, or a button in a GUI.",
+  "examples":[
+    {"code":"def double(number):\n    return number * 2\n\nresult = double(4)\nprint(result + 1)","output":"9\n","annotation":"The returned value can participate in another calculation."},
+    {"code":"def safe_count(number):\n    if number < 0:\n        return 0\n    return number\n\nprint(safe_count(-2))\nprint(safe_count(5))","output":"0\n5\n","annotation":"An early return handles an edge case before the normal path."}
+  ],
+  "mistakes":"Printing inside a calculation function doesn't return the printed value. Code after an unconditional return in the same path will never run.",
+  "exercise":{
+    "task":"Define full_lessons(minutes). Return the number of complete five-minute lessons that fit. Return 0 for negative minutes. Don't print or read input; the caller supplies the value.",
+    "starter":"def full_lessons(minutes):\n    pass\n",
+    "solution":"def full_lessons(minutes):\n    if minutes < 0:\n        return 0\n    return minutes // 5",
+    "rules":[{"type":"ast","node":"FunctionDef","name":"full_lessons","description":"full_lessons(minutes)"},{"type":"ast","node":"Return","description":"a return statement"}],
+    "tests":[{"assertions":"assert learner.full_lessons(23) == 4\nassert learner.full_lessons(5) == 1\nassert learner.full_lessons(0) == 0\nassert learner.full_lessons(-8) == 0","stdout":""}],
+    "hints":["Reuse the arithmetic from Fundamentals, but give the value back instead of displaying it.","Check for negative minutes first, then return minutes // 5.","Use if minutes < 0: return 0, followed by a separate return minutes // 5."],
+    "why":"The returned integer is independent of any interface. The edge-case guard makes the function safe for a caller that supplies a negative duration."
+  }
+}

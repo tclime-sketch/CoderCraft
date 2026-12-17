@@ -1,0 +1,18 @@
+{
+  "id":"conditions","title":"Choose a path","minutes":6,
+  "theory":"An if statement runs a block only when its condition is true. An else block handles the other case. Use elif for an additional condition.\n\nA colon begins each block, and indentation shows which statements belong to it. Conventionally use four spaces. Comparison operators include == (equal), != (not equal), <, >, <=, and >=.\n\nThe first matching branch runs; later elif and else branches are skipped. This gives your program a choice instead of a fixed sequence.",
+  "examples":[
+    {"code":"minutes = 12\nif minutes >= 10:\n    print(\"Time for a lesson\")\nelse:\n    print(\"A quick review\")","output":"Time for a lesson\n","annotation":"The condition is true, so the first indented block runs."},
+    {"code":"score = 7\nif score >= 9:\n    print(\"Full moon\")\nelif score >= 5:\n    print(\"Growing moon\")\nelse:\n    print(\"New moon\")","output":"Growing moon\n","annotation":"elif checks another possibility only if the previous condition was false."}
+  ],
+  "mistakes":"= assigns; == compares. A colon and indentation are both required. Two separate if statements are not the same as if/elif: both separate statements might run.",
+  "exercise":{
+    "task":"Read study minutes as an integer. If the number is at least 15 print Full lesson. Otherwise, if it's at least 5 print Quick review. For smaller numbers print Rest tonight.",
+    "starter":"minutes = int(input())\n# Choose exactly one message.\n",
+    "solution":"minutes = int(input())\nif minutes >= 15:\n    print(\"Full lesson\")\nelif minutes >= 5:\n    print(\"Quick review\")\nelse:\n    print(\"Rest tonight\")",
+    "rules":[{"type":"ast","node":"If","description":"an if statement"}],
+    "tests":[{"stdin":"15\n","stdout":"Full lesson\n"},{"stdin":"5\n","stdout":"Quick review\n"},{"stdin":"4\n","stdout":"Rest tonight\n"},{"stdin":"30\n","stdout":"Full lesson\n"}],
+    "hints":["Check the largest threshold first.","Use if minutes >= 15, followed by elif minutes >= 5, followed by else.","Each branch needs a colon. Indent its print() call four spaces."],
+    "why":"Checking the largest threshold first ensures fifteen minutes doesn't accidentally take the smaller five-minute branch."
+  }
+}

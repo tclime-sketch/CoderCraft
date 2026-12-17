@@ -1,0 +1,18 @@
+{
+  "id":"dictionaries","title":"Values with meaningful keys","minutes":6,
+  "theory":"A dictionary stores key–value pairs. Instead of remembering a position, look up a value by a meaningful key: profile[\"name\"]. Write pairs inside braces with a colon between key and value.\n\nAssign to a key to add or replace a value. Use .get(key, default) when a key may be absent. Loop over .items() to visit each key and value together.\n\nDictionaries make useful records: a learner profile, app settings, or information about a lesson.",
+  "examples":[
+    {"code":"profile = {\"name\": \"Luna\", \"xp\": 25}\nprofile[\"xp\"] += 25\nprint(profile[\"xp\"])","output":"50\n","annotation":"You can update the value stored under an existing key."},
+    {"code":"settings = {\"theme\": \"night\"}\nprint(settings.get(\"sound\", \"off\"))","output":"off\n","annotation":"get supplies a fallback without adding the missing key."}
+  ],
+  "mistakes":"Accessing an absent key with square brackets raises KeyError. Quote text keys: profile[name] looks up the variable name first.",
+  "exercise":{
+    "task":"Create profile with name set to Luna and xp set to 50. Add 25 to xp using the dictionary value. Print Luna: 75 XP using values from profile. Also print profile.get(\"streak\", 0) on the next line.",
+    "starter":"# Store a profile and award one lesson's XP.\n",
+    "solution":"profile = {\"name\": \"Luna\", \"xp\": 50}\nprofile[\"xp\"] += 25\nprint(f\"{profile['name']}: {profile['xp']} XP\")\nprint(profile.get(\"streak\", 0))",
+    "rules":[{"type":"ast","node":"Dict","description":"a dictionary"},{"type":"ast","node":"Call","call":"get","description":".get() with a fallback"}],
+    "tests":[{"assertions":"assert learner.profile == {'name': 'Luna', 'xp': 75}","stdout":"Luna: 75 XP\n0\n"}],
+    "hints":["Make a record using braces and two key–value pairs.","Update profile[\"xp\"] before printing. Access name and xp by their keys.","An f-string with outer double quotes can use profile['name'] and profile['xp'] inside its braces."],
+    "why":"Meaningful keys keep related values together. The fallback handles an optional streak without inventing a stored value or causing KeyError."
+  }
+}

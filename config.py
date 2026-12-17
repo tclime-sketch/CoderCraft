@@ -1,0 +1,48 @@
+"""Small, explicit defaults. Paths are relative to the app, never its launch directory."""
+import os
+from pathlib import Path
+
+APP_NAME = "Luar"
+VERSION = "0.4.0"
+ROOT = Path(__file__).resolve().parent
+LESSONS = ROOT / "data" / "lessons"
+ASSETS = ROOT / "assets"
+RUN_TIMEOUT = 10.0
+COMPILE_TIMEOUT = 45.0
+OUTPUT_LIMIT = 256 * 1024
+SOURCE_LIMIT = 512 * 1024
+# DarkShadowShell's theme is wallpaper-derived, not one universal palette.
+# These roles use the rose seed from the supplied screenshot, with the shell's
+# neutral surfaces, 26px glass cards, 10%-white edges and Material tonal accents.
+BG = "#0e0b14"
+BG_DEEP = "#080610"
+SURFACE = "#211d24"
+SURFACE_HIGH = "#393139"
+SURFACE_LOW = "#17131c"
+SURFACE_LIGHT = "#e8dfe0"
+TEXT = "#f6f5f4"                 # WPal.qml's dark-widget foreground
+MUTED = "#c8c0c6"
+FAINT = "#92868f"
+INK = "#2c2026"
+ACCENT = "#e8b3bd"
+ACCENT_HOVER = "#f1cbd2"
+ACCENT_CONTAINER = "#5b3e4a"
+BORDER = "#51434e"
+MOON_LIGHT = "#f6eeef"
+MOON_MID = "#d8c6ce"
+MOON_DARK = "#a68d9c"
+CARD_RADIUS = 26
+MOTION_MS = 240
+PRESTIGE_COURSES = ("python", "c", "cpp", "csharp", "rust", "html", "css")
+SYNTAX = {
+    "keyword": "#e8b3bd", "string": "#d8d1c9", "number": "#d8b8cd",
+    "comment": "#92868f", "call": "#d3c7e4", "tag": "#e8b3bd", "attr": "#d8d1c9",
+}
+
+
+def data_dir() -> Path:
+    base = Path(os.environ.get("XDG_DATA_HOME", str(Path.home() / ".local/share")))
+    # XDG specifies absolute paths; ignore an invalid relative override.
+    if not base.is_absolute():
+        base = Path.home() / ".local/share"
+    return base / APP_NAME

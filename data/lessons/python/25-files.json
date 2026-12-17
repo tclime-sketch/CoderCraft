@@ -1,0 +1,18 @@
+{
+  "id":"files","title":"Keep something after the program closes","minutes":7,
+  "theory":"Variables live in memory while a program runs. Files preserve information afterward. pathlib.Path gives you convenient methods such as .write_text() and .read_text(). Specify encoding=\"utf-8\" so accents and other characters behave consistently.\n\nA relative path such as Path(\"notes.txt\") is resolved against the program's working directory. Never assume a particular person's home directory. In Luar, checks use temporary directories, so practice files won't overwrite your real notes.\n\nWriting text replaces an existing file at that path. Be deliberate about where and when you write.",
+  "examples":[
+    {"code":"from pathlib import Path\npath = Path(\"greeting.txt\")\npath.write_text(\"Boa noite\", encoding=\"utf-8\")\nprint(path.read_text(encoding=\"utf-8\"))","output":"Boa noite\n","annotation":"Explicit UTF-8 preserves the text when it makes a round trip through a file."},
+    {"code":"from pathlib import Path\npath = Path(\"new-folder\") / \"notes.txt\"\nprint(path.name)\nprint(path.suffix)","output":"notes.txt\n.txt\n","annotation":"The / operator joins Path components without hardcoding a path separator."}
+  ],
+  "mistakes":"write_text overwrites rather than appends. Reading an absent path raises FileNotFoundError. Keep data paths separate from installed application files.",
+  "exercise":{
+    "task":"Import Path from pathlib. Define save_message(path, text) to write UTF-8 text to the provided path. Define load_message(path) to read UTF-8 text from it. Both functions must work when path is a string or Path. load_message returns the text; save_message need not return anything.",
+    "starter":"from pathlib import Path\n\ndef save_message(path, text):\n    pass\n\ndef load_message(path):\n    pass\n",
+    "solution":"from pathlib import Path\n\ndef save_message(path, text):\n    Path(path).write_text(text, encoding=\"utf-8\")\n\ndef load_message(path):\n    return Path(path).read_text(encoding=\"utf-8\")",
+    "rules":[{"type":"ast","node":"Call","call":"write_text","description":"Path.write_text()"},{"type":"ast","node":"Call","call":"read_text","description":"Path.read_text()"}],
+    "tests":[{"assertions":"from pathlib import Path\nlearner.save_message('message.txt', 'Olá, luar!\\n')\nassert learner.load_message(Path('message.txt')) == 'Olá, luar!\\n'\nlearner.save_message(Path('other.txt'), 'second')\nassert learner.load_message('other.txt') == 'second'","stdout":""}],
+    "hints":["Wrap the incoming path in Path(...) so either input form works.","Use Path(path).write_text(text, encoding=\"utf-8\") to save.","load_message should return Path(path).read_text(encoding=\"utf-8\")."],
+    "why":"The caller chooses the file location. Consistent encoding and path handling make these helpers useful beyond one computer or working directory."
+  }
+}

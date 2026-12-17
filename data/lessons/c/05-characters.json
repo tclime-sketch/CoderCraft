@@ -1,0 +1,18 @@
+{
+  "id":"characters","title":"One character, not a whole sentence","minutes":5,
+  "theory":"A char stores a small integer value commonly used for one character. Write a character constant with single quotes, such as 'C'. Write a string with double quotes, such as \"Moon\".\n\nprintf's %c displays a character. Escape sequences represent otherwise awkward characters: '\\n' is a newline and '\\t' is a tab. Inside strings, \\\" represents a quote.\n\nA char is one byte, not necessarily a complete Unicode character. Accented characters and emoji can require multiple bytes in UTF-8. Later we'll store text in character arrays instead of assuming every visible character fits in one char.",
+  "examples":[
+    {"code":"#include <stdio.h>\nint main(void) {\n    char language = 'C';\n    printf(\"Learning %c\\n\", language);\n    return 0;\n}\n","output":"Learning C\n","annotation":"Single quotes provide one character, and %c displays it."},
+    {"code":"#include <stdio.h>\nint main(void) {\n    printf(\"She said \\\"hello\\\".\\n\");\n    return 0;\n}\n","output":"She said \"hello\".\n","annotation":"An escaped quote is part of the text rather than the end of the string."}
+  ],
+  "mistakes":"'Moon' isn't a C string. Use \"Moon\" for text and 'M' for one character. Avoid assuming that char handles an entire Unicode symbol.",
+  "exercise":{
+    "task":"Declare char grade = 'A'. Use printf with %c to display Grade: A. On the next line, display the text She said \"keep going\". including the quotation marks.",
+    "starter":"#include <stdio.h>\nint main(void) {\n    /* Store a character, then display both lines. */\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\nint main(void) {\n    char grade = 'A';\n    printf(\"Grade: %c\\n\", grade);\n    printf(\"She said \\\"keep going\\\".\\n\");\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"\\bchar\\s+grade\\s*=","description":"an initialized char named grade"}],
+    "tests":[{"stdout":"Grade: A\nShe said \"keep going\".\n"}],
+    "hints":["Use single quotes to initialize the char and double quotes for format strings.","Display grade using %c, not %d.","Inside the second string, write \\\" before and after keep going to include literal quotation marks."],
+    "why":"The character value and the text string serve different roles. Escaping the inner quotes keeps them inside the displayed sentence."
+  }
+}

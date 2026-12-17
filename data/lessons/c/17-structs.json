@@ -1,0 +1,18 @@
+{
+  "id":"structs","title":"Give related values a home","minutes":7,
+  "theory":"A struct groups named fields into one record. A task might have a title and a done flag. Declare its shape, then create instances and access their fields with a dot.\n\nArrays inside a struct reserve their storage as part of the record. A struct Task containing char title[32] can hold short text without a separate allocation. Be mindful of that capacity when copying or reading text.\n\nUse designated initializers such as {.title = \"Read\", .done = false} to make the meaning of each starting value clear. Copying a whole struct copies its fields, including embedded arrays.",
+  "examples":[
+    {"code":"#include <stdio.h>\n#include <stdbool.h>\nstruct Task { char title[32]; bool done; };\nint main(void) {\n    struct Task task = {.title = \"Read\", .done = false};\n    printf(\"%s: %d\\n\", task.title, task.done);\n    return 0;\n}\n","output":"Read: 0\n","annotation":"Named fields describe one task, rather than unrelated variables."},
+    {"code":"#include <stdio.h>\nstruct Point { int x; int y; };\nint main(void) {\n    struct Point first = {2, 3};\n    struct Point second = first;\n    second.x = 9;\n    printf(\"%d %d\\n\", first.x, second.x);\n    return 0;\n}\n","output":"2 9\n","annotation":"These two structs contain independent integer fields after the copy."}
+  ],
+  "mistakes":"Use task.title for an actual struct value. A pointer to a struct uses ->, which we'll cover later. Don't assign a string literal to an array field after initialization.",
+  "exercise":{
+    "task":"Define struct Task with char title[32] and bool done. In main, create a task titled Read with done initially false, then set done to true. Print Read: complete using the task's fields and an if statement.",
+    "starter":"#include <stdio.h>\n#include <stdbool.h>\n/* Define your record shape. */\nint main(void) {\n    /* Create a task and mark it complete. */\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\n#include <stdbool.h>\nstruct Task { char title[32]; bool done; };\nint main(void) {\n    struct Task task = {.title = \"Read\", .done = false};\n    task.done = true;\n    if (task.done) printf(\"%s: complete\\n\", task.title);\n    else printf(\"%s: open\\n\", task.title);\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"\\bstruct\\s+Task\\s*\\{","description":"a Task struct definition"},{"type":"regex","pattern":"\\btask\\.done\\s*=","description":"an update to the task's done field"}],
+    "tests":[{"stdout":"Read: complete\n"}],
+    "hints":["Put the struct definition before main so the type is known.","Use struct Task task = {.title = \"Read\", .done = false};.","Set task.done = true, then use that flag to choose the displayed status."],
+    "why":"The record keeps a title and its state together. Updating the flag changes the task's data, and the display derives its status from that data."
+  }
+}

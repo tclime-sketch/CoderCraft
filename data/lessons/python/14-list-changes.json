@@ -1,0 +1,18 @@
+{
+  "id":"list-changes","title":"Let a collection grow","minutes":6,
+  "theory":"Lists can change. .append(value) adds one item at the end. .pop(index) removes and returns the item at an index; .pop() uses the last position. .remove(value) removes the first matching value.\n\nUse slicing to make a smaller list: items[1:3] includes indexes 1 and 2, not 3. sorted(items) makes a new sorted list, while items.sort() changes the original.\n\nThese methods will later help you add and remove notes in a graphical app.",
+  "examples":[
+    {"code":"notes = [\"Read\"]\nnotes.append(\"Practice\")\nprint(notes)\nprint(notes.pop())","output":"['Read', 'Practice']\nPractice\n","annotation":"append changes the list. pop removes a value and also returns it."},
+    {"code":"numbers = [3, 1, 2]\nprint(sorted(numbers))\nprint(numbers[:2])","output":"[1, 2, 3]\n[3, 1]\n","annotation":"sorted doesn't change numbers; slicing takes the first two original items."}
+  ],
+  "mistakes":"Don't assign notes = notes.append(...). append changes the list and returns None. remove needs a value that exists; pop needs a valid index.",
+  "exercise":{
+    "task":"Start with the provided notes list. Append Practice, remove the value Scroll, and print the remaining notes one per line. Keep the original order of the surviving items.",
+    "starter":"notes = [\"Read\", \"Scroll\", \"Rest\"]\n# Update notes, then display each item.\n",
+    "solution":"notes = [\"Read\", \"Scroll\", \"Rest\"]\nnotes.append(\"Practice\")\nnotes.remove(\"Scroll\")\nfor note in notes:\n    print(note)",
+    "rules":[{"type":"ast","node":"Call","call":"append","description":".append()"},{"type":"ast","node":"Call","call":"remove","description":".remove()"}],
+    "tests":[{"assertions":"assert learner.notes == ['Read', 'Rest', 'Practice']","stdout":"Read\nRest\nPractice\n"}],
+    "hints":["Adding and removing are separate operations on the same list.","Use notes.append(\"Practice\") and notes.remove(\"Scroll\").","After changing the list, use a for loop to print each remaining note."],
+    "why":"The mutating methods update the existing list. Removing one item doesn't reorder the others, so your remaining notes retain their sequence."
+  }
+}

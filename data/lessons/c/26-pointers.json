@@ -1,0 +1,18 @@
+{
+  "id":"pointer-parameters","title":"Let a function update its caller","minutes":8,
+  "theory":"Passing an integer copies its value. Passing its address lets a function access the caller's object through a pointer. The pointer itself is still passed by value, but its target is shared.\n\nA swap function can take int *left and int *right, read their targets, and exchange the stored values. It needs a temporary value so the first assignment doesn't erase information needed by the second.\n\nA defensive interface can handle NULL by doing nothing. That check doesn't prove every non-NULL address is valid; the caller must still supply pointers to live writable ints. Never return the address of a local variable whose lifetime has ended.",
+  "examples":[
+    {"code":"#include <stdio.h>\nvoid add_one(int *value) {\n    if (value != NULL) ++*value;\n}\nint main(void) {\n    int count = 2;\n    add_one(&count);\n    printf(\"%d\\n\", count);\n    return 0;\n}\n","output":"3\n","annotation":"The caller supplies an address, and the function changes the target."},
+    {"code":"#include <stdio.h>\nvoid no_change(int value) { value = 99; }\nint main(void) {\n    int original = 4;\n    no_change(original);\n    printf(\"%d\\n\", original);\n    return 0;\n}\n","output":"4\n","annotation":"Assigning to a copied integer parameter doesn't change its caller's variable."}
+  ],
+  "mistakes":"Changing the pointer variable isn't the same as changing its target. Check for NULL before dereferencing, not afterward.",
+  "exercise":{
+    "task":"Implement void swap_ints(int *left, int *right). If either pointer is NULL, do nothing. Otherwise exchange their target values using a temporary int. It must also work when both pointers refer to the same int.",
+    "starter":"#include <stdio.h>\nvoid swap_ints(int *left, int *right) {\n    /* Check first, then exchange the target values. */\n}\nint main(void) {\n    int a = 2, b = 7;\n    swap_ints(&a, &b);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\nvoid swap_ints(int *left, int *right) {\n    if (left == NULL || right == NULL) return;\n    int temporary = *left;\n    *left = *right;\n    *right = temporary;\n}\nint main(void) {\n    int a = 2, b = 7;\n    swap_ints(&a, &b);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"\\*\\s*left\\s*=","description":"assignment through left"},{"type":"regex","pattern":"\\*\\s*right\\s*=","description":"assignment through right"}],
+    "tests":[{"assertions":"int a = 2, b = 7;\nswap_ints(&a, &b);\nassert(a == 7 && b == 2);\nswap_ints(&a, &a);\nassert(a == 7);\nswap_ints(NULL, &b);\nswap_ints(&a, NULL);\nswap_ints(NULL, NULL);\nassert(a == 7 && b == 2);\na = -3; b = 0;\nswap_ints(&a, &b);\nassert(a == 0 && b == -3);","stdout":""}],
+    "hints":["Return immediately if either address is NULL.","Save *left before replacing it with *right.","Use int temporary = *left; then *left = *right; then *right = temporary;."],
+    "why":"The temporary preserves the original value during the exchange. Pointer parameters let the function modify caller-owned storage without using globals."
+  }
+}

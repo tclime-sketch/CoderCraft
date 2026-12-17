@@ -1,0 +1,8 @@
+{
+  "templates": [
+    {
+      "lesson": "spacing",
+      "generator": "css_spacing"
+    }
+  ]
+}

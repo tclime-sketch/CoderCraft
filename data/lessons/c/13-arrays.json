@@ -1,0 +1,18 @@
+{
+  "id":"arrays","title":"Several values, one small shelf","minutes":7,
+  "theory":"An array stores a fixed number of values of one type. int minutes[3] = {5, 10, 15}; reserves three integers in order. Indexes start at zero, so minutes[0] is the first item.\n\nAn array's length doesn't automatically travel with it when passed to a function. For a real array in the same scope, sizeof array / sizeof array[0] calculates its element count. sizeof produces size_t, displayed with %zu.\n\nStay within indexes 0 through count - 1. C doesn't automatically check array bounds for you.",
+  "examples":[
+    {"code":"#include <stdio.h>\nint main(void) {\n    int minutes[] = {5, 10, 15};\n    printf(\"%d\\n\", minutes[0]);\n    printf(\"%zu\\n\", sizeof minutes / sizeof minutes[0]);\n    return 0;\n}\n","output":"5\n3\n","annotation":"The compiler knows this local array's size; the first valid index is zero."},
+    {"code":"#include <stdio.h>\nint main(void) {\n    int values[] = {2, 4, 6};\n    int total = 0;\n    for (size_t i = 0; i < sizeof values / sizeof values[0]; ++i) total += values[i];\n    printf(\"%d\\n\", total);\n    return 0;\n}\n","output":"12\n","annotation":"A bounded loop visits each stored element exactly once."}
+  ],
+  "mistakes":"The array length is not a valid index. sizeof on a pointer isn't the number of elements it points to; this formula only works with an actual array in scope.",
+  "exercise":{
+    "task":"Create int minutes[] = {5, 10, 15, 20}. Calculate its element count using sizeof, then use a for loop to sum it. Print Count: 4 and Total: 50 on two lines.",
+    "starter":"#include <stdio.h>\nint main(void) {\n    /* Create the array and visit each element safely. */\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\nint main(void) {\n    int minutes[] = {5, 10, 15, 20};\n    size_t count = sizeof minutes / sizeof minutes[0];\n    int total = 0;\n    for (size_t i = 0; i < count; ++i) total += minutes[i];\n    printf(\"Count: %zu\\nTotal: %d\\n\", count, total);\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"\\bint\\s+minutes\\s*\\[","description":"an int array named minutes"},{"type":"regex","pattern":"\\bsizeof\\b","description":"sizeof for the element count"},{"type":"regex","pattern":"\\bfor\\s*\\(","description":"a bounded for loop"}],
+    "tests":[{"stdout":"Count: 4\nTotal: 50\n"}],
+    "hints":["Divide the whole array's byte size by one element's byte size.","Keep a total outside the loop and use i < count for the bound.","Use size_t count = sizeof minutes / sizeof minutes[0]; and print count with %zu."],
+    "why":"The size calculation follows the array's actual definition. The exclusive upper bound keeps every indexed access within its storage."
+  }
+}

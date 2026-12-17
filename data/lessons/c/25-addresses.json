@@ -1,0 +1,18 @@
+{
+  "id":"addresses","title":"A value and where it lives","minutes":8,
+  "theory":"A pointer stores the address of an object. In int *where = &minutes;, & obtains the address of minutes and int * says the pointer refers to an int.\n\nDereferencing with *where accesses the object at that address. The * in a declaration describes a pointer type; the * in an expression performs an access. These related uses have different jobs.\n\nA pointer must refer to a live, suitably typed object before you dereference it. NULL represents no object and must not be dereferenced. Addresses vary between runs, so we'll compare relationships rather than print machine-specific locations.",
+  "examples":[
+    {"code":"#include <stdio.h>\nint main(void) {\n    int minutes = 12;\n    int *where = &minutes;\n    printf(\"%d\\n\", *where);\n    printf(\"%d\\n\", where == &minutes);\n    return 0;\n}\n","output":"12\n1\n","annotation":"The pointer names the same storage as minutes, so dereferencing reads its value."},
+    {"code":"#include <stdio.h>\nint main(void) {\n    int value = 5;\n    int *where = &value;\n    *where = 9;\n    printf(\"%d\\n\", value);\n    return 0;\n}\n","output":"9\n","annotation":"Writing through a valid pointer changes the original object."}
+  ],
+  "mistakes":"int *where; alone doesn't give where a safe address. A segmentation fault usually means an invalid memory access; initialized pointers and live-object boundaries prevent many of them.",
+  "exercise":{
+    "task":"In main, create int minutes = 12 and int *where = &minutes. Use *where to add 3 to the original value. Print Minutes: 15 and Through pointer: 15, using minutes for the first line and *where for the second.",
+    "starter":"#include <stdio.h>\nint main(void) {\n    /* Create a value, point to it, and update it through the pointer. */\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\nint main(void) {\n    int minutes = 12;\n    int *where = &minutes;\n    *where += 3;\n    printf(\"Minutes: %d\\nThrough pointer: %d\\n\", minutes, *where);\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"\\bint\\s*\\*\\s*where\\s*=\\s*&\\s*minutes","description":"an initialized pointer to minutes"},{"type":"regex","pattern":"\\*\\s*where\\s*\\+=","description":"an update through the dereferenced pointer"}],
+    "tests":[{"stdout":"Minutes: 15\nThrough pointer: 15\n"}],
+    "hints":["Use &minutes to obtain the address; declare where as an int pointer.","The update is *where += 3;, not where += 3.","Display minutes and *where afterward. They refer to the same stored int."],
+    "why":"The pointer doesn't hold a separate copy of the value. Dereferencing it updates the same object that the variable name minutes accesses."
+  }
+}

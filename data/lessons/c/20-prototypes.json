@@ -1,0 +1,18 @@
+{
+  "id":"prototypes","title":"Tell the compiler what's coming","minutes":6,
+  "theory":"A function prototype declares an interface before the function's definition appears. int add(int left, int right); ends with a semicolon because it has no body yet.\n\nThe definition must match the declaration's return and parameter types. A call also needs the right number and types of arguments. Modern C doesn't allow you to assume an undeclared function's interface.\n\nUse (void) for a function that takes no arguments in C17. An empty parameter list in a declaration has older, less specific meaning. Clear prototypes also form the basis of header files.",
+  "examples":[
+    {"code":"#include <stdio.h>\nint add(int left, int right);\nint main(void) {\n    printf(\"%d\\n\", add(2, 3));\n    return 0;\n}\nint add(int left, int right) { return left + right; }\n","output":"5\n","annotation":"The prototype makes a later definition callable from main."},
+    {"code":"#include <stdio.h>\nint lesson_minutes(void);\nint main(void) {\n    printf(\"%d\\n\", lesson_minutes());\n    return 0;\n}\nint lesson_minutes(void) { return 5; }\n","output":"5\n","annotation":"void makes the no-argument contract explicit."}
+  ],
+  "mistakes":"A prototype alone doesn't supply the function's code. An undefined reference at link time often means a definition is missing or wasn't linked.",
+  "exercise":{
+    "task":"Add a prototype for int larger(int left, int right) before main and its matching definition after main. Return the larger value; for equal values return that value. Keep the sample main.",
+    "starter":"#include <stdio.h>\n/* Add the prototype here. */\nint main(void) {\n    printf(\"%d\\n\", larger(4, 9));\n    return 0;\n}\n/* Add the matching definition here. */\n",
+    "solution":"#include <stdio.h>\nint larger(int left, int right);\nint main(void) {\n    printf(\"%d\\n\", larger(4, 9));\n    return 0;\n}\nint larger(int left, int right) {\n    if (left > right) return left;\n    return right;\n}\n",
+    "rules":[{"type":"regex","pattern":"\\bint\\s+larger\\s*\\(\\s*int\\s+left\\s*,\\s*int\\s+right\\s*\\)\\s*;","description":"a matching larger() prototype"}],
+    "tests":[{"assertions":"assert(larger(4, 9) == 9);\nassert(larger(9, 4) == 9);\nassert(larger(3, 3) == 3);\nassert(larger(-7, -2) == -2);","stdout":""}],
+    "hints":["The prototype and definition share the same interface, but only the definition has braces.","Put int larger(int left, int right); above main.","The body can return left when left > right, otherwise return right."],
+    "why":"The declaration and definition agree, so the compiler checks calls accurately. The linker also has an actual implementation to connect."
+  }
+}

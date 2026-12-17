@@ -1,0 +1,37 @@
+name: Test and build AppImage
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Qt platform dependencies
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libxcb-cursor0 libxkbcommon-x11-0
+      - name: Prepare standalone runtime
+        run: python packaging/build_appimage.py --prepare-only
+      - name: Test
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: .build/Luar.AppDir/usr/python/bin/python3 -m pytest -q
+      - name: Package
+        run: python packaging/build_appimage.py
+      - name: Smoke test extracted AppImage
+        env:
+          QT_QPA_PLATFORM: offscreen
+          APPIMAGE_EXTRACT_AND_RUN: "1"
+          XDG_DATA_HOME: /tmp/luar-ci-data
+        run: ./dist/Luar-*-x86_64.AppImage --smoke-test
+      - name: Verify packaged exercises
+        run: python packaging/verify_appimage.py dist/Luar-*-x86_64.AppImage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Luar-x86_64
+          path: dist/*

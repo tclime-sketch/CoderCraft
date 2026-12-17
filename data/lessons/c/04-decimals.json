@@ -1,0 +1,18 @@
+{
+  "id":"decimals","title":"When a fraction matters","minutes":6,
+  "theory":"Use double for ordinary decimal calculations. A literal such as 2.5 has type double. printf's %f displays a floating-point value; %.2f requests two digits after the decimal point.\n\nIf both operands are integers, the division has already truncated before its result is assigned to a double. Make one operand floating-point, or explicitly cast it: (double)total / count.\n\nFloating-point values approximate many decimal fractions. Formatting to two places is useful for display, but doesn't turn binary floating-point into exact decimal accounting.",
+  "examples":[
+    {"code":"#include <stdio.h>\nint main(void) {\n    double hours = 7.0 / 2.0;\n    printf(\"%.2f\\n\", hours);\n    return 0;\n}\n","output":"3.50\n","annotation":"Floating-point operands keep the fractional part."},
+    {"code":"#include <stdio.h>\nint main(void) {\n    int total = 7;\n    int count = 2;\n    printf(\"%.1f\\n\", (double)total / count);\n    return 0;\n}\n","output":"3.5\n","annotation":"The cast converts one operand before division takes place."}
+  ],
+  "mistakes":"double result = 7 / 2; stores 3.0, not 3.5. Cast before dividing, rather than after the integer calculation.",
+  "exercise":{
+    "task":"Using the provided integer total and count, calculate a double average without losing the fractional part. Use an explicit (double) cast and print Average: 3.50 with two decimal places.",
+    "starter":"#include <stdio.h>\nint main(void) {\n    int total = 14;\n    int count = 4;\n    /* Calculate a non-truncated average. */\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\nint main(void) {\n    int total = 14;\n    int count = 4;\n    double average = (double)total / count;\n    printf(\"Average: %.2f\\n\", average);\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"\\(\\s*double\\s*\\)\\s*total","description":"a double cast before dividing total"}],
+    "tests":[{"stdout":"Average: 3.50\n"}],
+    "hints":["Converting one operand changes the division to floating-point arithmetic.","Use double average = (double)total / count;.","The output format should be \"Average: %.2f\\n\" with average as its argument."],
+    "why":"The cast happens before division, preserving the fraction. printf formats that result to the requested two decimal places."
+  }
+}

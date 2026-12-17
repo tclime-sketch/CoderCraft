@@ -1,0 +1,18 @@
+{
+  "id":"tuples","title":"Pairs that belong together","minutes":5,
+  "theory":"A tuple is an ordered collection you don't change item by item. It is often written with parentheses: (1280, 720). Tuples are useful for fixed groups such as coordinates or dimensions.\n\nUnpacking assigns separate names to the values: width, height = dimensions. The number of names must match the number of values.\n\nenumerate(items, start=1) supplies pairs containing a counter and a value. Unpack those pairs in a loop to show a numbered list.",
+  "examples":[
+    {"code":"size = (1280, 720)\nwidth, height = size\nprint(width)\nprint(height)","output":"1280\n720\n","annotation":"Unpacking gives descriptive names to both members of the pair."},
+    {"code":"for number, title in enumerate([\"Read\", \"Build\"], start=1):\n    print(f\"{number}. {title}\")","output":"1. Read\n2. Build\n","annotation":"enumerate supplies a counter alongside each value."}
+  ],
+  "mistakes":"A one-item tuple needs a comma: (5,). You can't assign to tuple[0]; create a new tuple when the group changes.",
+  "exercise":{
+    "task":"Create dimensions = (800, 600), unpack it into width and height, and print 800 x 600. Then use enumerate with start=1 to print the provided steps as a numbered list.",
+    "starter":"steps = [\"Read\", \"Try\", \"Build\"]\n# Unpack dimensions and number the steps.\n",
+    "solution":"steps = [\"Read\", \"Try\", \"Build\"]\ndimensions = (800, 600)\nwidth, height = dimensions\nprint(f\"{width} x {height}\")\nfor number, step in enumerate(steps, start=1):\n    print(f\"{number}. {step}\")",
+    "rules":[{"type":"ast","node":"Tuple","description":"tuple syntax"},{"type":"ast","node":"Call","call":"enumerate","description":"enumerate()"}],
+    "tests":[{"assertions":"assert learner.dimensions == (800, 600)\nassert learner.width == 800 and learner.height == 600","stdout":"800 x 600\n1. Read\n2. Try\n3. Build\n"}],
+    "hints":["A tuple can store the two dimensions as one fixed pair.","Use width, height = dimensions. enumerate(steps, start=1) gives numbered pairs.","In the loop header unpack number, step, then print f\"{number}. {step}\"."],
+    "why":"Tuple unpacking names each fixed component. enumerate handles counting without maintaining a separate counter variable."
+  }
+}

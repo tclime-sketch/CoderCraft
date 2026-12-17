@@ -1,0 +1,18 @@
+{
+  "id":"methods","title":"Let an object do its own work","minutes":7,
+  "theory":"A method is a function attached to an object. Calling notebook.add(\"Read\") automatically passes notebook as self.\n\nPut rules next to the data they protect. A Notebook.add method can strip whitespace and reject empty notes before changing self.notes. Returning True or False tells a future button callback whether anything changed.\n\nThis is a model: it knows the rules for notes but doesn't know how to draw a window. Keeping it independent makes tests quick and interfaces replaceable.",
+  "examples":[
+    {"code":"class Counter:\n    def __init__(self):\n        self.value = 0\n    def increment(self):\n        self.value += 1\n\ncounter = Counter()\ncounter.increment()\nprint(counter.value)","output":"1\n","annotation":"A method updates data belonging to its instance."},
+    {"code":"def clean_note(text):\n    return text.strip()\n\nprint(bool(clean_note(\"   \")))\nprint(bool(clean_note(\" Read \")))","output":"False\nTrue\n","annotation":"After cleaning, an empty string is false and useful text is true."}
+  ],
+  "mistakes":"Don't append the uncleaned original value after validating a cleaned one. A mutation method should communicate success or failure consistently.",
+  "exercise":{
+    "task":"Extend Notebook with add(text). Strip the text. Return False without changing notes for blank text or an exact duplicate. Otherwise append the cleaned note and return True.",
+    "starter":"class Notebook:\n    def __init__(self, title):\n        self.title = title\n        self.notes = []\n\n    def add(self, text):\n        pass\n",
+    "solution":"class Notebook:\n    def __init__(self, title):\n        self.title = title\n        self.notes = []\n\n    def add(self, text):\n        text = text.strip()\n        if not text or text in self.notes:\n            return False\n        self.notes.append(text)\n        return True",
+    "rules":[{"type":"ast","node":"ClassDef","name":"Notebook","description":"Notebook"},{"type":"ast","node":"FunctionDef","name":"add","description":"an add method"}],
+    "tests":[{"assertions":"book = learner.Notebook('Moon')\nassert book.add('  Read  ') is True\nassert book.notes == ['Read']\nassert book.add('Read') is False\nassert book.add('   ') is False\nassert book.add('Build') is True\nassert book.notes == ['Read', 'Build']","stdout":""}],
+    "hints":["Clean once, then use the cleaned value for both validation and storage.","Reject when not text or text in self.notes.","After the rejection branch, append text and return True. Reject by returning False before changing the list."],
+    "why":"The model enforces its own rules. A terminal, test, or GUI can call add without repeating the whitespace and duplicate checks."
+  }
+}

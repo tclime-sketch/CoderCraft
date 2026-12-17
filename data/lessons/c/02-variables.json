@@ -1,0 +1,18 @@
+{
+  "id":"variables","title":"Values need a type and a name","minutes":6,
+  "theory":"A C variable has a declared type. int stars = 5; creates a whole-number variable and initializes it to 5. Initialization matters: an uninitialized local variable doesn't automatically contain zero.\n\nprintf displays formatted values. A %d placeholder expects an int. For example, printf(\"Stars: %d\\n\", stars); inserts the variable and ends with a newline. Unlike puts, printf doesn't add that newline automatically.\n\nNames are case-sensitive. Choose descriptive names such as completed_lessons. Assignment with = changes a value; it isn't a comparison.",
+  "examples":[
+    {"code":"#include <stdio.h>\nint main(void) {\n    int stars = 5;\n    printf(\"Stars: %d\\n\", stars);\n    return 0;\n}\n","output":"Stars: 5\n","annotation":"The format string describes how printf should display the int argument."},
+    {"code":"#include <stdio.h>\nint main(void) {\n    int lessons = 1;\n    lessons = 3;\n    printf(\"%d\\n\", lessons);\n    return 0;\n}\n","output":"3\n","annotation":"A later assignment replaces the stored value."}
+  ],
+  "mistakes":"Declare and initialize a local before reading it. printf's placeholders must match argument types; a mismatched format isn't a safe way to convert a value.",
+  "exercise":{
+    "task":"Declare int variables named lessons and xp. Initialize lessons to 3 and xp to 75. Use printf to display Lessons: 3 and XP: 75 on separate lines, inserting the variables with %d.",
+    "starter":"#include <stdio.h>\nint main(void) {\n    /* Declare, initialize, then display both variables. */\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\nint main(void) {\n    int lessons = 3;\n    int xp = 75;\n    printf(\"Lessons: %d\\n\", lessons);\n    printf(\"XP: %d\\n\", xp);\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"\\bint\\s+lessons\\s*=","description":"an initialized int named lessons"},{"type":"regex","pattern":"\\bint\\s+xp\\s*=","description":"an initialized int named xp"},{"type":"regex","pattern":"\\bprintf\\s*\\(","description":"printf()"}],
+    "tests":[{"stdout":"Lessons: 3\nXP: 75\n"}],
+    "hints":["Each declaration starts with int and ends with a semicolon.","Write int lessons = 3; and int xp = 75; before printing.","Use printf(\"Lessons: %d\\n\", lessons); and a similar XP line."],
+    "why":"Declarations give C enough information to store and use each value. Matching %d placeholders display those integer values predictably."
+  }
+}

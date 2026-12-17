@@ -1,0 +1,18 @@
+{
+  "id":"comprehensions","title":"A compact transformation","minutes":6,
+  "theory":"A list comprehension creates a new list by transforming or filtering a sequence. [word.upper() for word in words] transforms each item. [n for n in numbers if n > 0] keeps only matching items.\n\nRead it as “make this expression for each item, if the condition holds.” Use a normal loop when the logic needs several steps; shorter isn't automatically clearer.\n\nComprehensions are useful for searching notes. Normalize text with .casefold() for a more Unicode-aware case-insensitive comparison than simple lowercasing.",
+  "examples":[
+    {"code":"print([n * 2 for n in [1, 2, 3]])","output":"[2, 4, 6]\n","annotation":"The expression before for chooses each output item."},
+    {"code":"words = [\"Moon\", \"Stars\", \"moonrise\"]\nprint([word for word in words if \"moon\" in word.casefold()])","output":"['Moon', 'moonrise']\n","annotation":"Filtering preserves the original item and its original order."}
+  ],
+  "mistakes":"A comprehension creates a new list; it doesn't automatically change the original. Don't put complicated side effects inside it.",
+  "exercise":{
+    "task":"Define search_notes(notes, query). Use a list comprehension to return notes containing query, ignoring case with .casefold(). Preserve the original spelling and order, and do not mutate notes. An empty query should match every note.",
+    "starter":"def search_notes(notes, query):\n    pass\n",
+    "solution":"def search_notes(notes, query):\n    query = query.casefold()\n    return [note for note in notes if query in note.casefold()]",
+    "rules":[{"type":"ast","node":"ListComp","description":"a list comprehension"},{"type":"ast","node":"Call","call":"casefold","description":".casefold()"}],
+    "tests":[{"assertions":"notes = ['Moon walk', 'Read Python', 'moonrise']\nassert learner.search_notes(notes, 'MOON') == ['Moon walk', 'moonrise']\nassert learner.search_notes(notes, 'quiet') == []\nassert learner.search_notes(notes, '') == notes\nassert notes == ['Moon walk', 'Read Python', 'moonrise']\nassert learner.search_notes(['Straße'], 'STRASSE') == ['Straße']","stdout":""}],
+    "hints":["Normalize the query once, then compare it to a normalized version of each note.","Use query in note.casefold() as the comprehension's filter.","Return [note for note in notes if query in note.casefold()] after casefolding query."],
+    "why":"The filter compares normalized values but returns original notes. Your search is case-insensitive without rewriting stored text."
+  }
+}

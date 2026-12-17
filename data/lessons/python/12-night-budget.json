@@ -1,0 +1,18 @@
+{
+  "id":"night-budget","title":"Mini-project: a study planner","minutes":9,"project":"Study planner",
+  "theory":"A small project combines familiar pieces into a useful result. Here we'll read a time budget and schedule short lessons until the budget runs out.\n\nPlan in plain language first: read the budget; count how many complete sessions fit; decide what message to show. Use a loop to consume one session at a time so you can later extend the planner with different session lengths.\n\nTest boundaries: no time, almost enough time, exactly enough time, and extra time. Boundary tests catch many mistakes with comparison operators.",
+  "examples":[
+    {"code":"budget = 12\nsessions = 0\nwhile budget >= 5:\n    budget -= 5\n    sessions += 1\nprint(sessions)\nprint(budget)","output":"2\n2\n","annotation":"Two complete five-minute sessions fit; two minutes remain."},
+    {"code":"sessions = 0\nif sessions == 0:\n    print(\"A little rest is learning, too.\")","output":"A little rest is learning, too.\n","annotation":"A planner can be encouraging even when there isn't time for a session."}
+  ],
+  "mistakes":"Use >= rather than > to include exactly five minutes. Don't subtract a session unless enough time remains.",
+  "exercise":{
+    "task":"Build a study planner. Read a non-negative integer budget. Use a while loop to spend 5 minutes per session. Print Sessions: N and Remaining: M on two lines. If N is zero, add Rest is welcome. on a third line.",
+    "starter":"budget = int(input())\nsessions = 0\n# Spend five minutes per full session.\n",
+    "solution":"budget = int(input())\nsessions = 0\nwhile budget >= 5:\n    budget -= 5\n    sessions += 1\nprint(f\"Sessions: {sessions}\")\nprint(f\"Remaining: {budget}\")\nif sessions == 0:\n    print(\"Rest is welcome.\")",
+    "rules":[{"type":"ast","node":"While","description":"a while loop"},{"type":"ast","node":"If","description":"a conditional rest message"}],
+    "tests":[{"stdin":"12\n","stdout":"Sessions: 2\nRemaining: 2\n"},{"stdin":"5\n","stdout":"Sessions: 1\nRemaining: 0\n"},{"stdin":"4\n","stdout":"Sessions: 0\nRemaining: 4\nRest is welcome.\n"},{"stdin":"0\n","stdout":"Sessions: 0\nRemaining: 0\nRest is welcome.\n"}],
+    "hints":["Track both remaining budget and session count. Update both inside the loop.","Loop while budget >= 5. Subtract five and add one session on each pass.","Print the two f-strings after the loop. Add an if sessions == 0 block for the rest message."],
+    "why":"Your loop makes a simple scheduling decision repeatedly. The boundary checks ensure exact budgets and empty budgets both produce useful results."
+  }
+}

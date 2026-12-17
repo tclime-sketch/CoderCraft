@@ -1,0 +1,18 @@
+{
+  "id":"variables","title":"A name for a value","minutes":5,
+  "theory":"A variable gives a value a name. Write name = value to assign it. Later, use the name without quotes to get the value.\n\nThink of the equals sign as “store this value under this name”, not as a mathematics question. You can assign a different value later. Names are case-sensitive: moon and Moon are different names.\n\nChoose descriptive names such as learner_name. Python names can contain letters, underscores, and digits, but can't start with a digit. Text values need quotes; variable names don't.",
+  "examples":[
+    {"code":"place = \"balcony\"\nprint(place)","output":"balcony\n","annotation":"place is a name; \"balcony\" is the text stored under that name."},
+    {"code":"stars = 2\nstars = 5\nprint(stars)","output":"5\n","annotation":"The second assignment replaces the value associated with stars."}
+  ],
+  "mistakes":"print(\"place\") displays the literal word place. print(place) looks up its value. NameError often means a spelling difference or a variable used before its assignment.",
+  "exercise":{
+    "task":"Create a variable named learner with the text Luna, and a variable named language with the text Python. Print learner, then language, on separate lines.",
+    "starter":"# Give the two text values descriptive names.\n",
+    "solution":"learner = \"Luna\"\nlanguage = \"Python\"\nprint(learner)\nprint(language)",
+    "rules":[{"type":"ast","node":"Assign","description":"variable assignment using ="}],
+    "tests":[{"assertions":"assert learner.learner == 'Luna', 'Create learner = \"Luna\"'\nassert learner.language == 'Python', 'Create language = \"Python\"'","stdout":"Luna\nPython\n"}],
+    "hints":["Assign each text value to a name before you print it.","An assignment looks like learner = \"Luna\". Print a variable without putting quotes around its name.","Create language = \"Python\" too. Then use print(learner) and print(language)."],
+    "why":"Your assignments give names to the values. The print() calls look up those names and display their stored text."
+  }
+}

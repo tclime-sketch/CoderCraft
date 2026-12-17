@@ -1,0 +1,18 @@
+{
+  "id":"hello","title":"Hello, little world","minutes":4,
+  "theory":"A program is a set of instructions a computer follows. Python reads your instructions from top to bottom.\n\nOur first instruction is print(). It displays a value in the output panel. Text goes between matching quotes: either 'hello' or \"hello\". The quotes tell Python that this is text, not the name of something.\n\nThe parentheses hold what you want to print. Each print() normally ends with a new line. You don't need to memorize everything. Change one thing, run it, and notice what happens.",
+  "examples":[
+    {"code":"print(\"Hello, moon!\")","output":"Hello, moon!\n","annotation":"Matching quotes hold a piece of text. Python displays the text without its quotes."},
+    {"code":"print(\"Small steps\")\nprint(\"Bright ideas\")","output":"Small steps\nBright ideas\n","annotation":"Two instructions run in order, one line after the other."}
+  ],
+  "mistakes":"Use ordinary straight quotes, not curly “smart quotes”. A missing closing quote or parenthesis gives a SyntaxError; that just means Python needs a little punctuation help.",
+  "exercise":{
+    "task":"Welcome to your first program. Use two print() calls. On the first line display Hello, moon! On the next line display I can code. Match capitalization and punctuation.",
+    "starter":"# Write two print() instructions below.\n",
+    "solution":"print(\"Hello, moon!\")\nprint(\"I can code.\")",
+    "rules":[{"type":"ast","node":"Call","call":"print","description":"a print() call"}],
+    "tests":[{"stdout":"Hello, moon!\nI can code.\n"}],
+    "hints":["Python has a built-in instruction for displaying things.","Put your text in matching quotes inside print(...). Use a separate call for each line.","Start with print(\"Hello, moon!\"). Then print the second message in the same way."],
+    "why":"Python runs the two calls in order. Each print() displays its text and moves to the next output line."
+  }
+}

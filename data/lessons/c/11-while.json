@@ -1,0 +1,18 @@
+{
+  "id":"while-loops","title":"Repeat until it's time to stop","minutes":7,
+  "theory":"A while loop checks its condition before every iteration. It is useful when you know what should stop a process, rather than how many times it should run.\n\nSomething must move the condition toward false. In a countdown, reduce the counter. In an input loop, read another value or stop at end-of-input. break leaves the nearest loop; continue skips the rest of the current iteration.\n\nLuar stops a running program after ten seconds. If that happens, look for a condition that never changes or an input operation that never reaches a stopping state.",
+  "examples":[
+    {"code":"#include <stdio.h>\nint main(void) {\n    int count = 3;\n    while (count > 0) {\n        printf(\"%d\\n\", count);\n        --count;\n    }\n    puts(\"Ready\");\n    return 0;\n}\n","output":"3\n2\n1\nReady\n","annotation":"Decrementing the counter makes the loop eventually stop."},
+    {"code":"#include <stdio.h>\nint main(void) {\n    for (int n = 1; n <= 5; ++n) {\n        if (n == 2) continue;\n        if (n == 4) break;\n        printf(\"%d\\n\", n);\n    }\n    return 0;\n}\n","output":"1\n3\n","annotation":"continue skips only one iteration; break finishes the entire loop."}
+  ],
+  "mistakes":"If continue skips your only counter update, a while loop may never terminate. Remember that end-of-input is another reason to stop reading.",
+  "exercise":{
+    "task":"Read small integers repeatedly until 0 or end-of-input. Use a while loop, break for 0, and continue for negative numbers. Sum the positive values and print the total once. Tests keep the sum within int range.",
+    "starter":"#include <stdio.h>\nint main(void) {\n    int number = 0, total = 0;\n    /* Read while conversion succeeds, stop at zero, skip negatives. */\n    printf(\"%d\\n\", total);\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\nint main(void) {\n    int number = 0, total = 0;\n    while (scanf(\"%d\", &number) == 1) {\n        if (number == 0) break;\n        if (number < 0) continue;\n        total += number;\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"\\bwhile\\s*\\(","description":"a while loop"},{"type":"regex","pattern":"\\bbreak\\s*;","description":"break"},{"type":"regex","pattern":"\\bcontinue\\s*;","description":"continue"}],
+    "tests":[{"stdin":"3 -2 7 0 99\n","stdout":"10\n"},{"stdin":"0\n","stdout":"0\n"},{"stdin":"2 4\n","stdout":"6\n"},{"stdin":"","stdout":"0\n"}],
+    "hints":["Let scanf's success count control whether another value is available.","Inside the loop, check zero first, then negatives.","while (scanf(\"%d\", &number) == 1) reads safely until input ends; add only after both early checks."],
+    "why":"The loop handles a sentinel and end-of-input. Checking before adding prevents both the stop value and rejected values from affecting the total."
+  }
+}

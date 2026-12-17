@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Luar
+Comment=A quiet place to learn to code
+Exec=AppRun
+Icon=luar
+Categories=Education;ComputerScience;
+Terminal=false
+StartupWMClass=Luar

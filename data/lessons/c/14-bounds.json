@@ -1,0 +1,18 @@
+{
+  "id":"bounds","title":"Don't step past the shelf","minutes":7,
+  "theory":"Reading or writing outside an array's bounds is undefined behavior. It might crash, appear to work, or corrupt unrelated values. A successful run doesn't prove an invalid access was safe.\n\nValidate a user-supplied index before using it. For a signed int index, first reject negative values; then ensure it is below the array length. Short-circuit && can keep the actual access in a safe branch.\n\nUse the first element as the starting maximum only after ensuring the array isn't empty. Otherwise a neutral starting value such as zero may be wrong for an all-negative collection.",
+  "examples":[
+    {"code":"#include <stdio.h>\nint main(void) {\n    int values[] = {5, 10, 15};\n    int index = -1;\n    if (index >= 0 && index < 3) printf(\"%d\\n\", values[index]);\n    else puts(\"Outside the shelf\");\n    return 0;\n}\n","output":"Outside the shelf\n","annotation":"The invalid index is rejected before any array access occurs."},
+    {"code":"#include <stdio.h>\nint main(void) {\n    int values[] = {-8, -3, -6};\n    int largest = values[0];\n    for (int i = 1; i < 3; ++i) if (values[i] > largest) largest = values[i];\n    printf(\"%d\\n\", largest);\n    return 0;\n}\n","output":"-3\n","annotation":"Starting from a real element handles negative values correctly."}
+  ],
+  "mistakes":"An index equal to the count is already past the end. Don't try the access first and check afterward.",
+  "exercise":{
+    "task":"Use the provided values array. Read an integer index. Only if it is from 0 to 3 inclusive, print Value: N for that element. Otherwise print Invalid index. Check bounds before accessing the array.",
+    "starter":"#include <stdio.h>\nint main(void) {\n    int values[] = {5, 10, 15, 20};\n    int index = 0;\n    if (scanf(\"%d\", &index) != 1) return 0;\n    /* Validate before indexing. */\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\nint main(void) {\n    int values[] = {5, 10, 15, 20};\n    int index = 0;\n    if (scanf(\"%d\", &index) != 1) return 0;\n    if (index >= 0 && index < 4) printf(\"Value: %d\\n\", values[index]);\n    else puts(\"Invalid index.\");\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"\\bindex\\s*>=\\s*0","description":"a non-negative index check"},{"type":"regex","pattern":"\\bindex\\s*<\\s*4","description":"an exclusive upper-bound check"}],
+    "tests":[{"stdin":"0\n","stdout":"Value: 5\n"},{"stdin":"3\n","stdout":"Value: 20\n"},{"stdin":"-1\n","stdout":"Invalid index.\n"},{"stdin":"4\n","stdout":"Invalid index.\n"}],
+    "hints":["There are two requirements: non-negative and strictly below four.","Combine index >= 0 and index < 4 with &&.","Use values[index] only inside the valid branch; the else branch doesn't need an array access."],
+    "why":"You protect the storage boundary before touching memory. First, last, negative, and one-past-last indexes all get deliberate behavior."
+  }
+}

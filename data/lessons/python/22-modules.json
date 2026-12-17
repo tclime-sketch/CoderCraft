@@ -1,0 +1,18 @@
+{
+  "id":"modules","title":"You don't have to build everything","minutes":6,
+  "theory":"A module groups reusable Python code. Python's standard library ships with modules for mathematics, files, dates, JSON, testing, and more. import math gives access to math.ceil(...), for example.\n\nYou can import a particular name with from math import ceil, but keeping the module prefix often makes its origin clearer.\n\nYour own .py files can be modules too. The special condition if __name__ == \"__main__\": runs code only when that file is executed directly, not when another program imports it. We'll use that guard to launch GUI windows without opening them during automated checks.",
+  "examples":[
+    {"code":"import math\nprint(math.ceil(2.2))\nprint(math.floor(2.8))","output":"3\n2\n","annotation":"ceil rounds upward and floor rounds downward."},
+    {"code":"import pathlib\npath = pathlib.Path(\"notes.json\")\nprint(path.suffix)\nprint(path.stem)","output":".json\nnotes\n","annotation":"The pathlib module models file paths without hardcoding separators."}
+  ],
+  "mistakes":"Don't name your own file math.py or json.py when you intend to import the standard module; the local file can shadow it.",
+  "exercise":{
+    "task":"Import math. Define sessions_needed(minutes, session_length=5) to return math.ceil(minutes / session_length). Inputs will be non-negative minutes and a positive session length. Here we want enough sessions to cover all minutes, including a partial final session.",
+    "starter":"# Import the standard module.\n\ndef sessions_needed(minutes, session_length=5):\n    pass\n",
+    "solution":"import math\n\ndef sessions_needed(minutes, session_length=5):\n    return math.ceil(minutes / session_length)",
+    "rules":[{"type":"ast","node":"Import","description":"an import statement"},{"type":"ast","node":"Call","call":"ceil","description":"math.ceil()"}],
+    "tests":[{"assertions":"assert learner.sessions_needed(12) == 3\nassert learner.sessions_needed(10) == 2\nassert learner.sessions_needed(0) == 0\nassert learner.sessions_needed(13, 6) == 3","stdout":""}],
+    "hints":["This time a partial session still counts, so round upward rather than downward.","Import math and call math.ceil on the division result.","Return math.ceil(minutes / session_length)."],
+    "why":"ceil converts a fractional session count into enough whole sessions to cover the work. Standard modules supply well-tested tools for jobs like this."
+  }
+}

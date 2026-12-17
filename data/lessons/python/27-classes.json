@@ -1,0 +1,18 @@
+{
+  "id":"classes","title":"Data and behavior, together","minutes":7,
+  "theory":"A class describes a kind of object. An instance is one particular object made from that class. Classes group related data and behavior under one name.\n\n__init__ runs when an instance is created. Its self parameter refers to that instance. Assign self.name or self.notes to give the object its own data. Other methods also take self first.\n\nCreate mutable attributes inside __init__ so each instance gets a separate collection. A class-level list would be shared, which is rarely what a notes app wants.",
+  "examples":[
+    {"code":"class Learner:\n    def __init__(self, name):\n        self.name = name\n\nperson = Learner(\"Luna\")\nprint(person.name)","output":"Luna\n","annotation":"Creating an instance initializes its attributes."},
+    {"code":"class Notebook:\n    def __init__(self):\n        self.notes = []\n\nfirst = Notebook()\nsecond = Notebook()\nfirst.notes.append(\"Read\")\nprint(second.notes)","output":"[]\n","annotation":"Each call creates its own list, so the second notebook stays empty."}
+  ],
+  "mistakes":"Remember self. before instance attributes. __init__ has two underscores on each side. Don't return a value from __init__.",
+  "exercise":{
+    "task":"Create class Notebook. Its __init__(title) stores self.title and creates a new empty self.notes list. Different Notebook instances must not share notes. Do not print.",
+    "starter":"class Notebook:\n    def __init__(self, title):\n        pass\n",
+    "solution":"class Notebook:\n    def __init__(self, title):\n        self.title = title\n        self.notes = []",
+    "rules":[{"type":"ast","node":"ClassDef","name":"Notebook","description":"a Notebook class"}],
+    "tests":[{"assertions":"first = learner.Notebook('Moon')\nsecond = learner.Notebook('Stars')\nassert first.title == 'Moon'\nassert second.title == 'Stars'\nassert first.notes == [] and second.notes == []\nfirst.notes.append('Read')\nassert second.notes == [], 'Each notebook needs its own list'","stdout":""}],
+    "hints":["Store both attributes on self inside the initializer.","Use self.title = title and self.notes = [].","The empty list must be created inside __init__, not above it at class scope."],
+    "why":"Each instance owns a title and an independent list. You now have a small model ready to grow behavior without mixing in GUI details."
+  }
+}

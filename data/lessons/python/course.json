@@ -1,0 +1,13 @@
+{
+  "id": "python", "title": "Python", "language": "python", "symbol": "Py", "order": 1,
+  "description": "Small beginnings. Wonderful possibilities.",
+  "outcome": "From your first print to Moon Notes, a Tkinter desktop app you build yourself.",
+  "levels": [
+    {"id":"fundamentals","title":"Your first lines","description":"Meet values, variables, text, numbers, and input. No prior knowledge needed.","lessons":["01-hello.json","02-variables.json","03-numbers.json","04-text.json","05-input.json","06-conversions.json"]},
+    {"id":"logic","title":"A little logic","description":"Make decisions, repeat actions, and break a problem into small steps.","lessons":["07-conditions.json","08-boolean.json","09-for.json","10-while.json","11-loop-control.json","12-night-budget.json"]},
+    {"id":"collections","title":"Things, together","description":"Lists, dictionaries, tuples, sets, and a tiny reading-list project.","lessons":["13-lists.json","14-list-changes.json","15-dictionaries.json","16-tuples.json","17-sets.json","18-reading-list.json"]},
+    {"id":"functions","title":"Give your ideas names","description":"Write reusable functions, handle edge cases, and use modules.","lessons":["19-functions.json","20-return.json","21-defaults.json","22-modules.json","23-errors.json","24-organize.json"]},
+    {"id":"advanced","title":"Build a stronger foundation","description":"Files, JSON, classes, comprehensions, and tests prepare your app's model.","lessons":["25-files.json","26-json.json","27-classes.json","28-methods.json","29-comprehensions.json","30-tests.json"]},
+    {"id":"projects","title":"Your own little desktop app","description":"Six verified checkpoints turn Python knowledge into Moon Notes, a real Tkinter application.","lessons":["31-window.json","32-layout.json","33-add-note.json","34-remove-note.json","35-save-notes.json","36-moon-notes.json"]}
+  ]
+}

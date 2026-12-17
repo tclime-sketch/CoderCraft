@@ -1,0 +1,2375 @@
+{
+  "id": "html",
+  "title": "HTML",
+  "language": "html",
+  "symbol": "<>",
+  "order": 6,
+  "description": "Meaningful pages, clear navigation, accessible content.",
+  "outcome": "Build Moon Studio, an exportable three-page offline portfolio with local assets and an honest, labeled contact demo.",
+  "levels": [
+    {
+      "id": "fundamentals",
+      "title": "A meaningful document",
+      "description": "Structure, headings, text, and escaped code.",
+      "lessons": [
+        {
+          "id": "document",
+          "title": "Give a page its document structure",
+          "minutes": 7,
+          "theory": "HTML describes meaning and structure, not a series of drawing commands. A browser reads elements and attributes to build a document tree. Most elements have opening and closing tags; void elements such as meta and img don't contain children.\n\n<!doctype html> selects standards mode. html carries the document language, head contains metadata, and body holds visible content. A title names the browser tab; it is different from the visible h1. Luar parses structure locally and never runs scripts or fetches assets. Export .html to view it in your own browser.",
+          "examples": [
+            {
+              "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Hello</title>\n\n</head>\n<body>\n<h1>Hello, moon!</h1>\n</body>\n</html>\n",
+              "output": "",
+              "annotation": "The title labels the tab; h1 labels the page."
+            },
+            {
+              "code": "<p>A small <strong>important</strong> beginning.</p>",
+              "output": "",
+              "annotation": "Nesting describes which words have strong importance."
+            }
+          ],
+          "mistakes": "Don't place visible page content inside head.",
+          "project": "",
+          "exercise": {
+            "task": "Create a full HTML document with doctype, html lang=en, head containing title Moon Notes and meta charset=utf-8, and body containing h1 Hello, moon!.",
+            "starter": "<!doctype html>\n<html lang=\"en\">\n<head><!-- Add metadata. --></head>\n<body><!-- Add the heading. --></body>\n</html>",
+            "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Moon Notes</title>\n\n</head>\n<body>\n<h1>Hello, moon!</h1>\n</body>\n</html>\n",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Keep visible content inside body.",
+              "Put title and charset inside head.",
+              "Use h1 for the visible greeting, not another title element."
+            ],
+            "why": "Your page has a clear document skeleton and language metadata.",
+            "rules": [
+              {
+                "type": "regex",
+                "pattern": "(?i)<!doctype\\s+html\\s*>",
+                "description": "the HTML doctype"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "html",
+                "attribute": "lang",
+                "description": "html with lang=en",
+                "value": "en"
+              },
+              {
+                "type": "html",
+                "check": "nested",
+                "tag": "head",
+                "child": "title",
+                "description": "title inside head"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "title",
+                "contains": "Moon Notes",
+                "description": "title containing Moon Notes"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "meta",
+                "attribute": "charset",
+                "description": "meta with charset=utf-8",
+                "value": "utf-8"
+              },
+              {
+                "type": "html",
+                "check": "nested",
+                "tag": "body",
+                "child": "h1",
+                "description": "h1 inside body"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "h1",
+                "contains": "Hello, moon!",
+                "description": "h1 containing Hello, moon!"
+              }
+            ]
+          }
+        },
+        {
+          "id": "headings",
+          "title": "Headings describe an outline",
+          "minutes": 7,
+          "theory": "Use h1 for the main subject, h2 for its sections, and h3 for subsections. Choose by hierarchy rather than by font size; CSS can adjust appearance later. Paragraphs use p and remain separate structural blocks.\n\nA sensible outline helps readers, keyboard users, and assistive technology navigate. This course begins each page at h1 and doesn't skip upward levels. A page may later return from h3 to h2 for a new section.",
+          "examples": [
+            {
+              "code": "<h1>Moon Notes</h1><h2>Tonight</h2><p>Read one chapter.</p>",
+              "output": "",
+              "annotation": "A heading introduces related paragraph content."
+            },
+            {
+              "code": "<h1>Studio</h1><h2>Projects</h2><h3>Planner</h3><h2>Contact</h2>",
+              "output": "",
+              "annotation": "Returning to h2 starts another peer section."
+            }
+          ],
+          "mistakes": "Don't use headings merely to make text larger.",
+          "project": "",
+          "exercise": {
+            "task": "Write h1 Moon Notes, h2 Tonight, a paragraph about reading, and h3 One small step. Keep that heading order.",
+            "starter": "<!-- Add a meaningful page outline. -->",
+            "solution": "<h1>Moon Notes</h1><h2>Tonight</h2><p>Read one chapter.</p><h3>One small step</h3>",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Start with one h1.",
+              "Tonight is a section, so use h2.",
+              "A subsection below it uses h3."
+            ],
+            "why": "The page outline expresses relationships independently of styling.",
+            "rules": [
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "h1",
+                "contains": "Moon Notes",
+                "description": "h1 containing Moon Notes"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "h2",
+                "contains": "Tonight",
+                "description": "h2 containing Tonight"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "p",
+                "contains": "read",
+                "description": "p containing read"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "h3",
+                "contains": "One small step",
+                "description": "h3 containing One small step"
+              },
+              {
+                "type": "html",
+                "check": "heading_order",
+                "description": "headings beginning at h1 without upward level skips"
+              }
+            ]
+          }
+        },
+        {
+          "id": "text",
+          "title": "Emphasis has meaning",
+          "minutes": 7,
+          "theory": "strong indicates importance; em indicates stress emphasis. They aren't simply instructions for bold and italic decoration. Use CSS for appearance without meaning.\n\nA paragraph can include inline phrasing elements. Don't nest block paragraphs inside each other. br creates a meaningful line break, useful for an address or poem, not a substitute for paragraph spacing.",
+          "examples": [
+            {
+              "code": "<p><strong>Save first.</strong> Then try the change.</p>",
+              "output": "",
+              "annotation": "The warning has semantic importance."
+            },
+            {
+              "code": "<p>I <em>really</em> mean one small step.</p>",
+              "output": "",
+              "annotation": "Stress changes the sentence's emphasis."
+            }
+          ],
+          "mistakes": "Don't replace all meaningful paragraphs with repeated br elements.",
+          "project": "",
+          "exercise": {
+            "task": "Write a paragraph containing strong Save first. and em small steps. Include both inside the paragraph.",
+            "starter": "<p><!-- Add the emphasized advice. --></p>",
+            "solution": "<p><strong>Save first.</strong> Learn through <em>small steps</em>.</p>",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Keep both inline elements inside p.",
+              "Use strong for importance.",
+              "Use em around the requested stressed phrase."
+            ],
+            "why": "The markup communicates why words matter, not just how they might look.",
+            "rules": [
+              {
+                "type": "html",
+                "check": "nested",
+                "tag": "p",
+                "child": "strong",
+                "description": "strong inside p"
+              },
+              {
+                "type": "html",
+                "check": "nested",
+                "tag": "p",
+                "child": "em",
+                "description": "em inside p"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "strong",
+                "contains": "Save first.",
+                "description": "strong containing Save first."
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "em",
+                "contains": "small steps",
+                "description": "em containing small steps"
+              }
+            ]
+          }
+        },
+        {
+          "id": "entities",
+          "title": "Text that looks like markup",
+          "minutes": 7,
+          "theory": "Certain characters need escaping in HTML text: &lt; represents <, &gt; represents >, and &amp; represents &. A code element identifies a short code fragment; pre preserves formatting for a larger block.\n\nHTML comments use <!-- ... --> and aren't displayed as ordinary page text. They are still visible in source, so never put secrets in them. Whitespace normally collapses in paragraphs, unlike text inside pre.",
+          "examples": [
+            {
+              "code": "<p>Tea &amp; books</p>",
+              "output": "",
+              "annotation": "The browser shows a literal ampersand."
+            },
+            {
+              "code": "<pre><code>&lt;h1&gt;Hello&lt;/h1&gt;</code></pre>",
+              "output": "",
+              "annotation": "Escaped tags appear as code, not actual headings."
+            }
+          ],
+          "mistakes": "Comments don't protect confidential information.",
+          "project": "",
+          "exercise": {
+            "task": "Create a pre containing code that displays the literal text <h1>Moon</h1>. Add a paragraph displaying Tea & books using an escaped ampersand.",
+            "starter": "<pre><code><!-- Put escaped sample markup here. --></code></pre>",
+            "solution": "<pre><code>&lt;h1&gt;Moon&lt;/h1&gt;</code></pre><p>Tea &amp; books</p>",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Escape angle brackets inside code.",
+              "Use &lt; and &gt; rather than real h1 tags.",
+              "Use &amp; in the paragraph."
+            ],
+            "why": "The document displays sample syntax rather than accidentally interpreting it.",
+            "rules": [
+              {
+                "type": "html",
+                "check": "nested",
+                "tag": "pre",
+                "child": "code",
+                "description": "code inside pre"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "code",
+                "contains": "<h1>Moon</h1>",
+                "description": "code containing <h1>Moon</h1>"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "p",
+                "contains": "Tea & books",
+                "description": "p containing Tea & books"
+              },
+              {
+                "type": "regex",
+                "pattern": "&amp;",
+                "description": "an escaped ampersand"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "navigation",
+      "title": "Connect your content",
+      "description": "Links, lists, images, and portable paths.",
+      "lessons": [
+        {
+          "id": "links",
+          "title": "Links need a destination and a purpose",
+          "minutes": 7,
+          "theory": "a creates a hyperlink when it has href. Link text should describe the destination, not merely say click here. A relative path such as about.html points to a neighboring file; #notes points to an element with id=notes on the same page.\n\nIDs must be unique within a document. Broken fragment targets make keyboard navigation frustrating. Avoid an empty # placeholder in a finished page.",
+          "examples": [
+            {
+              "code": "<a href=\"about.html\">About the studio</a>",
+              "output": "",
+              "annotation": "A relative link works within an exported local site."
+            },
+            {
+              "code": "<a href=\"#notes\">Read the notes</a><section id=\"notes\"><h2>Notes</h2></section>",
+              "output": "",
+              "annotation": "The fragment has a real matching target."
+            }
+          ],
+          "mistakes": "An href of # alone isn't a useful finished destination.",
+          "project": "",
+          "exercise": {
+            "task": "Add a link to about.html reading About the studio, plus a link to #notes reading Read the notes and a section id=notes containing h2 Notes.",
+            "starter": "<!-- Add two links and their section target. -->",
+            "solution": "<a href=\"about.html\">About the studio</a><a href=\"#notes\">Read the notes</a><section id=\"notes\"><h2>Notes</h2></section>",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "A link needs href.",
+              "The fragment omits the # in the target's id.",
+              "Give the section a heading."
+            ],
+            "why": "Both local navigation and same-page navigation have meaningful targets.",
+            "rules": [
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "a",
+                "attribute": "href",
+                "description": "a with href=about.html",
+                "value": "about.html"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "a",
+                "contains": "About the studio",
+                "description": "a containing About the studio"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "a",
+                "attribute": "href",
+                "description": "a with href=#notes",
+                "value": "#notes"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "section",
+                "attribute": "id",
+                "description": "section with id=notes",
+                "value": "notes"
+              },
+              {
+                "type": "html",
+                "check": "nested",
+                "tag": "section",
+                "child": "h2",
+                "description": "h2 inside section"
+              },
+              {
+                "type": "html",
+                "check": "links",
+                "description": "nonempty links with valid same-page targets"
+              },
+              {
+                "type": "html",
+                "check": "unique_ids",
+                "description": "unique, nonempty IDs"
+              }
+            ]
+          }
+        },
+        {
+          "id": "lists",
+          "title": "Choose whether order matters",
+          "minutes": 7,
+          "theory": "ul is an unordered collection and ol is an ordered sequence. Both contain li items. Choose according to meaning: steps depend on order; a collection of features may not.\n\ndl represents name/value or term/description groups using dt and dd. A nested list belongs inside the parent li rather than as an unrelated sibling. Use CSS later to change markers without losing list semantics.",
+          "examples": [
+            {
+              "code": "<ul><li>Offline</li><li>Accessible</li></ul>",
+              "output": "",
+              "annotation": "Feature order isn't essential."
+            },
+            {
+              "code": "<ol><li>Read</li><li>Build</li><li>Review</li></ol>",
+              "output": "",
+              "annotation": "The sequence has an intentional order."
+            }
+          ],
+          "mistakes": "Don't put bare text directly into a list instead of li elements.",
+          "project": "",
+          "exercise": {
+            "task": "Create an ordered list with Read, Build, Review, and an unordered list with Offline and Accessible.",
+            "starter": "<!-- Add both kinds of list. -->",
+            "solution": "<ol><li>Read</li><li>Build</li><li>Review</li></ol><ul><li>Offline</li><li>Accessible</li></ul>",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Each entry belongs inside li.",
+              "Use ol for the learning sequence.",
+              "Use ul for the two features."
+            ],
+            "why": "The structure tells readers whether the order is meaningful.",
+            "rules": [
+              {
+                "type": "html",
+                "check": "nested",
+                "tag": "ol",
+                "child": "li",
+                "description": "li inside ol"
+              },
+              {
+                "type": "html",
+                "check": "nested",
+                "tag": "ul",
+                "child": "li",
+                "description": "li inside ul"
+              },
+              {
+                "type": "html",
+                "check": "tag",
+                "tag": "li",
+                "count": 5,
+                "description": "at least 5 li element(s)"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "ol",
+                "contains": "Read",
+                "description": "ol containing Read"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "ol",
+                "contains": "Review",
+                "description": "ol containing Review"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "ul",
+                "contains": "Offline",
+                "description": "ul containing Offline"
+              }
+            ]
+          }
+        },
+        {
+          "id": "images",
+          "title": "Images need a text alternative",
+          "minutes": 7,
+          "theory": "img embeds an image through src. alt describes its purpose when the image can't be seen. A purely decorative image can have alt=\"\", but a meaningful image needs useful text.\n\nwidth and height reserve layout space. Relative paths work offline if the asset is exported alongside the page. figure and figcaption associate a caption with media. Don't copy an image from the web without considering its license.",
+          "examples": [
+            {
+              "code": "<img src=\"moon.svg\" alt=\"Rose crescent moon\" width=\"240\" height=\"160\">",
+              "output": "",
+              "annotation": "Alternative text describes the meaningful subject."
+            },
+            {
+              "code": "<figure><img src=\"moon.svg\" alt=\"Crescent illustration\"><figcaption>A quiet evening.</figcaption></figure>",
+              "output": "",
+              "annotation": "The caption is visible content, not a replacement for appropriate alt text."
+            }
+          ],
+          "mistakes": "Don't use a file name as the only description of a meaningful image.",
+          "project": "",
+          "exercise": {
+            "task": "Add figure containing img src=assets/moon.svg, alt=Rose crescent moon, width=240, height=160, followed by figcaption A quiet evening.",
+            "starter": "<figure><!-- Add the local image and caption. --></figure>",
+            "solution": "<figure><img src=\"assets/moon.svg\" alt=\"Rose crescent moon\" width=\"240\" height=\"160\"><figcaption>A quiet evening.</figcaption></figure>",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "img is void: no closing img is needed.",
+              "Place both the image and caption in figure.",
+              "Use the supplied relative path and meaningful alt."
+            ],
+            "why": "The image's purpose remains available without seeing it.",
+            "rules": [
+              {
+                "type": "html",
+                "check": "nested",
+                "tag": "figure",
+                "child": "img",
+                "description": "img inside figure"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "img",
+                "attribute": "src",
+                "description": "img with src=assets/moon.svg",
+                "value": "assets/moon.svg"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "img",
+                "attribute": "alt",
+                "description": "img with alt=Rose crescent moon",
+                "value": "Rose crescent moon"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "img",
+                "attribute": "width",
+                "description": "img with width=240",
+                "value": "240"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "img",
+                "attribute": "height",
+                "description": "img with height=160",
+                "value": "160"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "figcaption",
+                "contains": "A quiet evening.",
+                "description": "figcaption containing A quiet evening."
+              }
+            ]
+          }
+        },
+        {
+          "id": "paths",
+          "title": "A tiny site, not a pile of broken links",
+          "minutes": 7,
+          "theory": "A relative path resolves from the current document's location. about.html is a sibling, assets/moon.svg enters a child folder, and ../index.html goes to a parent. Case-sensitive filesystems distinguish About.html from about.html.\n\nRoot-relative /paths aren't portable when opening a site directly with file URLs. Use consistent relative names for this offline portfolio. nav groups a major navigation set; aria-label distinguishes multiple navigation landmarks.",
+          "examples": [
+            {
+              "code": "<nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a></nav>",
+              "output": "",
+              "annotation": "A named navigation region groups local links."
+            },
+            {
+              "code": "<link rel=\"stylesheet\" href=\"styles.css\">",
+              "output": "",
+              "annotation": "The stylesheet is another local companion file."
+            }
+          ],
+          "mistakes": "An absolute path from your computer won't work on another learner's machine.",
+          "project": "",
+          "exercise": {
+            "task": "Create nav aria-label=Main with links to index.html, about.html, and contact.html using Home, About, Contact as text.",
+            "starter": "<nav aria-label=\"Main\"><!-- Add three sibling-page links. --></nav>",
+            "solution": "<nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav>",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "All three files are siblings.",
+              "Keep their lowercase names consistent.",
+              "Put the anchors inside the nav region."
+            ],
+            "why": "The same navigation can be shared across every exported page.",
+            "rules": [
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "nav",
+                "attribute": "aria-label",
+                "description": "nav with aria-label=Main",
+                "value": "Main"
+              },
+              {
+                "type": "html",
+                "check": "nested",
+                "tag": "nav",
+                "child": "a",
+                "description": "a inside nav"
+              },
+              {
+                "type": "html",
+                "check": "tag",
+                "tag": "a",
+                "count": 3,
+                "description": "at least 3 a element(s)"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "a",
+                "attribute": "href",
+                "description": "a with href=index.html",
+                "value": "index.html"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "a",
+                "attribute": "href",
+                "description": "a with href=about.html",
+                "value": "about.html"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "a",
+                "attribute": "href",
+                "description": "a with href=contact.html",
+                "value": "contact.html"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "a",
+                "contains": "Contact",
+                "description": "a containing Contact"
+              },
+              {
+                "type": "html",
+                "check": "links",
+                "description": "nonempty links with valid same-page targets"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "semantics",
+      "title": "Structure readers can navigate",
+      "description": "Landmarks, articles, tables, and native disclosure.",
+      "lessons": [
+        {
+          "id": "landmarks",
+          "title": "A page readers can navigate",
+          "minutes": 7,
+          "theory": "header introduces a page or section, nav identifies major navigation, main holds the dominant content, and footer provides related closing information. A page normally has one main landmark.\n\nsection groups a thematic region, ideally with a heading. div is a neutral grouping element for cases with no stronger meaning. Don't add redundant ARIA roles to native elements without a reason.",
+          "examples": [
+            {
+              "code": "<header><p>Moon Studio</p></header><main><h1>Welcome</h1></main><footer><p>Made locally.</p></footer>",
+              "output": "",
+              "annotation": "Native landmarks express the page's overall regions."
+            },
+            {
+              "code": "<section><h2>Projects</h2><p>Small, useful tools.</p></section>",
+              "output": "",
+              "annotation": "A section has a clear subject."
+            }
+          ],
+          "mistakes": "A div soup loses meaning that native elements already provide.",
+          "project": "",
+          "exercise": {
+            "task": "Write header with Moon Studio, main with h1 Welcome and section containing h2 Projects, then footer with Made locally.",
+            "starter": "<!-- Add native page landmarks. -->",
+            "solution": "<header><p>Moon Studio</p></header><main><h1>Welcome</h1><section><h2>Projects</h2></section></main><footer><p>Made locally.</p></footer>",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Use one main for the primary content.",
+              "Give the project section a heading.",
+              "Keep closing information in footer."
+            ],
+            "why": "Readers get useful landmark and heading navigation before any CSS exists.",
+            "rules": [
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "header",
+                "contains": "Moon Studio",
+                "description": "header containing Moon Studio"
+              },
+              {
+                "type": "html",
+                "check": "nested",
+                "tag": "main",
+                "child": "h1",
+                "description": "h1 inside main"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "h1",
+                "contains": "Welcome",
+                "description": "h1 containing Welcome"
+              },
+              {
+                "type": "html",
+                "check": "nested",
+                "tag": "main",
+                "child": "section",
+                "description": "section inside main"
+              },
+              {
+                "type": "html",
+                "check": "nested",
+                "tag": "section",
+                "child": "h2",
+                "description": "h2 inside section"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "h2",
+                "contains": "Projects",
+                "description": "h2 containing Projects"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "footer",
+                "contains": "Made locally.",
+                "description": "footer containing Made locally."
+              },
+              {
+                "type": "html",
+                "check": "heading_order",
+                "description": "headings beginning at h1 without upward level skips"
+              }
+            ]
+          }
+        },
+        {
+          "id": "articles",
+          "title": "Content that stands on its own",
+          "minutes": 7,
+          "theory": "article suits a self-contained item such as a project card or blog post. section is a thematic group; aside provides tangentially related information. The choice depends on meaning, not appearance.\n\ntime can include a machine-readable datetime while displaying friendly text. A card's heading belongs in the surrounding page hierarchy: project cards under h2 use h3.",
+          "examples": [
+            {
+              "code": "<section><h2>Projects</h2><article><h3>Moon Notes</h3><p>A local notebook.</p></article></section>",
+              "output": "",
+              "annotation": "An independently meaningful card lives within a project section."
+            },
+            {
+              "code": "<p>Published <time datetime=\"2026-12-17\">17 December 2026</time></p>",
+              "output": "",
+              "annotation": "The machine-readable date and visible phrase serve different readers."
+            }
+          ],
+          "mistakes": "Don't use article merely as a generic styling hook.",
+          "project": "",
+          "exercise": {
+            "task": "Create h1 Studio, then section with h2 Projects and two articles headed h3 Moon Notes and h3 Night Planner. Each article needs a paragraph.",
+            "starter": "<h1>Studio</h1>\n<!-- Add the project section and two articles. -->",
+            "solution": "<h1>Studio</h1><section><h2>Projects</h2><article><h3>Moon Notes</h3><p>A local notebook.</p></article><article><h3>Night Planner</h3><p>A calm evening plan.</p></article></section>",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Projects is a section below the page's h1.",
+              "Each card gets its own article.",
+              "Use h3 beneath h2."
+            ],
+            "why": "The cards remain understandable when read independently.",
+            "rules": [
+              {
+                "type": "html",
+                "check": "tag",
+                "tag": "article",
+                "count": 2,
+                "description": "at least 2 article element(s)"
+              },
+              {
+                "type": "html",
+                "check": "tag",
+                "tag": "p",
+                "count": 2,
+                "description": "at least 2 p element(s)"
+              },
+              {
+                "type": "html",
+                "check": "nested",
+                "tag": "section",
+                "child": "article",
+                "description": "article inside section"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "h3",
+                "contains": "Moon Notes",
+                "description": "h3 containing Moon Notes"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "h3",
+                "contains": "Night Planner",
+                "description": "h3 containing Night Planner"
+              },
+              {
+                "type": "html",
+                "check": "heading_order",
+                "description": "headings beginning at h1 without upward level skips"
+              }
+            ]
+          }
+        },
+        {
+          "id": "tables",
+          "title": "Tabular relationships, not page layout",
+          "minutes": 7,
+          "theory": "table represents data arranged in rows and columns. caption names the table, tr groups a row, th labels headers, and td contains data. scope=\"col\" or scope=\"row\" clarifies which cells a simple header describes.\n\nUse thead and tbody to group heading and data rows. Tables aren't a layout tool for unrelated page content. Complex tables need more deliberate accessibility design than this small introductory example.",
+          "examples": [
+            {
+              "code": "<table><caption>Sessions</caption><thead><tr><th scope=\"col\">Day</th><th scope=\"col\">Minutes</th></tr></thead><tbody><tr><td>Monday</td><td>10</td></tr></tbody></table>",
+              "output": "",
+              "annotation": "A caption and scoped headers describe the data."
+            },
+            {
+              "code": "<table><caption>Totals</caption><tbody><tr><th scope=\"row\">Read</th><td>3</td></tr></tbody></table>",
+              "output": "",
+              "annotation": "A row header labels its adjacent value."
+            }
+          ],
+          "mistakes": "Never use tables just to position page columns.",
+          "project": "",
+          "exercise": {
+            "task": "Build a Sessions table with caption, thead containing two th scope=col labels Day and Minutes, and tbody with a Monday / 10 data row.",
+            "starter": "<table><!-- Add caption, headers, and data. --></table>",
+            "solution": "<table><caption>Sessions</caption><thead><tr><th scope=\"col\">Day</th><th scope=\"col\">Minutes</th></tr></thead><tbody><tr><td>Monday</td><td>10</td></tr></tbody></table>",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Use caption inside table.",
+              "Headers use th rather than td.",
+              "Put the data row inside tbody."
+            ],
+            "why": "Header and data relationships remain explicit without visual styling.",
+            "rules": [
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "caption",
+                "contains": "Sessions",
+                "description": "caption containing Sessions"
+              },
+              {
+                "type": "html",
+                "check": "nested",
+                "tag": "thead",
+                "child": "th",
+                "description": "th inside thead"
+              },
+              {
+                "type": "html",
+                "check": "tag",
+                "tag": "th",
+                "count": 2,
+                "description": "at least 2 th element(s)"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "th",
+                "attribute": "scope",
+                "description": "th with scope=col",
+                "value": "col"
+              },
+              {
+                "type": "html",
+                "check": "nested",
+                "tag": "tbody",
+                "child": "td",
+                "description": "td inside tbody"
+              },
+              {
+                "type": "html",
+                "check": "tag",
+                "tag": "td",
+                "count": 2,
+                "description": "at least 2 td element(s)"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "td",
+                "contains": "Monday",
+                "description": "td containing Monday"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "th",
+                "contains": "Minutes",
+                "description": "th containing Minutes"
+              }
+            ]
+          }
+        },
+        {
+          "id": "details",
+          "title": "Native disclosure without a script",
+          "minutes": 7,
+          "theory": "details creates a disclosure widget; its first summary is the visible control. A browser handles its keyboard and pointer behavior without JavaScript. The open attribute makes it expanded initially.\n\nUse it for optional supplementary information, not to hide essential instructions. Native behavior is more robust than inventing a clickable div with incomplete keyboard handling.",
+          "examples": [
+            {
+              "code": "<details><summary>Save format</summary><p>Plain UTF-8 text.</p></details>",
+              "output": "",
+              "annotation": "The summary is the native disclosure control."
+            },
+            {
+              "code": "<details open><summary>Offline use</summary><p>All files are local.</p></details>",
+              "output": "",
+              "annotation": "The boolean open attribute supplies the initial expanded state."
+            }
+          ],
+          "mistakes": "A generic clickable div isn't automatically an accessible disclosure.",
+          "project": "",
+          "exercise": {
+            "task": "Create details open with summary Offline use and paragraph All files are local.",
+            "starter": "<!-- Add a native expanded disclosure. -->",
+            "solution": "<details open><summary>Offline use</summary><p>All files are local.</p></details>",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Boolean attributes only need to be present.",
+              "Put summary first inside details.",
+              "The paragraph is the supplementary content."
+            ],
+            "why": "The browser supplies a keyboard-operable disclosure without an external dependency.",
+            "rules": [
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "details",
+                "attribute": "open",
+                "description": "details with open"
+              },
+              {
+                "type": "html",
+                "check": "nested",
+                "tag": "details",
+                "child": "summary",
+                "description": "summary inside details"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "summary",
+                "contains": "Offline use",
+                "description": "summary containing Offline use"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "p",
+                "contains": "All files are local.",
+                "description": "p containing All files are local."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "forms",
+      "title": "Forms with clear names",
+      "description": "Labels, native constraints, choices, and honest demos.",
+      "lessons": [
+        {
+          "id": "labels",
+          "title": "Every input deserves a name",
+          "minutes": 7,
+          "theory": "A label associates visible text with a form control. Its for must exactly match the input's unique id, or it can wrap the control. name identifies submitted data; id identifies a document element. They serve different purposes.\n\nPlaceholder text isn't a persistent label. A meaningful type such as email supplies appropriate browser behavior. This course's forms are offline demonstrations and don't send or store personal data.",
+          "examples": [
+            {
+              "code": "<label for=\"email\">Email</label><input id=\"email\" name=\"email\" type=\"email\">",
+              "output": "",
+              "annotation": "The association remains visible while typing."
+            },
+            {
+              "code": "<label>Name <input name=\"name\" autocomplete=\"name\"></label>",
+              "output": "",
+              "annotation": "Wrapping is another valid label association."
+            }
+          ],
+          "mistakes": "id alone doesn't name submitted form data.",
+          "project": "",
+          "exercise": {
+            "task": "Create a form with labeled input id=name name=name autocomplete=name and labeled input id=email name=email type=email. Every data-entry control must have a label.",
+            "starter": "<form><!-- Add both labeled controls. --></form>",
+            "solution": "<form><label for=\"name\">Name</label><input id=\"name\" name=\"name\" autocomplete=\"name\"><label for=\"email\">Email</label><input id=\"email\" name=\"email\" type=\"email\"></form>",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Use distinct IDs.",
+              "Each label's for matches a control ID.",
+              "Don't replace the label with placeholder."
+            ],
+            "why": "The fields have persistent, programmatically associated names.",
+            "rules": [
+              {
+                "type": "html",
+                "check": "tag",
+                "tag": "input",
+                "count": 2,
+                "description": "at least 2 input element(s)"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "input",
+                "attribute": "id",
+                "description": "input with id=name",
+                "value": "name"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "input",
+                "attribute": "name",
+                "description": "input with name=name",
+                "value": "name"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "input",
+                "attribute": "autocomplete",
+                "description": "input with autocomplete=name",
+                "value": "name"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "input",
+                "attribute": "id",
+                "description": "input with id=email",
+                "value": "email"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "input",
+                "attribute": "type",
+                "description": "input with type=email",
+                "value": "email"
+              },
+              {
+                "type": "html",
+                "check": "labels",
+                "description": "a label for every data-entry control"
+              },
+              {
+                "type": "html",
+                "check": "unique_ids",
+                "description": "unique, nonempty IDs"
+              }
+            ]
+          }
+        },
+        {
+          "id": "input-types",
+          "title": "Let native constraints help",
+          "minutes": 7,
+          "theory": "required marks a mandatory control. type=email checks a basic email shape; min, max, and step guide numeric input. autocomplete can help users fill familiar personal fields.\n\nClient-side validation improves usability but isn't a security boundary or proof of deliverability. Real services must validate on the server too. Don't collect data in an offline teaching demo while implying it was submitted.",
+          "examples": [
+            {
+              "code": "<label for=\"email\">Email</label><input id=\"email\" type=\"email\" required autocomplete=\"email\">",
+              "output": "",
+              "annotation": "Native attributes provide useful input behavior."
+            },
+            {
+              "code": "<label for=\"minutes\">Minutes</label><input id=\"minutes\" type=\"number\" min=\"0\" max=\"60\" step=\"5\">",
+              "output": "",
+              "annotation": "Numeric constraints express the intended range."
+            }
+          ],
+          "mistakes": "Browser validation isn't a substitute for server-side validation in a real app.",
+          "project": "",
+          "exercise": {
+            "task": "Create labeled input id=minutes name=minutes type=number min=0 max=60 step=5 required. Keep its label visible.",
+            "starter": "<!-- Add a constrained, labeled numeric input. -->",
+            "solution": "<label for=\"minutes\">Minutes</label><input id=\"minutes\" name=\"minutes\" type=\"number\" min=\"0\" max=\"60\" step=\"5\" required>",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Use type=number.",
+              "Set the three numeric constraints explicitly.",
+              "required is boolean: its presence enables it."
+            ],
+            "why": "The input communicates its allowed range without custom scripts.",
+            "rules": [
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "input",
+                "attribute": "id",
+                "description": "input with id=minutes",
+                "value": "minutes"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "input",
+                "attribute": "type",
+                "description": "input with type=number",
+                "value": "number"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "input",
+                "attribute": "min",
+                "description": "input with min=0",
+                "value": "0"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "input",
+                "attribute": "max",
+                "description": "input with max=60",
+                "value": "60"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "input",
+                "attribute": "step",
+                "description": "input with step=5",
+                "value": "5"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "input",
+                "attribute": "required",
+                "description": "input with required"
+              },
+              {
+                "type": "html",
+                "check": "labels",
+                "description": "a label for every data-entry control"
+              }
+            ]
+          }
+        },
+        {
+          "id": "choices",
+          "title": "Group related choices",
+          "minutes": 7,
+          "theory": "select offers choices through option children. textarea holds multiline text. fieldset groups related controls, and legend names that group.\n\nA group label doesn't replace individual labels. For radio buttons, a shared name forms the group while distinct IDs associate their labels. Choose a control based on the interaction, not merely how it looks.",
+          "examples": [
+            {
+              "code": "<label for=\"topic\">Topic</label><select id=\"topic\" name=\"topic\"><option value=\"study\">Study</option><option value=\"project\">Project</option></select>",
+              "output": "",
+              "annotation": "Option values are stable data; text is the visible label."
+            },
+            {
+              "code": "<fieldset><legend>Your note</legend><label for=\"message\">Message</label><textarea id=\"message\" name=\"message\" rows=\"4\"></textarea></fieldset>",
+              "output": "",
+              "annotation": "The fieldset describes the group and the label identifies the control."
+            }
+          ],
+          "mistakes": "A legend doesn't label every control by itself.",
+          "project": "",
+          "exercise": {
+            "task": "Create fieldset with legend Your note, a labeled select id=topic name=topic containing Study and Project options, and a labeled textarea id=message name=message rows=4.",
+            "starter": "<fieldset><legend>Your note</legend><!-- Add both labeled controls. --></fieldset>",
+            "solution": "<fieldset><legend>Your note</legend><label for=\"topic\">Topic</label><select id=\"topic\" name=\"topic\"><option value=\"study\">Study</option><option value=\"project\">Project</option></select><label for=\"message\">Message</label><textarea id=\"message\" name=\"message\" rows=\"4\"></textarea></fieldset>",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Put both controls inside fieldset.",
+              "Each still needs its own label.",
+              "Options belong inside select."
+            ],
+            "why": "The controls have both group context and individual accessible names.",
+            "rules": [
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "legend",
+                "contains": "Your note",
+                "description": "legend containing Your note"
+              },
+              {
+                "type": "html",
+                "check": "nested",
+                "tag": "fieldset",
+                "child": "select",
+                "description": "select inside fieldset"
+              },
+              {
+                "type": "html",
+                "check": "tag",
+                "tag": "option",
+                "count": 2,
+                "description": "at least 2 option element(s)"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "option",
+                "contains": "Study",
+                "description": "option containing Study"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "option",
+                "contains": "Project",
+                "description": "option containing Project"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "textarea",
+                "attribute": "rows",
+                "description": "textarea with rows=4",
+                "value": "4"
+              },
+              {
+                "type": "html",
+                "check": "labels",
+                "description": "a label for every data-entry control"
+              },
+              {
+                "type": "html",
+                "check": "unique_ids",
+                "description": "unique, nonempty IDs"
+              }
+            ]
+          }
+        },
+        {
+          "id": "form-demo",
+          "title": "Be honest about an offline form",
+          "minutes": 7,
+          "theory": "A button's type matters: submit triggers form submission, reset clears controls, and button performs no default submission. A button without type inside a form normally submits.\n\nOur offline demo uses type=button and explicitly states that no message is sent or saved. aria-describedby links a control group to helpful explanatory text. A real submission service is outside this HTML-only course.",
+          "examples": [
+            {
+              "code": "<button type=\"button\">Demo only</button>",
+              "output": "",
+              "annotation": "This button doesn't accidentally navigate or submit."
+            },
+            {
+              "code": "<p id=\"note\">No data is sent.</p><form aria-describedby=\"note\"><label for=\"name\">Name</label><input id=\"name\"></form>",
+              "output": "",
+              "annotation": "The helper text is programmatically related to the form."
+            }
+          ],
+          "mistakes": "Don't claim that HTML alone delivered or persisted a form submission.",
+          "project": "",
+          "exercise": {
+            "task": "Create p id=demo-note saying No data is sent or saved. Add form aria-describedby=demo-note containing a labeled name input and button type=button reading Demo only.",
+            "starter": "<!-- Explain the demo and add the form. -->",
+            "solution": "<p id=\"demo-note\">No data is sent or saved.</p><form aria-describedby=\"demo-note\"><label for=\"name\">Name</label><input id=\"name\" name=\"name\"><button type=\"button\">Demo only</button></form>",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Keep the disclosure visible.",
+              "Point aria-describedby at its ID.",
+              "Use type=button to avoid default submission."
+            ],
+            "why": "The interface makes its limitations explicit instead of falsely confirming a message.",
+            "rules": [
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "p",
+                "attribute": "id",
+                "description": "p with id=demo-note",
+                "value": "demo-note"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "p",
+                "contains": "No data is sent or saved.",
+                "description": "p containing No data is sent or saved."
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "form",
+                "attribute": "aria-describedby",
+                "description": "form with aria-describedby=demo-note",
+                "value": "demo-note"
+              },
+              {
+                "type": "html",
+                "check": "nested",
+                "tag": "form",
+                "child": "button",
+                "description": "button inside form"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "button",
+                "attribute": "type",
+                "description": "button with type=button",
+                "value": "button"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "button",
+                "contains": "Demo only",
+                "description": "button containing Demo only"
+              },
+              {
+                "type": "html",
+                "check": "labels",
+                "description": "a label for every data-entry control"
+              },
+              {
+                "type": "html",
+                "check": "unique_ids",
+                "description": "unique, nonempty IDs"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "title": "Review the whole experience",
+      "description": "Metadata, keyboard shortcuts, media alternatives, and manual audits.",
+      "lessons": [
+        {
+          "id": "metadata",
+          "title": "A portable, readable document",
+          "minutes": 7,
+          "theory": "charset=utf-8 declares text encoding. A viewport meta tag lets mobile browsers use the device width rather than a legacy wide desktop viewport. lang helps speech tools and translation.\n\nA descriptive title distinguishes browser tabs. Link an external local stylesheet through rel=stylesheet. Metadata doesn't replace accessible content structure, but it gives the browser useful context before rendering.",
+          "examples": [
+            {
+              "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>About · Moon Studio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<h1>About</h1>\n</body>\n</html>\n",
+              "output": "",
+              "annotation": "The local CSS stays separate from semantic HTML."
+            },
+            {
+              "code": "<meta name=\"description\" content=\"A quiet offline portfolio.\">",
+              "output": "",
+              "annotation": "A concise description summarizes the page."
+            }
+          ],
+          "mistakes": "A viewport tag doesn't itself create a responsive layout; CSS must still cooperate.",
+          "project": "",
+          "exercise": {
+            "task": "Create a complete About · Moon Studio document with lang=en, utf-8, viewport content=width=device-width, initial-scale=1, local styles.css, and h1 About.",
+            "starter": "<!doctype html>\n<html lang=\"en\"><head><!-- Add metadata. --></head><body><h1>About</h1></body></html>",
+            "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>About · Moon Studio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<h1>About</h1>\n</body>\n</html>\n",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Keep metadata in head.",
+              "Use the exact viewport content.",
+              "Link the neighboring stylesheet with rel=stylesheet."
+            ],
+            "why": "Your document travels with its local styles and declares encoding, language, and viewport.",
+            "rules": [
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "html",
+                "attribute": "lang",
+                "description": "html with lang=en",
+                "value": "en"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "meta",
+                "attribute": "charset",
+                "description": "meta with charset=utf-8",
+                "value": "utf-8"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "meta",
+                "attribute": "name",
+                "description": "meta with name=viewport",
+                "value": "viewport"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "meta",
+                "attribute": "content",
+                "description": "meta with content=width=device-width, initial-scale=1",
+                "value": "width=device-width, initial-scale=1"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "link",
+                "attribute": "rel",
+                "description": "link with rel=stylesheet",
+                "value": "stylesheet"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "link",
+                "attribute": "href",
+                "description": "link with href=styles.css",
+                "value": "styles.css"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "title",
+                "contains": "About · Moon Studio",
+                "description": "title containing About · Moon Studio"
+              }
+            ]
+          }
+        },
+        {
+          "id": "skip-link",
+          "title": "Offer a keyboard shortcut to content",
+          "minutes": 7,
+          "theory": "A skip link near the start of the body lets keyboard users bypass repeated navigation. It targets a real main ID and must become visible when focused; the CSS course supplies that styling.\n\nUse native links and buttons so browser keyboard behavior works. Avoid positive tabindex values that impose a confusing custom order. Check headings, labels, focus visibility, and link destinations manually in a browser too: local structural rules aren't a full accessibility audit.",
+          "examples": [
+            {
+              "code": "<a href=\"#content\">Skip to content</a><nav><a href=\"index.html\">Home</a></nav><main id=\"content\"><h1>Welcome</h1></main>",
+              "output": "",
+              "annotation": "The first link targets the main region."
+            },
+            {
+              "code": "<button type=\"button\">Show details</button>",
+              "output": "",
+              "annotation": "A native button has semantics that a clickable span lacks."
+            }
+          ],
+          "mistakes": "Never remove focus outlines without supplying an equally visible replacement.",
+          "project": "",
+          "exercise": {
+            "task": "Write a Skip to content link href=#content before nav containing Home, then main id=content with h1 Welcome. Ensure all fragments resolve and IDs are unique.",
+            "starter": "<!-- Put the skip link before navigation. -->",
+            "solution": "<a href=\"#content\">Skip to content</a><nav><a href=\"index.html\">Home</a></nav><main id=\"content\"><h1>Welcome</h1></main>",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Make the skip link the first interactive element.",
+              "The target is main's id.",
+              "Use a real href rather than a scripted click."
+            ],
+            "why": "Repeated navigation can be bypassed with native keyboard behavior.",
+            "rules": [
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "a",
+                "attribute": "href",
+                "description": "a with href=#content",
+                "value": "#content"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "a",
+                "contains": "Skip to content",
+                "description": "a containing Skip to content"
+              },
+              {
+                "type": "html",
+                "check": "nested",
+                "tag": "nav",
+                "child": "a",
+                "description": "a inside nav"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "main",
+                "attribute": "id",
+                "description": "main with id=content",
+                "value": "content"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "h1",
+                "contains": "Welcome",
+                "description": "h1 containing Welcome"
+              },
+              {
+                "type": "html",
+                "check": "links",
+                "description": "nonempty links with valid same-page targets"
+              },
+              {
+                "type": "html",
+                "check": "unique_ids",
+                "description": "unique, nonempty IDs"
+              },
+              {
+                "type": "regex",
+                "pattern": "(?s)href=[\"\\']#content[\"\\'].*<nav",
+                "description": "skip link before navigation"
+              }
+            ]
+          }
+        },
+        {
+          "id": "media",
+          "title": "Media needs an alternative too",
+          "minutes": 7,
+          "theory": "video can provide native controls, a poster image, and source alternatives. Captions are supplied with track, usually in WebVTT format. Audio needs a transcript, and essential visual information may need description.\n\nAvoid autoplay and surprise sound. Referencing media in HTML doesn't make it exist: export the local assets and caption files yourself. Luar doesn't play media or contact a remote server; its checks only inspect structure.",
+          "examples": [
+            {
+              "code": "<video controls width=\"320\"><source src=\"tour.mp4\" type=\"video/mp4\"><track kind=\"captions\" src=\"captions.vtt\" srclang=\"en\" label=\"English\"><p>Read the transcript instead.</p></video>",
+              "output": "",
+              "annotation": "Local media includes controls and a caption track."
+            },
+            {
+              "code": "<audio controls><source src=\"intro.ogg\" type=\"audio/ogg\"><p>Audio unavailable.</p></audio><p>Transcript: Welcome to the studio.</p>",
+              "output": "",
+              "annotation": "A visible transcript communicates the audio's words."
+            }
+          ],
+          "mistakes": "Referencing a caption file doesn't prove it exists or that its captions are accurate.",
+          "project": "",
+          "exercise": {
+            "task": "Create video controls with source src=tour.mp4 type=video/mp4, track kind=captions src=captions.vtt srclang=en label=English, and a paragraph saying Read the transcript. No media file is required for this structural checkpoint.",
+            "starter": "<video controls><!-- Add source, captions, and fallback text. --></video>",
+            "solution": "<video controls><source src=\"tour.mp4\" type=\"video/mp4\"><track kind=\"captions\" src=\"captions.vtt\" srclang=\"en\" label=\"English\"><p>Read the transcript.</p></video>",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "source and track are void elements.",
+              "Captions need a language and local file reference.",
+              "Keep fallback text inside video."
+            ],
+            "why": "The structure includes native controls and an explicit alternative-media plan.",
+            "rules": [
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "video",
+                "attribute": "controls",
+                "description": "video with controls"
+              },
+              {
+                "type": "html",
+                "check": "nested",
+                "tag": "video",
+                "child": "source",
+                "description": "source inside video"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "source",
+                "attribute": "src",
+                "description": "source with src=tour.mp4",
+                "value": "tour.mp4"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "source",
+                "attribute": "type",
+                "description": "source with type=video/mp4",
+                "value": "video/mp4"
+              },
+              {
+                "type": "html",
+                "check": "nested",
+                "tag": "video",
+                "child": "track",
+                "description": "track inside video"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "track",
+                "attribute": "kind",
+                "description": "track with kind=captions",
+                "value": "captions"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "track",
+                "attribute": "src",
+                "description": "track with src=captions.vtt",
+                "value": "captions.vtt"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "track",
+                "attribute": "srclang",
+                "description": "track with srclang=en",
+                "value": "en"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "p",
+                "contains": "Read the transcript.",
+                "description": "p containing Read the transcript."
+              }
+            ]
+          }
+        },
+        {
+          "id": "audit",
+          "title": "Review more than a passing rule",
+          "minutes": 7,
+          "theory": "A local checker can verify expected elements and attributes, but it can't prove a site's usability, contrast, content quality, or every browser behavior. Treat passing tests as evidence, not a certificate.\n\nBefore shipping, open each exported page offline, follow every local link, navigate with Tab and Shift+Tab, zoom to 200%, and inspect a narrow viewport. Confirm image alternatives and label wording make sense. The next level builds a small complete site with no remote assets or JavaScript.",
+          "examples": [
+            {
+              "code": "<h1>Review</h1><ul><li>Keyboard</li><li>Links</li><li>Narrow layout</li></ul>",
+              "output": "",
+              "annotation": "An explicit checklist supports repeatable manual review."
+            },
+            {
+              "code": "<a href=\"about.html\">About the studio</a>",
+              "output": "",
+              "annotation": "Specific link text remains useful out of context."
+            }
+          ],
+          "mistakes": "A passed parser check isn't proof of full HTML conformance or accessibility.",
+          "project": "",
+          "exercise": {
+            "task": "Write h1 Launch checklist and an unordered list with Keyboard, Local links, Narrow layout, and Text alternatives. Add an anchor to about.html reading About the studio.",
+            "starter": "<!-- Create your manual review checklist. -->",
+            "solution": "<h1>Launch checklist</h1><ul><li>Keyboard</li><li>Local links</li><li>Narrow layout</li><li>Text alternatives</li></ul><a href=\"about.html\">About the studio</a>",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Make the checks separate li items.",
+              "Include both visual and nonvisual concerns.",
+              "Use a meaningful link destination."
+            ],
+            "why": "You now have a repeatable manual review plan alongside automated structural checks.",
+            "rules": [
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "h1",
+                "contains": "Launch checklist",
+                "description": "h1 containing Launch checklist"
+              },
+              {
+                "type": "html",
+                "check": "tag",
+                "tag": "li",
+                "count": 4,
+                "description": "at least 4 li element(s)"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "ul",
+                "contains": "Keyboard",
+                "description": "ul containing Keyboard"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "ul",
+                "contains": "Local links",
+                "description": "ul containing Local links"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "ul",
+                "contains": "Narrow layout",
+                "description": "ul containing Narrow layout"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "ul",
+                "contains": "Text alternatives",
+                "description": "ul containing Text alternatives"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "a",
+                "attribute": "href",
+                "description": "a with href=about.html",
+                "value": "about.html"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "Build Moon Studio",
+      "description": "Plan, author, and export a complete local multi-page website.",
+      "lessons": [
+        {
+          "id": "site-plan",
+          "title": "Moon Studio · map the pages",
+          "minutes": 12,
+          "theory": "A small site needs a deliberate information structure. Our portfolio has Home, About, and Contact pages, one shared local stylesheet, and a bundled SVG illustration. Every page uses the same navigation and a distinct title/h1.\n\nA sitemap is useful even before styling. Write links with the exact eventual filenames so case-sensitive local navigation works. The final project will export all companion files together.",
+          "examples": [
+            {
+              "code": "<nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav>",
+              "output": "",
+              "annotation": "Consistent sibling paths simplify navigation."
+            },
+            {
+              "code": "<ul><li>index.html — welcome</li><li>about.html — approach</li><li>contact.html — honest demo</li></ul>",
+              "output": "",
+              "annotation": "Each page has one clear purpose."
+            }
+          ],
+          "mistakes": "Don't invent destinations that aren't included in your eventual export.",
+          "project": "Moon Studio · 1 / 4",
+          "exercise": {
+            "task": "Build a planning page with h1 Moon Studio sitemap, nav aria-label=Main linking index.html, about.html, contact.html, and a three-item purpose list.",
+            "starter": "<h1>Moon Studio sitemap</h1>\n<!-- Add navigation and page purposes. -->",
+            "solution": "<h1>Moon Studio sitemap</h1><nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav><ul><li>Welcome</li><li>Our approach</li><li>Offline contact demo</li></ul>",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Keep filenames lowercase.",
+              "Group primary links in nav.",
+              "Give each page a distinct purpose."
+            ],
+            "why": "A clear site map prevents accidental dead ends as pages are added.",
+            "rules": [
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "h1",
+                "contains": "Moon Studio sitemap",
+                "description": "h1 containing Moon Studio sitemap"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "nav",
+                "attribute": "aria-label",
+                "description": "nav with aria-label=Main",
+                "value": "Main"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "a",
+                "attribute": "href",
+                "description": "a with href=index.html",
+                "value": "index.html"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "a",
+                "attribute": "href",
+                "description": "a with href=about.html",
+                "value": "about.html"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "a",
+                "attribute": "href",
+                "description": "a with href=contact.html",
+                "value": "contact.html"
+              },
+              {
+                "type": "html",
+                "check": "tag",
+                "tag": "li",
+                "count": 3,
+                "description": "at least 3 li element(s)"
+              }
+            ]
+          }
+        },
+        {
+          "id": "studio-home",
+          "title": "Moon Studio · a semantic homepage",
+          "minutes": 12,
+          "theory": "Build content before visual polish. The homepage introduces the studio, then groups two independently meaningful project articles beneath a Projects heading. A skip link and shared navigation make the repeated structure manageable.\n\nThe local moon SVG has a meaningful text alternative and reserved dimensions. Export now includes the referenced companions, so you can inspect this checkpoint as a real local website. The next page will refine the About content.",
+          "examples": [
+            {
+              "code": "<section aria-labelledby=\"projects\"><h2 id=\"projects\">Projects</h2><article><h3>Moon Notes</h3><p>A quiet notebook.</p></article></section>",
+              "output": "",
+              "annotation": "The section and each card have useful names."
+            },
+            {
+              "code": "<a href=\"#content\">Skip to content</a><main id=\"content\"><h1>Welcome</h1></main>",
+              "output": "",
+              "annotation": "The repeated header can be bypassed."
+            }
+          ],
+          "mistakes": "Don't rely on the image alone to name a project.",
+          "project": "Moon Studio · 2 / 4",
+          "exercise": {
+            "task": "Complete a full Home · Moon Studio page with viewport/charset/lang, local styles.css, shared three-page nav, skip link to main id=content, h1 Small projects, bright ideas, a figure with local assets/moon.svg and nonempty alt, and a Projects section with two articles headed Moon Notes and Night Planner. Include footer Works offline.",
+            "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Home · Moon Studio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<a class=\"skip\" href=\"#content\">Skip to content</a>\n<header><p>Moon Studio</p><nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav></header><main id=\"content\"><!-- Build your homepage here. --></main><footer><p>Made with care. Works offline.</p></footer>\n</body>\n</html>\n",
+            "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Home · Moon Studio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<a class=\"skip\" href=\"#content\">Skip to content</a>\n<header><p>Moon Studio</p><nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav></header><main id=\"content\"><h1>Small projects, bright ideas</h1><p>Welcome to Moon Studio, a portfolio that works offline.</p>\n<figure><img src=\"assets/moon.svg\" alt=\"Rose crescent moon against a charcoal sky\" width=\"240\" height=\"160\"><figcaption>A small beginning.</figcaption></figure>\n<section aria-labelledby=\"projects\"><h2 id=\"projects\">Projects</h2><div class=\"cards\"><article><h3>Moon Notes</h3><p>A quiet writing space.</p></article><article><h3>Night Planner</h3><p>One small step at a time.</p></article></div></section>\n<p><a href=\"about.html\">Meet the studio</a></p></main><footer><p>Made with care. Works offline.</p></footer>\n</body>\n</html>\n",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Use the supplied shared page shell.",
+              "Projects is h2; each project card uses h3.",
+              "Make image paths and skip targets match the exported files."
+            ],
+            "why": "The homepage's semantics work independently of its bundled visual design.",
+            "rules": [
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "html",
+                "attribute": "lang",
+                "description": "html with lang=en",
+                "value": "en"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "title",
+                "contains": "Home · Moon Studio",
+                "description": "title containing Home · Moon Studio"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "meta",
+                "attribute": "name",
+                "description": "meta with name=viewport",
+                "value": "viewport"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "link",
+                "attribute": "href",
+                "description": "link with href=styles.css",
+                "value": "styles.css"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "main",
+                "attribute": "id",
+                "description": "main with id=content",
+                "value": "content"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "h1",
+                "contains": "Small projects, bright ideas",
+                "description": "h1 containing Small projects, bright ideas"
+              },
+              {
+                "type": "html",
+                "check": "tag",
+                "tag": "article",
+                "count": 2,
+                "description": "at least 2 article element(s)"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "h3",
+                "contains": "Moon Notes",
+                "description": "h3 containing Moon Notes"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "h3",
+                "contains": "Night Planner",
+                "description": "h3 containing Night Planner"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "img",
+                "attribute": "src",
+                "description": "img with src=assets/moon.svg",
+                "value": "assets/moon.svg"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "img",
+                "attribute": "alt",
+                "description": "img with alt=Rose crescent moon against a charcoal sky",
+                "value": "Rose crescent moon against a charcoal sky"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "footer",
+                "contains": "Works offline",
+                "description": "footer containing Works offline"
+              },
+              {
+                "type": "html",
+                "check": "heading_order",
+                "description": "headings beginning at h1 without upward level skips"
+              },
+              {
+                "type": "html",
+                "check": "links",
+                "description": "nonempty links with valid same-page targets"
+              },
+              {
+                "type": "html",
+                "check": "unique_ids",
+                "description": "unique, nonempty IDs"
+              }
+            ],
+            "export_name": "index.html",
+            "companion_files": {
+              "about.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>About · Moon Studio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<a class=\"skip\" href=\"#content\">Skip to content</a>\n<header><p>Moon Studio</p><nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav></header><main id=\"content\"><h1>About Moon Studio</h1><p>A quiet place for thoughtful local projects.</p><section><h2>Our approach</h2><ul><li>Small steps</li><li>Accessible pages</li><li>Offline first</li></ul></section></main><footer><p>Made with care. Works offline.</p></footer>\n</body>\n</html>\n",
+              "contact.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Contact · Moon Studio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<a class=\"skip\" href=\"#content\">Skip to content</a>\n<header><p>Moon Studio</p><nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav></header><main id=\"content\"><h1>Contact Moon Studio</h1><p id=\"demo-note\">Offline demonstration: this form does not send or store a message.</p>\n<form aria-describedby=\"demo-note\"><label for=\"name\">Name</label><input id=\"name\" name=\"name\" autocomplete=\"name\" required>\n<label for=\"email\">Email</label><input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"email\" required>\n<label for=\"message\">Message</label><textarea id=\"message\" name=\"message\" rows=\"5\" required></textarea>\n<button type=\"button\">Demo only · nothing is sent</button></form></main><footer><p>Made with care. Works offline.</p></footer>\n</body>\n</html>\n",
+              "styles.css": "*{box-sizing:border-box}body{margin:0;background:#19171c;color:#f5eef3;font:1rem/1.6 system-ui,sans-serif}\na{color:#ffb4cc}a:hover{text-decoration-thickness:.18em}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffb4cc;outline-offset:4px}\n.skip{position:absolute;left:1rem;top:-5rem}.skip:focus{top:1rem;background:#19171c;padding:.6rem}\nheader,main,footer{max-width:65rem;margin:auto;padding:1.5rem}nav{display:flex;flex-wrap:wrap;gap:1rem}\n.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}\narticle{background:#29252e;border:1px solid #65515e;border-radius:1rem;padding:1.2rem}\nimg{max-width:100%;height:auto}label{display:block;margin-top:1rem}input,textarea,button{font:inherit;max-width:100%;padding:.6rem}\ninput,textarea{display:block;width:100%;max-width:38rem;background:#29252e;color:#f5eef3;border:1px solid #65515e;border-radius:.5rem}\nbutton{display:block;margin-top:1rem;background:#ffb4cc;color:#19171c;border:0;border-radius:.5rem}footer{color:#d0beca}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}\n",
+              "assets/moon.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"160\" viewBox=\"0 0 240 160\"><rect width=\"240\" height=\"160\" fill=\"#19171c\"/><circle cx=\"120\" cy=\"80\" r=\"52\" fill=\"#ffb4cc\"/><circle cx=\"143\" cy=\"62\" r=\"48\" fill=\"#19171c\"/></svg>"
+            }
+          }
+        },
+        {
+          "id": "studio-about",
+          "title": "Moon Studio · a distinct About page",
+          "minutes": 12,
+          "theory": "A second page should add information rather than repeat the homepage. Explain the studio's approach with a clear section and a concise list. Preserve the shared navigation, skip target, stylesheet, and footer.\n\nEach browser tab needs a distinct title. Relative links still work because all HTML pages are siblings. This checkpoint exports your current About editor text as about.html and includes the other pages beside it.",
+          "examples": [
+            {
+              "code": "<h1>About Moon Studio</h1><p>A quiet place for thoughtful projects.</p>",
+              "output": "",
+              "annotation": "The page has its own purpose and primary heading."
+            },
+            {
+              "code": "<section><h2>Our approach</h2><ul><li>Small steps</li><li>Accessible pages</li><li>Offline first</li></ul></section>",
+              "output": "",
+              "annotation": "A meaningful section groups the studio's principles."
+            }
+          ],
+          "mistakes": "A different filename with identical content doesn't make a useful new page.",
+          "project": "Moon Studio · 3 / 4",
+          "exercise": {
+            "task": "Create About · Moon Studio with shared nav to all three pages, main id=content, h1 About Moon Studio, an explanatory paragraph, and h2 Our approach above a list containing Small steps, Accessible pages, Offline first. Keep lang, viewport, local stylesheet, and footer.",
+            "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>About · Moon Studio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<a class=\"skip\" href=\"#content\">Skip to content</a>\n<header><p>Moon Studio</p><nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav></header><main id=\"content\"><!-- Explain the studio. --></main><footer><p>Made with care. Works offline.</p></footer>\n</body>\n</html>\n",
+            "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>About · Moon Studio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<a class=\"skip\" href=\"#content\">Skip to content</a>\n<header><p>Moon Studio</p><nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav></header><main id=\"content\"><h1>About Moon Studio</h1><p>A quiet place for thoughtful local projects.</p><section><h2>Our approach</h2><ul><li>Small steps</li><li>Accessible pages</li><li>Offline first</li></ul></section></main><footer><p>Made with care. Works offline.</p></footer>\n</body>\n</html>\n",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Keep the shared shell.",
+              "Explain the approach with actual content.",
+              "Match the list's three principles."
+            ],
+            "why": "The site now has a distinct, navigable second page.",
+            "rules": [
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "title",
+                "contains": "About · Moon Studio",
+                "description": "title containing About · Moon Studio"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "html",
+                "attribute": "lang",
+                "description": "html with lang=en",
+                "value": "en"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "meta",
+                "attribute": "name",
+                "description": "meta with name=viewport",
+                "value": "viewport"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "link",
+                "attribute": "href",
+                "description": "link with href=styles.css",
+                "value": "styles.css"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "h1",
+                "contains": "About Moon Studio",
+                "description": "h1 containing About Moon Studio"
+              },
+              {
+                "type": "html",
+                "check": "nested",
+                "tag": "main",
+                "child": "p",
+                "description": "p inside main"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "h2",
+                "contains": "Our approach",
+                "description": "h2 containing Our approach"
+              },
+              {
+                "type": "html",
+                "check": "tag",
+                "tag": "li",
+                "count": 3,
+                "description": "at least 3 li element(s)"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "ul",
+                "contains": "Small steps",
+                "description": "ul containing Small steps"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "ul",
+                "contains": "Accessible pages",
+                "description": "ul containing Accessible pages"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "ul",
+                "contains": "Offline first",
+                "description": "ul containing Offline first"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "a",
+                "attribute": "href",
+                "description": "a with href=contact.html",
+                "value": "contact.html"
+              },
+              {
+                "type": "html",
+                "check": "links",
+                "description": "nonempty links with valid same-page targets"
+              },
+              {
+                "type": "html",
+                "check": "heading_order",
+                "description": "headings beginning at h1 without upward level skips"
+              }
+            ],
+            "export_name": "about.html",
+            "companion_files": {
+              "index.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Home · Moon Studio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<a class=\"skip\" href=\"#content\">Skip to content</a>\n<header><p>Moon Studio</p><nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav></header><main id=\"content\"><h1>Small projects, bright ideas</h1><p>Welcome to Moon Studio, a portfolio that works offline.</p>\n<figure><img src=\"assets/moon.svg\" alt=\"Rose crescent moon against a charcoal sky\" width=\"240\" height=\"160\"><figcaption>A small beginning.</figcaption></figure>\n<section aria-labelledby=\"projects\"><h2 id=\"projects\">Projects</h2><div class=\"cards\"><article><h3>Moon Notes</h3><p>A quiet writing space.</p></article><article><h3>Night Planner</h3><p>One small step at a time.</p></article></div></section>\n<p><a href=\"about.html\">Meet the studio</a></p></main><footer><p>Made with care. Works offline.</p></footer>\n</body>\n</html>\n",
+              "contact.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Contact · Moon Studio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<a class=\"skip\" href=\"#content\">Skip to content</a>\n<header><p>Moon Studio</p><nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav></header><main id=\"content\"><h1>Contact Moon Studio</h1><p id=\"demo-note\">Offline demonstration: this form does not send or store a message.</p>\n<form aria-describedby=\"demo-note\"><label for=\"name\">Name</label><input id=\"name\" name=\"name\" autocomplete=\"name\" required>\n<label for=\"email\">Email</label><input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"email\" required>\n<label for=\"message\">Message</label><textarea id=\"message\" name=\"message\" rows=\"5\" required></textarea>\n<button type=\"button\">Demo only · nothing is sent</button></form></main><footer><p>Made with care. Works offline.</p></footer>\n</body>\n</html>\n",
+              "styles.css": "*{box-sizing:border-box}body{margin:0;background:#19171c;color:#f5eef3;font:1rem/1.6 system-ui,sans-serif}\na{color:#ffb4cc}a:hover{text-decoration-thickness:.18em}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffb4cc;outline-offset:4px}\n.skip{position:absolute;left:1rem;top:-5rem}.skip:focus{top:1rem;background:#19171c;padding:.6rem}\nheader,main,footer{max-width:65rem;margin:auto;padding:1.5rem}nav{display:flex;flex-wrap:wrap;gap:1rem}\n.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}\narticle{background:#29252e;border:1px solid #65515e;border-radius:1rem;padding:1.2rem}\nimg{max-width:100%;height:auto}label{display:block;margin-top:1rem}input,textarea,button{font:inherit;max-width:100%;padding:.6rem}\ninput,textarea{display:block;width:100%;max-width:38rem;background:#29252e;color:#f5eef3;border:1px solid #65515e;border-radius:.5rem}\nbutton{display:block;margin-top:1rem;background:#ffb4cc;color:#19171c;border:0;border-radius:.5rem}footer{color:#d0beca}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}\n",
+              "assets/moon.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"160\" viewBox=\"0 0 240 160\"><rect width=\"240\" height=\"160\" fill=\"#19171c\"/><circle cx=\"120\" cy=\"80\" r=\"52\" fill=\"#ffb4cc\"/><circle cx=\"143\" cy=\"62\" r=\"48\" fill=\"#19171c\"/></svg>"
+            }
+          }
+        },
+        {
+          "id": "moon-studio",
+          "title": "Moon Studio · export the complete site",
+          "minutes": 12,
+          "theory": "Finish the Contact page with labeled fields and an honest offline-demo notice. The button intentionally does not submit. No hidden endpoint, script, or network connection is included.\n\nExport creates a ZIP containing your current contact.html, index.html, about.html, styles.css, and assets/moon.svg. Extract all files into one directory and open index.html in your browser. Follow every link, try the keyboard, zoom, and test a narrow viewport. Pages from earlier checkpoints are supplied reference companions; if you customized them, copy your own exported versions into the final site.\n\nYour result is a complete three-page static portfolio. A production contact service, hosting, and legal/privacy policies would be separate work.",
+          "examples": [
+            {
+              "code": "<p id=\"demo-note\">Offline demo: nothing is sent.</p><form aria-describedby=\"demo-note\"><button type=\"button\">Demo only</button></form>",
+              "output": "",
+              "annotation": "The demo's limitation remains visible."
+            },
+            {
+              "code": "<label for=\"message\">Message</label><textarea id=\"message\" name=\"message\" rows=\"5\" required></textarea>",
+              "output": "",
+              "annotation": "A visible label and native control preserve keyboard usability."
+            }
+          ],
+          "mistakes": "Never falsely confirm that a static demonstration sent or saved personal data.",
+          "project": "Moon Studio · 4 / 4",
+          "exercise": {
+            "task": "Finish Contact · Moon Studio with shared three-page navigation, skip link/main id=content, h1 Contact Moon Studio, p id=demo-note explicitly saying this form does not send or store a message, form aria-describedby=demo-note, labeled required name, email(type=email), and message(textarea rows=5) controls, and button type=button saying Demo only. Export the complete offline site.",
+            "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Contact · Moon Studio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<a class=\"skip\" href=\"#content\">Skip to content</a>\n<header><p>Moon Studio</p><nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav></header><main id=\"content\"><h1>Contact Moon Studio</h1><!-- Add an honest, labeled demonstration form. --></main><footer><p>Made with care. Works offline.</p></footer>\n</body>\n</html>\n",
+            "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Contact · Moon Studio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<a class=\"skip\" href=\"#content\">Skip to content</a>\n<header><p>Moon Studio</p><nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav></header><main id=\"content\"><h1>Contact Moon Studio</h1><p id=\"demo-note\">Offline demonstration: this form does not send or store a message.</p>\n<form aria-describedby=\"demo-note\"><label for=\"name\">Name</label><input id=\"name\" name=\"name\" autocomplete=\"name\" required>\n<label for=\"email\">Email</label><input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"email\" required>\n<label for=\"message\">Message</label><textarea id=\"message\" name=\"message\" rows=\"5\" required></textarea>\n<button type=\"button\">Demo only · nothing is sent</button></form></main><footer><p>Made with care. Works offline.</p></footer>\n</body>\n</html>\n",
+            "tests": [
+              {
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Give every field its own persistent label and name.",
+              "Use the visible notice's ID in aria-describedby.",
+              "Keep the button non-submitting, then export and inspect all local pages."
+            ],
+            "why": "You built a complete offline multi-page website with navigation, semantic content, accessible form structure, and bundled local assets.",
+            "rules": [
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "title",
+                "contains": "Contact · Moon Studio",
+                "description": "title containing Contact · Moon Studio"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "html",
+                "attribute": "lang",
+                "description": "html with lang=en",
+                "value": "en"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "meta",
+                "attribute": "name",
+                "description": "meta with name=viewport",
+                "value": "viewport"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "link",
+                "attribute": "href",
+                "description": "link with href=styles.css",
+                "value": "styles.css"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "h1",
+                "contains": "Contact Moon Studio",
+                "description": "h1 containing Contact Moon Studio"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "main",
+                "attribute": "id",
+                "description": "main with id=content",
+                "value": "content"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "p",
+                "attribute": "id",
+                "description": "p with id=demo-note",
+                "value": "demo-note"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "p",
+                "contains": "does not send or store a message",
+                "description": "p containing does not send or store a message"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "form",
+                "attribute": "aria-describedby",
+                "description": "form with aria-describedby=demo-note",
+                "value": "demo-note"
+              },
+              {
+                "type": "html",
+                "check": "tag",
+                "tag": "input",
+                "count": 2,
+                "description": "at least 2 input element(s)"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "input",
+                "attribute": "name",
+                "description": "input with name=name",
+                "value": "name"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "input",
+                "attribute": "name",
+                "description": "input with name=email",
+                "value": "email"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "input",
+                "attribute": "type",
+                "description": "input with type=email",
+                "value": "email"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "input",
+                "attribute": "required",
+                "description": "input with required"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "textarea",
+                "attribute": "name",
+                "description": "textarea with name=message",
+                "value": "message"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "textarea",
+                "attribute": "rows",
+                "description": "textarea with rows=5",
+                "value": "5"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "textarea",
+                "attribute": "required",
+                "description": "textarea with required"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "button",
+                "attribute": "type",
+                "description": "button with type=button",
+                "value": "button"
+              },
+              {
+                "type": "html",
+                "check": "text",
+                "tag": "button",
+                "contains": "Demo only",
+                "description": "button containing Demo only"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "a",
+                "attribute": "href",
+                "description": "a with href=index.html",
+                "value": "index.html"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "a",
+                "attribute": "href",
+                "description": "a with href=about.html",
+                "value": "about.html"
+              },
+              {
+                "type": "html",
+                "check": "attribute",
+                "tag": "a",
+                "attribute": "href",
+                "description": "a with href=contact.html",
+                "value": "contact.html"
+              },
+              {
+                "type": "html",
+                "check": "labels",
+                "description": "a label for every data-entry control"
+              },
+              {
+                "type": "html",
+                "check": "unique_ids",
+                "description": "unique, nonempty IDs"
+              },
+              {
+                "type": "html",
+                "check": "links",
+                "description": "nonempty links with valid same-page targets"
+              },
+              {
+                "type": "html",
+                "check": "heading_order",
+                "description": "headings beginning at h1 without upward level skips"
+              }
+            ],
+            "export_name": "contact.html",
+            "companion_files": {
+              "index.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Home · Moon Studio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<a class=\"skip\" href=\"#content\">Skip to content</a>\n<header><p>Moon Studio</p><nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav></header><main id=\"content\"><h1>Small projects, bright ideas</h1><p>Welcome to Moon Studio, a portfolio that works offline.</p>\n<figure><img src=\"assets/moon.svg\" alt=\"Rose crescent moon against a charcoal sky\" width=\"240\" height=\"160\"><figcaption>A small beginning.</figcaption></figure>\n<section aria-labelledby=\"projects\"><h2 id=\"projects\">Projects</h2><div class=\"cards\"><article><h3>Moon Notes</h3><p>A quiet writing space.</p></article><article><h3>Night Planner</h3><p>One small step at a time.</p></article></div></section>\n<p><a href=\"about.html\">Meet the studio</a></p></main><footer><p>Made with care. Works offline.</p></footer>\n</body>\n</html>\n",
+              "about.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>About · Moon Studio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<a class=\"skip\" href=\"#content\">Skip to content</a>\n<header><p>Moon Studio</p><nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav></header><main id=\"content\"><h1>About Moon Studio</h1><p>A quiet place for thoughtful local projects.</p><section><h2>Our approach</h2><ul><li>Small steps</li><li>Accessible pages</li><li>Offline first</li></ul></section></main><footer><p>Made with care. Works offline.</p></footer>\n</body>\n</html>\n",
+              "styles.css": "*{box-sizing:border-box}body{margin:0;background:#19171c;color:#f5eef3;font:1rem/1.6 system-ui,sans-serif}\na{color:#ffb4cc}a:hover{text-decoration-thickness:.18em}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffb4cc;outline-offset:4px}\n.skip{position:absolute;left:1rem;top:-5rem}.skip:focus{top:1rem;background:#19171c;padding:.6rem}\nheader,main,footer{max-width:65rem;margin:auto;padding:1.5rem}nav{display:flex;flex-wrap:wrap;gap:1rem}\n.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}\narticle{background:#29252e;border:1px solid #65515e;border-radius:1rem;padding:1.2rem}\nimg{max-width:100%;height:auto}label{display:block;margin-top:1rem}input,textarea,button{font:inherit;max-width:100%;padding:.6rem}\ninput,textarea{display:block;width:100%;max-width:38rem;background:#29252e;color:#f5eef3;border:1px solid #65515e;border-radius:.5rem}\nbutton{display:block;margin-top:1rem;background:#ffb4cc;color:#19171c;border:0;border-radius:.5rem}footer{color:#d0beca}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}\n",
+              "assets/moon.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"160\" viewBox=\"0 0 240 160\"><rect width=\"240\" height=\"160\" fill=\"#19171c\"/><circle cx=\"120\" cy=\"80\" r=\"52\" fill=\"#ffb4cc\"/><circle cx=\"143\" cy=\"62\" r=\"48\" fill=\"#19171c\"/></svg>"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

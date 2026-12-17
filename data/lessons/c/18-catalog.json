@@ -1,0 +1,18 @@
+{
+  "id":"catalog","title":"Mini-project: a tiny reading catalog","minutes":11,"project":"Reading catalog",
+  "theory":"An array of structs keeps a small set of records together. A catalog can store each book's title and page count at the same index, rather than maintaining separate arrays that can drift apart.\n\nValidate the number of records before filling a fixed-capacity array. Check every input conversion. When choosing the largest page count, update its index only for a strictly larger value if you want ties to keep the first book.\n\nFor this small exercise, titles are single words so bounded scanf is enough. A real catalog would use line input and more complete parsing.",
+  "examples":[
+    {"code":"#include <stdio.h>\nstruct Book { char title[32]; int pages; };\nint main(void) {\n    struct Book books[] = {{\"Moon\", 90}, {\"Stars\", 120}};\n    printf(\"%s: %d\\n\", books[1].title, books[1].pages);\n    return 0;\n}\n","output":"Stars: 120\n","annotation":"An index chooses a record; a dot then chooses a field."},
+    {"code":"#include <stdio.h>\nint main(void) {\n    int pages[] = {90, 120, 120};\n    int largest = 0;\n    for (int i = 1; i < 3; ++i) if (pages[i] > pages[largest]) largest = i;\n    printf(\"First largest index: %d\\n\", largest);\n    return 0;\n}\n","output":"First largest index: 1\n","annotation":"Using > instead of >= preserves the earliest tie."}
+  ],
+  "mistakes":"Check capacity before the input loop. For zero books, don't access books[0] to choose a largest record.",
+  "exercise":{
+    "task":"Read n. Reject values outside 0–5 with Invalid count. Otherwise read n pairs: a single-word title (up to 31 bytes) and pages (0–1000). Store them in struct Book books[5]. For n=0 print Your shelf is quiet. Otherwise print Pages: TOTAL and Longest: TITLE, keeping the first title on a tie.",
+    "starter":"#include <stdio.h>\nstruct Book { char title[32]; int pages; };\nint main(void) {\n    struct Book books[5] = {0};\n    int n = 0;\n    if (scanf(\"%d\", &n) != 1) return 0;\n    /* Validate count, read records, and summarize. */\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\nstruct Book { char title[32]; int pages; };\nint main(void) {\n    struct Book books[5] = {0};\n    int n = 0;\n    if (scanf(\"%d\", &n) != 1) return 0;\n    if (n < 0 || n > 5) { puts(\"Invalid count.\"); return 0; }\n    if (n == 0) { puts(\"Your shelf is quiet.\"); return 0; }\n    int total = 0, longest = 0;\n    for (int i = 0; i < n; ++i) {\n        if (scanf(\"%31s %d\", books[i].title, &books[i].pages) != 2) return 0;\n        total += books[i].pages;\n        if (books[i].pages > books[longest].pages) longest = i;\n    }\n    printf(\"Pages: %d\\nLongest: %s\\n\", total, books[longest].title);\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"\\bstruct\\s+Book\\s+books\\s*\\[","description":"an array of Book records"},{"type":"regex","pattern":"\\bfor\\s*\\(","description":"a bounded record loop"}],
+    "tests":[{"stdin":"3\nMoon 90\nStars 120\nClouds 120\n","stdout":"Pages: 330\nLongest: Stars\n"},{"stdin":"1\nNight 12\n","stdout":"Pages: 12\nLongest: Night\n"},{"stdin":"0\n","stdout":"Your shelf is quiet.\n"},{"stdin":"6\n","stdout":"Invalid count.\n"}],
+    "hints":["Handle invalid and empty counts before accessing any record.","Accumulate pages as you read, and remember the index of the largest count.","Start longest at 0 only after n > 0. Update it when books[i].pages is strictly greater than books[longest].pages."],
+    "why":"Your catalog stores related data as records, respects its fixed capacity, and handles empty data without an invalid memory access."
+  }
+}

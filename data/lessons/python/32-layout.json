@@ -1,0 +1,19 @@
+{
+  "id":"layout","title":"Moon Notes · room for an idea","minutes":9,"project":"Moon Notes · 2 / 6",
+  "theory":"A useful notes window needs an Entry for typing and a Listbox for stored notes. Widgets have configuration options such as font, background, and foreground.\n\npack(fill=\"x\") lets a widget grow horizontally. pack(fill=\"both\", expand=True) lets it use spare space in both directions. padx and pady add breathing room.\n\nTkinter also offers grid() for rows and columns. Don't mix pack and grid within the same parent. Here we'll use pack throughout. Return widget references so callbacks and tests can interact with them later.",
+  "examples":[
+    {"code":"options = {\"fill\": \"both\", \"expand\": True, \"padx\": 16}\nprint(options[\"fill\"])\nprint(options[\"expand\"])","output":"both\nTrue\n","annotation":"These are ordinary Python values passed as widget layout options."},
+    {"code":"import tkinter as tk\nprint(tk.Entry.__name__)\nprint(tk.Listbox.__name__)","output":"Entry\nListbox\n","annotation":"Entry accepts one line of text; Listbox displays a selectable collection."}
+  ],
+  "mistakes":"Don't write entry = tk.Entry(...).pack(): pack returns None. Store the widget first, then pack it on a separate line.",
+  "exercise":{
+    "mode":"gui",
+    "task":"Extend build_app() with a tk.Entry and tk.Listbox. Pack both. The entry must fill horizontally; the listbox must fill both directions and expand. Return root, entry, and listbox in a dictionary with those keys. Keep the title and guarded mainloop.",
+    "starter":"import tkinter as tk\n\ndef build_app():\n    root = tk.Tk()\n    root.title(\"Moon Notes\")\n    root.geometry(\"480x360\")\n    tk.Label(root, text=\"Moon Notes\").pack(pady=12)\n    # Create entry and listbox, then place them.\n    return {\"root\": root}\n\nif __name__ == \"__main__\":\n    build_app()[\"root\"].mainloop()\n",
+    "solution":"import tkinter as tk\n\ndef build_app():\n    root = tk.Tk()\n    root.title(\"Moon Notes\")\n    root.geometry(\"480x360\")\n    tk.Label(root, text=\"Moon Notes\").pack(pady=12)\n    entry = tk.Entry(root)\n    entry.pack(fill=\"x\", padx=16, pady=8)\n    listbox = tk.Listbox(root)\n    listbox.pack(fill=\"both\", expand=True, padx=16, pady=8)\n    return {\"root\": root, \"entry\": entry, \"listbox\": listbox}\n\nif __name__ == \"__main__\":\n    build_app()[\"root\"].mainloop()",
+    "rules":[{"type":"ast","node":"Call","call":"Entry","description":"tk.Entry()"},{"type":"ast","node":"Call","call":"Listbox","description":"tk.Listbox()"}],
+    "tests":[{"assertions":"from unittest.mock import patch\nwith patch.object(learner.tk, 'Tk'), patch.object(learner.tk, 'Label'), patch.object(learner.tk, 'Entry') as entry_type, patch.object(learner.tk, 'Listbox') as list_type:\n    app = learner.build_app()\n    assert app['entry'] is entry_type.return_value\n    assert app['listbox'] is list_type.return_value\n    assert app['entry'].pack.call_args.kwargs['fill'] == 'x'\n    options = app['listbox'].pack.call_args.kwargs\n    assert options['fill'] == 'both' and options['expand'] is True","stdout":""}],
+    "hints":["Store widget objects before calling pack so you can return them.","Use entry.pack(fill=\"x\", ...) and listbox.pack(fill=\"both\", expand=True, ...).","Return {\"root\": root, \"entry\": entry, \"listbox\": listbox} after the widgets have been placed."],
+    "why":"Your layout adapts when the window grows. Keeping widget references separate from layout calls prepares them for event handlers and checks."
+  }
+}

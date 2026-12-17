@@ -1,0 +1,18 @@
+{
+  "id":"reading-list","title":"Mini-project: your reading queue","minutes":9,"project":"Reading queue",
+  "theory":"Let's make a tiny organizer using collections. A user gives a comma-separated list of titles. We clean the input, skip empty items, remove duplicates, and keep the first occurrence of each title.\n\nA list preserves order, so it is a better output collection than a set here. Use membership testing—title not in queue—to avoid adding duplicates.\n\nThis is a simple processing pipeline: split, clean, filter, display. The same pattern will clean note text in your final desktop app.",
+  "examples":[
+    {"code":"raw = \" Moon , Stars \"\nfor piece in raw.split(\",\"):\n    print(piece.strip())","output":"Moon\nStars\n","annotation":"Splitting creates pieces; strip cleans each piece separately."},
+    {"code":"queue = []\nfor title in [\"Moon\", \"Moon\", \"Stars\"]:\n    if title not in queue:\n        queue.append(title)\nprint(queue)","output":"['Moon', 'Stars']\n","annotation":"Membership testing prevents duplicates without changing first-seen order."}
+  ],
+  "mistakes":"A comma at the end produces an empty piece. Filter it after stripping spaces. Using sorted(set(...)) would remove duplicates but lose the user's original order.",
+  "exercise":{
+    "task":"Read one comma-separated line of book titles. Strip each title, ignore blanks, and keep only the first occurrence of an exact title. Print the queue as 1. TITLE, 2. TITLE, and so on. If no title remains, print Your queue is quiet.",
+    "starter":"raw = input()\nqueue = []\n# Split, clean, and collect titles in first-seen order.\n",
+    "solution":"raw = input()\nqueue = []\nfor piece in raw.split(\",\"):\n    title = piece.strip()\n    if title and title not in queue:\n        queue.append(title)\nif not queue:\n    print(\"Your queue is quiet.\")\nelse:\n    for number, title in enumerate(queue, start=1):\n        print(f\"{number}. {title}\")",
+    "rules":[{"type":"ast","node":"For","description":"a loop"},{"type":"ast","node":"Call","call":"append","description":".append()"}],
+    "tests":[{"stdin":" Moon, Stars, Moon,, Clouds \n","stdout":"1. Moon\n2. Stars\n3. Clouds\n"},{"stdin":", ,\n","stdout":"Your queue is quiet.\n"},{"stdin":"One\n","stdout":"1. One\n"}],
+    "hints":["Visit every piece, clean it, and only append useful unseen titles.","if title and title not in queue: filters both blanks and duplicates.","After building the queue, handle the empty case; otherwise enumerate(queue, start=1) to print the numbered titles."],
+    "why":"Your pipeline preserves user intent: no empty entries, no duplicates, and the same reading order. Collections let a few lines handle many titles."
+  }
+}

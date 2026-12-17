@@ -1,0 +1,18 @@
+{
+  "id":"sets","title":"Only once, please","minutes":5,
+  "theory":"A set holds unique values. Repeated values are included only once. Build one with set(items), or use braces containing values such as {\"read\", \"build\"}. An empty set is set(), not {}.\n\nUse in to test membership. Sets don't have a useful display order or numbered positions; sort the values when you need predictable output.\n\nSet operations help compare groups: a & b finds values in both, while a - b finds values only in a.",
+  "examples":[
+    {"code":"topics = set([\"loops\", \"text\", \"loops\"])\nprint(len(topics))\nprint(sorted(topics))","output":"2\n['loops', 'text']\n","annotation":"Duplicate loops collapses into one unique value."},
+    {"code":"done = {\"text\", \"loops\"}\nrequired = {\"text\", \"lists\"}\nprint(sorted(required - done))","output":"['lists']\n","annotation":"Difference finds the required item that hasn't been completed."}
+  ],
+  "mistakes":"Don't rely on a set's iteration order. {} creates a dictionary. Use sorted(your_set) before printing in a predictable order.",
+  "exercise":{
+    "task":"Read a line of space-separated topic names. Use .split() and set() to remove duplicates. Print the number of unique topics, then print each unique topic in alphabetical order, one per line.",
+    "starter":"topics = input().split()\n# Make the collection unique, then sort its output.\n",
+    "solution":"topics = input().split()\nunique = set(topics)\nprint(len(unique))\nfor topic in sorted(unique):\n    print(topic)",
+    "rules":[{"type":"ast","node":"Call","call":"set","description":"set()"},{"type":"ast","node":"Call","call":"sorted","description":"sorted()"}],
+    "tests":[{"stdin":"text loops text lists\n","stdout":"3\nlists\nloops\ntext\n"},{"stdin":"moon moon\n","stdout":"1\nmoon\n"},{"stdin":"\n","stdout":"0\n"}],
+    "hints":["Turn the split words into a set. That removes duplicate values.","Use unique = set(topics), then len(unique).","Loop over sorted(unique) rather than the set directly, so the display order is stable."],
+    "why":"The set represents uniqueness, while sorting is only a presentation step. Separating those ideas keeps the program easy to reason about."
+  }
+}

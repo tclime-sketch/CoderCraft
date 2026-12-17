@@ -1,0 +1,18 @@
+{
+  "id":"json","title":"Save structure, not just words","minutes":7,
+  "theory":"JSON stores structured data such as lists, dictionaries, strings, numbers, booleans, and null. Python's json.dumps(value) converts a compatible value to JSON text; json.loads(text) parses it back.\n\nUse ensure_ascii=False to keep readable accents and indent=2 for a readable file. Reading a file and parsing it are separate operations, so handle missing files and malformed JSON as distinct expected problems.\n\nParsing isn't enough to trust data. A file might contain a number where your app expects a list. Validate the shape before using it.",
+  "examples":[
+    {"code":"import json\ntext = json.dumps([\"Ler\", \"Criar\"], ensure_ascii=False)\nprint(text)\nprint(json.loads(text)[0])","output":"[\"Ler\", \"Criar\"]\nLer\n","annotation":"dumps produces text; loads reconstructs a Python collection."},
+    {"code":"import json\ntry:\n    value = json.loads(\"not JSON\")\nexcept json.JSONDecodeError:\n    value = []\nprint(value)","output":"[]\n","annotation":"Malformed JSON can take an explicit recovery path."}
+  ],
+  "mistakes":"JSON text uses double quotes for strings. Don't use eval() to load a data file; parsing JSON avoids executing arbitrary Python expressions.",
+  "exercise":{
+    "task":"Define load_notes(path). Read a UTF-8 JSON file. Return its value only if it is a list containing only strings. Return [] for a missing file, malformed JSON, or the wrong data shape. Don't hide unrelated OS permission errors.",
+    "starter":"import json\nfrom pathlib import Path\n\ndef load_notes(path):\n    pass\n",
+    "solution":"import json\nfrom pathlib import Path\n\ndef load_notes(path):\n    try:\n        value = json.loads(Path(path).read_text(encoding=\"utf-8\"))\n    except (FileNotFoundError, json.JSONDecodeError):\n        return []\n    if not isinstance(value, list):\n        return []\n    if not all(isinstance(item, str) for item in value):\n        return []\n    return value",
+    "rules":[{"type":"ast","node":"Call","call":"loads","description":"json.loads()"},{"type":"ast","node":"Try","description":"specific error handling"}],
+    "tests":[{"assertions":"from pathlib import Path\nassert learner.load_notes('missing.json') == []\np = Path('notes.json')\np.write_text('[\"Olá\", \"Moon\"]', encoding='utf-8')\nassert learner.load_notes(p) == ['Olá', 'Moon']\nfor bad in ['bad', '{}', '4', '[1]', '[\"ok\", null]']:\n    p.write_text(bad, encoding='utf-8')\n    assert learner.load_notes(p) == [], 'Reject malformed data and non-string entries'","stdout":""}],
+    "hints":["Protect the file read and parse, then check the parsed value's type.","Catch (FileNotFoundError, json.JSONDecodeError), not every exception.","Use isinstance(value, list) and all(isinstance(item, str) for item in value) before returning the list."],
+    "why":"A data file is allowed to be missing or malformed without crashing your app. Shape validation prevents unexpected values from reaching the user interface."
+  }
+}

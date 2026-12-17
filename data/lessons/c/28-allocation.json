@@ -1,0 +1,18 @@
+{
+  "id":"allocation","title":"Borrow space from the heap","minutes":9,
+  "theory":"malloc from <stdlib.h> requests a number of bytes and returns a pointer, or NULL if the request can't be satisfied. It doesn't initialize the contents. Use sizeof *values to size storage for the pointed-to type.\n\nHeap storage stays allocated until it is released with free. Agree on ownership: who must free a returned pointer? Never access it after free, never free it twice, and don't lose the only pointer to allocated memory.\n\nCheck sizes before multiplying a count by an element size; an overflowing size calculation can allocate too little. This exercise avoids that by accepting only a small bounded count. C doesn't require a cast for malloc's void * result.",
+  "examples":[
+    {"code":"#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *value = malloc(sizeof *value);\n    if (value == NULL) return 1;\n    *value = 7;\n    printf(\"%d\\n\", *value);\n    free(value);\n    return 0;\n}\n","output":"7\n","annotation":"The program checks allocation, initializes storage, uses it, and releases it once."},
+    {"code":"#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *values = calloc(3, sizeof *values);\n    if (values == NULL) return 1;\n    printf(\"%d %d %d\\n\", values[0], values[1], values[2]);\n    free(values);\n    return 0;\n}\n","output":"0 0 0\n","annotation":"calloc zero-initializes this integer storage; malloc would leave its initial values unspecified."}
+  ],
+  "mistakes":"A non-NULL pointer doesn't mean its contents are initialized. Free only allocations you own; local arrays must not be passed to free.",
+  "exercise":{
+    "task":"Implement int *make_squares(size_t count). Accept counts 1–20 only; return NULL for 0 or larger counts. Use malloc for count integers, return NULL on failure, then fill items with 0*0, 1*1, and so on. The caller owns the returned allocation and must free it.",
+    "starter":"#include <stdio.h>\n#include <stdlib.h>\nint *make_squares(size_t count) {\n    return NULL;\n}\nint main(void) {\n    int *values = make_squares(4);\n    if (values == NULL) return 1;\n    printf(\"%d %d\\n\", values[0], values[3]);\n    free(values);\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\n#include <stdlib.h>\nint *make_squares(size_t count) {\n    if (count == 0 || count > 20) return NULL;\n    int *values = malloc(count * sizeof *values);\n    if (values == NULL) return NULL;\n    for (size_t i = 0; i < count; ++i) values[i] = (int)(i * i);\n    return values;\n}\nint main(void) {\n    int *values = make_squares(4);\n    if (values == NULL) return 1;\n    printf(\"%d %d\\n\", values[0], values[3]);\n    free(values);\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"\\bmalloc\\s*\\(","description":"malloc()"},{"type":"regex","pattern":"\\bsizeof\\s*\\*\\s*values","description":"sizeof *values to size each element"}],
+    "tests":[{"assertions":"assert(make_squares(0) == NULL);\nassert(make_squares(21) == NULL);\nint *values = make_squares(5);\nassert(values != NULL);\nfor (int i = 0; i < 5; ++i) assert(values[i] == i * i);\nfree(values);\nvalues = make_squares(20);\nassert(values != NULL && values[19] == 361);\nfree(values);","stdout":""}],
+    "hints":["Validate the count before calculating the allocation size.","Allocate count * sizeof *values bytes, then check for NULL.","Initialize every element in a bounded loop. Return the allocation without freeing it; ownership transfers to the caller."],
+    "why":"The size guard prevents oversized requests, every returned element is initialized, and the caller has an explicit responsibility to release the allocation."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id":"defaults","title":"Helpful defaults","minutes":5,
+  "theory":"Parameters can have default values. In def greet(name, ending=\"!\"), callers may omit ending. A caller can also specify a keyword argument such as ending=\".\".\n\nRequired parameters come before optional ones. Defaults should be simple immutable values such as numbers, strings, or None. A mutable list default is shared between calls, which can create surprising bugs.\n\nFor an optional list, use items=None and create a fresh list inside the function. Clear defaults make a function pleasant to use without hiding important decisions.",
+  "examples":[
+    {"code":"def message(name, ending=\"!\"):\n    return f\"Hello, {name}{ending}\"\n\nprint(message(\"Luna\"))\nprint(message(\"Rui\", ending=\".\"))","output":"Hello, Luna!\nHello, Rui.\n","annotation":"The caller can accept a default or override it by name."},
+    {"code":"def new_queue(items=None):\n    if items is None:\n        items = []\n    return items\n\nprint(new_queue())","output":"[]\n","annotation":"A fresh empty list is created only when the caller doesn't provide one."}
+  ],
+  "mistakes":"Avoid def collect(items=[]): that one list persists across calls. Keyword argument names must match the function's parameter names exactly.",
+  "exercise":{
+    "task":"Define study_message(name, minutes=5). Return NAME will study for N minutes. Use the default when minutes is omitted. Do not print.",
+    "starter":"def study_message(name, minutes=5):\n    pass\n",
+    "solution":"def study_message(name, minutes=5):\n    return f\"{name} will study for {minutes} minutes.\"",
+    "rules":[{"type":"ast","node":"FunctionDef","name":"study_message","description":"study_message with an optional minutes parameter"}],
+    "tests":[{"assertions":"assert learner.study_message('Luna') == 'Luna will study for 5 minutes.'\nassert learner.study_message('Rui', 12) == 'Rui will study for 12 minutes.'\nassert learner.study_message(name='Ada', minutes=0) == 'Ada will study for 0 minutes.'","stdout":""}],
+    "hints":["The default belongs in the function signature, not in every call.","Use both parameter names inside one f-string.","Return f\"{name} will study for {minutes} minutes.\" with no print() call."],
+    "why":"The default provides a gentle starting point while keyword arguments let callers be explicit. The function remains reusable because it returns its message."
+  }
+}

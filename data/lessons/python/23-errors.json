@@ -1,0 +1,18 @@
+{
+  "id":"errors","title":"A softer landing for errors","minutes":6,
+  "theory":"Errors are information about a path your program couldn't complete. try/except lets you handle an expected error and choose a helpful fallback.\n\nPut the operation that may fail inside try. Catch a specific exception, such as ValueError for invalid number text. Avoid catching every exception: that can hide spelling mistakes and other bugs you need to see.\n\nKeep the protected block small. Your goal isn't to make errors disappear; it's to distinguish a normal input problem from a programming problem.",
+  "examples":[
+    {"code":"try:\n    number = int(\"moon\")\nexcept ValueError:\n    number = 0\nprint(number)","output":"0\n","annotation":"Invalid numeric text takes the expected fallback path."},
+    {"code":"def parse(text):\n    try:\n        return int(text)\n    except ValueError:\n        return None\n\nprint(parse(\"12\"))\nprint(parse(\"twelve\"))","output":"12\nNone\n","annotation":"None can represent the absence of a usable result."}
+  ],
+  "mistakes":"Don't use a bare except: to silence everything. Catch the error you understand, and let unexpected errors remain visible while you develop.",
+  "exercise":{
+    "task":"Define parse_minutes(text). Convert text with int(). If conversion fails with ValueError, return 0. Also return 0 for negative numbers. Valid non-negative numbers should be returned unchanged.",
+    "starter":"def parse_minutes(text):\n    # Catch only the expected conversion failure.\n    pass\n",
+    "solution":"def parse_minutes(text):\n    try:\n        minutes = int(text)\n    except ValueError:\n        return 0\n    if minutes < 0:\n        return 0\n    return minutes",
+    "rules":[{"type":"ast","node":"Try","description":"a try/except block"},{"type":"ast","node":"ExceptHandler","description":"a specific exception handler"}],
+    "tests":[{"assertions":"assert learner.parse_minutes('12') == 12\nassert learner.parse_minutes(' 5 ') == 5\nassert learner.parse_minutes('moon') == 0\nassert learner.parse_minutes('-3') == 0\nassert learner.parse_minutes('2.5') == 0","stdout":""}],
+    "hints":["Conversion and range validation are two different checks.","Try int(text), except ValueError return 0. Then inspect whether the converted number is negative.","A final return minutes handles valid values after the two fallback cases."],
+    "why":"Invalid text and out-of-range numbers now lead to a deliberate result. Other unexpected problems aren't hidden by an overly broad exception handler."
+  }
+}

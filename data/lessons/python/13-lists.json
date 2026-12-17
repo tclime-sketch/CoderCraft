@@ -1,0 +1,18 @@
+{
+  "id":"lists","title":"A small collection","minutes":6,
+  "theory":"A list holds an ordered collection of values between square brackets. Separate items with commas. A list can be empty: [].\n\nUse an index to access one item. Python starts counting at zero, so names[0] is the first item. names[-1] is the last item. len(names) tells you how many items the list contains.\n\nLoop directly over a list when you want its values. You don't need an index just to visit each item.",
+  "examples":[
+    {"code":"topics = [\"text\", \"loops\", \"lists\"]\nprint(topics[0])\nprint(topics[-1])\nprint(len(topics))","output":"text\nlists\n3\n","annotation":"Indexes select items; len() counts them."},
+    {"code":"for name in [\"Luna\", \"Rui\"]:\n    print(f\"Hello, {name}\")","output":"Hello, Luna\nHello, Rui\n","annotation":"A for loop can visit list values directly."}
+  ],
+  "mistakes":"The last positive index is len(items) - 1. Accessing items[len(items)] goes one past the end and causes IndexError.",
+  "exercise":{
+    "task":"Create a list named topics containing strings print, variables, and loops, in that order. Print the list length, then use a for loop to print each topic on its own line.",
+    "starter":"# Create topics and explore the values.\n",
+    "solution":"topics = [\"print\", \"variables\", \"loops\"]\nprint(len(topics))\nfor topic in topics:\n    print(topic)",
+    "rules":[{"type":"ast","node":"List","description":"a list literal"},{"type":"ast","node":"For","description":"a for loop"}],
+    "tests":[{"assertions":"assert learner.topics == ['print', 'variables', 'loops']","stdout":"3\nprint\nvariables\nloops\n"}],
+    "hints":["Use square brackets and commas to group three strings.","Print len(topics) before the loop.","Loop with for topic in topics: and print topic inside the block."],
+    "why":"A list keeps your topics in order. The same loop can display any number of topics without copying print instructions."
+  }
+}

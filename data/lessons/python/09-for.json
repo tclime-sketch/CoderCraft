@@ -1,0 +1,18 @@
+{
+  "id":"for-loops","title":"One step, repeated","minutes":6,
+  "theory":"A for loop repeats a block for each item in a sequence. range(3) supplies 0, 1, and 2. range(1, 4) supplies 1, 2, and 3: its stop value is excluded.\n\nThe loop variable takes a new value each time. Use it inside the indented block. For a running total, create a variable before the loop and add to it during each repetition.\n\nLoops help your program adapt to different amounts of data instead of copying the same instruction many times.",
+  "examples":[
+    {"code":"for step in range(1, 4):\n    print(f\"Step {step}\")","output":"Step 1\nStep 2\nStep 3\n","annotation":"The stop value 4 is excluded."},
+    {"code":"total = 0\nfor number in range(1, 4):\n    total += number\nprint(total)","output":"6\n","annotation":"+= adds a value to the current total and assigns the result back."}
+  ],
+  "mistakes":"range(n) starts at zero and stops before n. Put a running total outside the loop; resetting it inside loses the previous work.",
+  "exercise":{
+    "task":"Read an integer n. Use a for loop to add all integers from 1 through n, inclusive. Print the total. If n is zero, print 0.",
+    "starter":"n = int(input())\ntotal = 0\n# Add each number, then print the final total once.\n",
+    "solution":"n = int(input())\ntotal = 0\nfor number in range(1, n + 1):\n    total += number\nprint(total)",
+    "rules":[{"type":"ast","node":"For","description":"a for loop"}],
+    "tests":[{"stdin":"4\n","stdout":"10\n"},{"stdin":"1\n","stdout":"1\n"},{"stdin":"0\n","stdout":"0\n"},{"stdin":"10\n","stdout":"55\n"}],
+    "hints":["Start a total at zero. Add each number as the loop visits it.","Use range(1, n + 1) so the final value n is included.","Inside the loop write total += number. Print total after the loop, without indentation."],
+    "why":"The loop visits each included number once. A zero-length range performs no additions, leaving the initial total at zero."
+  }
+}

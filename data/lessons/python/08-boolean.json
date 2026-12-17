@@ -1,0 +1,18 @@
+{
+  "id":"boolean","title":"Two things can be true","minutes":5,
+  "theory":"A boolean value is True or False. Comparisons produce booleans. Combine them with and, or, and not.\n\nand needs both sides to be true. or needs at least one side to be true. not reverses a boolean. Parentheses make combinations easier to read.\n\nYou can store a condition in a named variable such as ready = minutes >= 5. This makes longer decisions read like a sentence. Prefer clear names and simple conditions rather than clever expressions.",
+  "examples":[
+    {"code":"minutes = 10\nrested = True\nprint(minutes >= 5 and rested)","output":"True\n","annotation":"Both conditions are true, so and produces True."},
+    {"code":"weekend = False\nholiday = True\nprint(weekend or holiday)\nprint(not holiday)","output":"True\nFalse\n","annotation":"or accepts either possibility. not flips the value."}
+  ],
+  "mistakes":"True and False are capitalized and aren't strings. The text \"False\" is non-empty, so it behaves as true in an if condition. Compare input text explicitly.",
+  "exercise":{
+    "task":"Read an integer number of minutes, then a line containing yes or no for whether the learner feels rested. Print Let's learn if minutes is at least 5 AND the answer is yes. Otherwise print Take it gently.",
+    "starter":"minutes = int(input())\nrested = input().strip().lower() == \"yes\"\n# Combine both conditions.\n",
+    "solution":"minutes = int(input())\nrested = input().strip().lower() == \"yes\"\nif minutes >= 5 and rested:\n    print(\"Let's learn\")\nelse:\n    print(\"Take it gently\")",
+    "rules":[{"type":"ast","node":"And","description":"the and boolean operator"}],
+    "tests":[{"stdin":"5\nyes\n","stdout":"Let's learn\n"},{"stdin":"20\nno\n","stdout":"Take it gently\n"},{"stdin":"3\nyes\n","stdout":"Take it gently\n"}],
+    "hints":["There are two requirements, and both must be satisfied.","Combine minutes >= 5 with rested using and.","Use if minutes >= 5 and rested: for the learning branch, then an else branch."],
+    "why":"The comparison makes rested a boolean. and prevents either enough time alone or feeling rested alone from selecting the learning branch."
+  }
+}

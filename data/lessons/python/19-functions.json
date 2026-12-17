@@ -1,0 +1,18 @@
+{
+  "id":"functions","title":"A name for a small job","minutes":6,
+  "theory":"A function groups instructions under a name. Define one with def, followed by its name, parentheses, and a colon. Its body is indented. Call it later by writing its name with parentheses.\n\nParameters are names for values passed into a function. In def greet(name), name is a parameter. In greet(\"Luna\"), \"Luna\" is the argument supplied for it.\n\nDefining a function doesn't run its body. A well-named function does one clear job and can be reused with different values.",
+  "examples":[
+    {"code":"def greet(name):\n    print(f\"Hello, {name}\")\n\ngreet(\"Luna\")\ngreet(\"Rui\")","output":"Hello, Luna\nHello, Rui\n","annotation":"One definition handles two different arguments."},
+    {"code":"def show_step(number, title):\n    print(f\"{number}. {title}\")\n\nshow_step(1, \"Read\")","output":"1. Read\n","annotation":"Parameters match arguments by position unless you name them explicitly."}
+  ],
+  "mistakes":"Don't indent the call under the function unless it belongs in the body. A function's local parameter name doesn't need to match a variable name outside it.",
+  "exercise":{
+    "task":"Define a function greet(name) that prints Good evening, NAME. Don't call it at the top level; Luar will call it with different arguments.",
+    "starter":"def greet(name):\n    # Display a greeting using the parameter.\n    pass\n",
+    "solution":"def greet(name):\n    print(f\"Good evening, {name}.\")",
+    "rules":[{"type":"ast","node":"FunctionDef","name":"greet","description":"a function named greet"}],
+    "tests":[{"assertions":"learner.greet('Luna')\nlearner.greet('Rui')","stdout":"Good evening, Luna.\nGood evening, Rui.\n"}],
+    "hints":["The parameter already holds the name when the function runs.","Replace pass with an indented print() call containing an f-string.","Use print(f\"Good evening, {name}.\") inside the function. Leave the top level free of calls."],
+    "why":"The function describes the reusable job; the caller provides the name. You can now greet any learner without repeating the formatting."
+  }
+}

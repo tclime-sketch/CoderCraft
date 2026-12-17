@@ -1,0 +1,18 @@
+{
+  "id":"pointer-arrays","title":"Move within one valid range","minutes":8,
+  "theory":"For an array, values[i] accesses the same element as *(values + i). Pointer arithmetic advances by elements of the pointed-to type, not arbitrary bytes.\n\nYou may form a pointer one past an array's final element to describe an end position, but you must not dereference it. Don't form pointers before the array or farther beyond that endpoint. Arithmetic on NULL isn't a valid empty-array shortcut.\n\nThe safest first habit is an index bounded by a separate count. If count is zero, the loop performs no pointer arithmetic or access. A pointer's type and a count together describe a range; neither alone proves that the underlying storage is valid.",
+  "examples":[
+    {"code":"#include <stdio.h>\nint main(void) {\n    int values[] = {4, 8, 12};\n    printf(\"%d %d\\n\", values[1], *(values + 1));\n    return 0;\n}\n","output":"8 8\n","annotation":"Both expressions access the second int, not the second raw byte."},
+    {"code":"#include <stdio.h>\nint range_sum(const int *values, size_t count) {\n    int total = 0;\n    for (size_t i = 0; i < count; ++i) total += *(values + i);\n    return total;\n}\nint main(void) {\n    int values[] = {1, 2, 3};\n    printf(\"%d\\n\", range_sum(values, 3));\n    return 0;\n}\n","output":"6\n","annotation":"A bounded index keeps pointer arithmetic inside the actual array."}
+  ],
+  "mistakes":"Never dereference the one-past endpoint. Don't assume a pointer parameter knows its allocation's size.",
+  "exercise":{
+    "task":"Implement int sum_range(const int *values, size_t count). Use *(values + i) in a count-bounded loop, and return the sum. For count=0 return 0 without touching values, even if it is NULL. Test values and totals are small enough for int.",
+    "starter":"#include <stdio.h>\nint sum_range(const int *values, size_t count) {\n    return 0;\n}\nint main(void) {\n    int values[] = {2, 4, 6};\n    printf(\"%d\\n\", sum_range(values, 3));\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\nint sum_range(const int *values, size_t count) {\n    int total = 0;\n    for (size_t i = 0; i < count; ++i) total += *(values + i);\n    return total;\n}\nint main(void) {\n    int values[] = {2, 4, 6};\n    printf(\"%d\\n\", sum_range(values, 3));\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"\\*\\s*\\(\\s*values\\s*\\+\\s*i\\s*\\)","description":"pointer-based access *(values + i)"}],
+    "tests":[{"assertions":"int values[] = {2, -4, 6, 8};\nassert(sum_range(values, 4) == 12);\nassert(sum_range(values, 2) == -2);\nassert(sum_range(values, 1) == 2);\nassert(sum_range(NULL, 0) == 0);\nassert(values[1] == -4);","stdout":""}],
+    "hints":["Reuse the accumulator pattern, replacing indexed access with the equivalent pointer expression.","Use i < count, never i <= count.","Inside the loop add *(values + i) to total; return total after the loop."],
+    "why":"Pointer arithmetic scales to the element type. The loop bound protects both normal accesses and the empty-range case."
+  }
+}

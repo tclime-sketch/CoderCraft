@@ -1,0 +1,5 @@
+# Essentials is the official PySide6 distribution for Core/Gui/Widgets/Svg.
+# Avoid shipping WebEngine, multimedia, and unrelated Qt add-ons in an offline app.
+PySide6-Essentials==6.10.2
+tinycss2==1.5.1
+webencodings==0.6.1

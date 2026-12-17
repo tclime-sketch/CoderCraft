@@ -1,0 +1,18 @@
+{
+  "id":"organize","title":"Mini-project: a tidy planner module","minutes":9,"project":"Planner module",
+  "theory":"A reusable module separates logic from interaction. Let one function parse input, another calculate the plan, and a final function format it. A terminal or GUI caller can then choose how to display the result.\n\nSmall functions are easier to test because each has a clear input and output. Avoid calling input() deep inside calculation code: pass the input as a parameter instead.\n\nHere we'll combine your error handling and arithmetic into a planner that returns a tuple, then build a message from that result.",
+  "examples":[
+    {"code":"def plan(minutes):\n    return minutes // 5, minutes % 5\n\nsessions, spare = plan(12)\nprint(sessions)\nprint(spare)","output":"2\n2\n","annotation":"A function can return a pair, and the caller can unpack it."},
+    {"code":"def describe(sessions, spare):\n    return f\"{sessions} sessions; {spare} spare minutes\"\n\nprint(describe(2, 2))","output":"2 sessions; 2 spare minutes\n","annotation":"Formatting is another independent, testable job."}
+  ],
+  "mistakes":"Avoid relying on a global variable created by another function call. Parameters make dependencies visible. Returning a tuple uses commas: return sessions, spare.",
+  "exercise":{
+    "task":"Create plan(text), returning (sessions, spare) for five-minute lessons. Invalid or negative minute text should produce (0, 0). Create describe(text), which calls plan(text) and returns N sessions; M spare minutes. No input() or print() at the top level.",
+    "starter":"def plan(text):\n    pass\n\ndef describe(text):\n    pass\n",
+    "solution":"def plan(text):\n    try:\n        minutes = int(text)\n    except ValueError:\n        return 0, 0\n    if minutes < 0:\n        return 0, 0\n    return minutes // 5, minutes % 5\n\ndef describe(text):\n    sessions, spare = plan(text)\n    return f\"{sessions} sessions; {spare} spare minutes\"",
+    "rules":[{"type":"ast","node":"FunctionDef","name":"plan","description":"a plan function"},{"type":"ast","node":"FunctionDef","name":"describe","description":"a describe function"},{"type":"ast","node":"Call","call":"plan","description":"a call to plan from your formatting logic"}],
+    "tests":[{"assertions":"assert learner.plan('12') == (2, 2)\nassert learner.plan('bad') == (0, 0)\nassert learner.plan('-2') == (0, 0)\nassert learner.describe('12') == '2 sessions; 2 spare minutes'\nassert learner.describe('5') == '1 sessions; 0 spare minutes'","stdout":""}],
+    "hints":["plan needs conversion, validation, and arithmetic. describe only needs to format its returned pair.","Use try/except ValueError in plan. Return minutes // 5, minutes % 5 for valid input.","In describe, unpack sessions, spare = plan(text), then return the formatted sentence."],
+    "why":"Your calculation and presentation are now separate. The same module can serve a command-line tool or a graphical app without rewriting the planning rules."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id":"arithmetic","title":"Whole groups and what's left","minutes":6,
+  "theory":"C supports +, -, *, /, and %. When both operands of / are integers, C performs integer division, truncating toward zero. For non-negative values, this counts complete groups. % gives the remainder.\n\nParentheses make calculation order explicit. Multiplication and division happen before addition unless parentheses change the grouping.\n\nInteger types have finite ranges. Overflow of a signed int is undefined behavior, not a guaranteed wraparound. Our exercises use deliberately small values. We'll later learn how to validate input before calculations.",
+  "examples":[
+    {"code":"#include <stdio.h>\nint main(void) {\n    printf(\"%d\\n\", 17 / 5);\n    printf(\"%d\\n\", 17 % 5);\n    return 0;\n}\n","output":"3\n2\n","annotation":"Three complete groups of five fit into seventeen, with two left over."},
+    {"code":"#include <stdio.h>\nint main(void) {\n    printf(\"%d\\n\", (2 + 3) * 4);\n    printf(\"%d\\n\", 2 + 3 * 4);\n    return 0;\n}\n","output":"20\n14\n","annotation":"Parentheses can change which calculation happens first."}
+  ],
+  "mistakes":"Integer division doesn't produce a fraction. Don't divide by zero. Use * for multiplication, not x.",
+  "exercise":{
+    "task":"Set int minutes = 23 and int duration = 5. Calculate full sessions and remaining minutes using / and %. Print Sessions: 4 then Remaining: 3.",
+    "starter":"#include <stdio.h>\nint main(void) {\n    int minutes = 23;\n    int duration = 5;\n    /* Calculate and display both results. */\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\nint main(void) {\n    int minutes = 23;\n    int duration = 5;\n    int sessions = minutes / duration;\n    int remaining = minutes % duration;\n    printf(\"Sessions: %d\\n\", sessions);\n    printf(\"Remaining: %d\\n\", remaining);\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"minutes\\s*/\\s*duration","description":"integer division of minutes by duration"},{"type":"regex","pattern":"minutes\\s*%\\s*duration","description":"the remainder calculation"}],
+    "tests":[{"stdout":"Sessions: 4\nRemaining: 3\n"}],
+    "hints":["The quotient counts complete sessions. The remainder counts unused minutes.","Calculate sessions = minutes / duration and remaining = minutes % duration.","Display each int with %d and include a newline in each format string."],
+    "why":"Because both operands are integers, division gives the complete-session count. The remainder preserves the leftover minutes rather than discarding them."
+  }
+}

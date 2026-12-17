@@ -1,0 +1,7 @@
+{
+  "templates": [
+    {"lesson": "for-loops", "generator": "range_sum"},
+    {"lesson": "night-budget", "generator": "study_planner"},
+    {"lesson": "sets", "generator": "unique_words"}
+  ]
+}

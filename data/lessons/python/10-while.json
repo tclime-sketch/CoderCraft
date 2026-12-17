@@ -1,0 +1,18 @@
+{
+  "id":"while-loops","title":"Until the moment is right","minutes":6,
+  "theory":"A while loop repeats as long as its condition remains true. Unlike a for loop, it doesn't need a known collection of items.\n\nAlways ask: what changes so this loop can stop? A countdown decreases its counter. A reading loop gets a new input value. If nothing can make the condition false, the loop runs forever.\n\nLuar stops long-running programs after ten seconds. A timeout is a chance to inspect your stopping condition, not a judgment about your ability.",
+  "examples":[
+    {"code":"count = 3\nwhile count > 0:\n    print(count)\n    count -= 1\nprint(\"Begin\")","output":"3\n2\n1\nBegin\n","annotation":"The subtraction moves count toward the stopping condition."},
+    {"code":"value = 1\nwhile value < 10:\n    value *= 2\nprint(value)","output":"16\n","annotation":"The condition is checked before each repetition, not after every individual instruction."}
+  ],
+  "mistakes":"Forgetting to update the counter can create an infinite loop. A while loop may run zero times if its condition starts out false.",
+  "exercise":{
+    "task":"Read an integer n. Use a while loop to print n down to 1, one number per line. Then print Ready. When n is zero, only print Ready.",
+    "starter":"n = int(input())\n# Count down and finish with Ready.\n",
+    "solution":"n = int(input())\nwhile n > 0:\n    print(n)\n    n -= 1\nprint(\"Ready\")",
+    "rules":[{"type":"ast","node":"While","description":"a while loop"}],
+    "tests":[{"stdin":"3\n","stdout":"3\n2\n1\nReady\n"},{"stdin":"0\n","stdout":"Ready\n"},{"stdin":"1\n","stdout":"1\nReady\n"}],
+    "hints":["Continue while n is greater than zero.","Print n inside the loop, then reduce it by one.","Use n -= 1 inside the loop. Put print(\"Ready\") after the loop, with no indentation."],
+    "why":"Each iteration brings n closer to zero. The finishing message is outside the loop, so it appears exactly once even when the countdown is empty."
+  }
+}

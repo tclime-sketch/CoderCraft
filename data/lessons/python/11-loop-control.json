@@ -1,0 +1,18 @@
+{
+  "id":"loop-control","title":"Skip a step, or stop","minutes":6,
+  "theory":"continue skips the remaining instructions in the current iteration and begins the next one. break leaves the nearest loop completely.\n\nUse continue for an item you don't want to process, and break when there is no reason to keep going. For example, a sentinel value is a special input that means “finished”.\n\nUse these tools sparingly. A clear condition is often enough; break and continue are most helpful when they keep a loop readable.",
+  "examples":[
+    {"code":"for n in range(1, 5):\n    if n == 2:\n        continue\n    print(n)","output":"1\n3\n4\n","annotation":"Only the iteration for 2 is skipped."},
+    {"code":"for n in range(1, 6):\n    if n == 4:\n        break\n    print(n)","output":"1\n2\n3\n","annotation":"break ends the loop before 4 is printed."}
+  ],
+  "mistakes":"continue and break apply only to the loop containing them. In a while loop, ensure continue doesn't skip the only counter update.",
+  "exercise":{
+    "task":"Read integer values one at a time until you read 0. Use break to stop at 0. Use continue to skip negative values. Add only positive values and print the total once.",
+    "starter":"total = 0\nwhile True:\n    number = int(input())\n    # Stop at zero; skip negatives; add positives.\n\n# Print the total here.\n",
+    "solution":"total = 0\nwhile True:\n    number = int(input())\n    if number == 0:\n        break\n    if number < 0:\n        continue\n    total += number\nprint(total)",
+    "rules":[{"type":"ast","node":"Break","description":"break"},{"type":"ast","node":"Continue","description":"continue"}],
+    "tests":[{"stdin":"3\n-2\n7\n0\n","stdout":"10\n"},{"stdin":"0\n","stdout":"0\n"},{"stdin":"-3\n2\n0\n","stdout":"2\n"}],
+    "hints":["Test the stop value before considering whether the number is negative.","After reading a number: break when it's zero, continue when it's below zero.","Only total += number belongs after both checks. Print total outside the while block."],
+    "why":"The sentinel terminates the conversation. Negative numbers skip the addition, and only the positive numbers contribute to the accumulated total."
+  }
+}

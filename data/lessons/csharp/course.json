@@ -1,0 +1,1010 @@
+{
+  "id": "csharp",
+  "title": "C#",
+  "language": "csharp",
+  "symbol": "C#",
+  "order": 4,
+  "description": "Typed ideas, useful objects, thoughtful applications.",
+  "outcome": "Build Moon Tasks, a persistent console organizer using OOP and LINQ. Explore an optional Windows-only WinForms window.",
+  "levels": [
+    {
+      "id": "fundamentals",
+      "title": "A first .NET program",
+      "description": "Output, types, arithmetic, and checked input.",
+      "lessons": [
+        {
+          "id": "hello",
+          "title": "A first message from C#",
+          "minutes": 7,
+          "theory": "C# runs on .NET (or a compatible Mono installation). Luar compiles locally, never downloads NuGet packages, and shows setup guidance if the optional compiler is absent.\n\nA class groups members. Main is the executable entry point; static means no Program instance is required. Console.WriteLine writes a newline; Console.Write doesn't. Braces group statements and semicolons end them. We'll use a traditional Program class so the same examples also work with older Mono compilers.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nConsole.WriteLine(\"Hello, moon!\");\n}\n}\n",
+              "output": "Hello, moon!\n",
+              "annotation": "WriteLine includes a newline."
+            },
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nConsole.Write(\"Small \");Console.WriteLine(\"steps\");\n}\n}\n",
+              "output": "Small steps\n",
+              "annotation": "Write and WriteLine can compose a line."
+            }
+          ],
+          "mistakes": "C# is case-sensitive: Console and WriteLine need their capital letters.",
+          "project": "",
+          "exercise": {
+            "task": "Display Hello, moon! then I am learning C#. on separate lines.",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\n// Add your messages.\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nConsole.WriteLine(\"Hello, moon!\");Console.WriteLine(\"I am learning C#.\");\n}\n}\n",
+            "tests": [
+              {
+                "stdout": "Hello, moon!\nI am learning C#.\n"
+              }
+            ],
+            "hints": [
+              "Keep the provided Main method.",
+              "Call Console.WriteLine for each line.",
+              "Match the requested punctuation exactly."
+            ],
+            "why": "The .NET entry point writes two lines in order.",
+            "rules": []
+          }
+        },
+        {
+          "id": "variables",
+          "title": "Typed values and readable messages",
+          "minutes": 7,
+          "theory": "Declare int for whole numbers, bool for true/false, and string for text. Initialize local variables before reading them. var infers a fixed compile-time type; it doesn't turn the variable into dynamically typed data.\n\nString interpolation inserts expressions with $\"...{value}...\". A const value cannot change after declaration. Decimal is useful when base-ten fractional arithmetic matters; our final task app stores no money. Choose a type according to the data, not just because an example happened to use it.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nstring name=\"Luna\";int xp=25;Console.WriteLine($\"{name}: {xp}\");\n}\n}\n",
+              "output": "Luna: 25\n",
+              "annotation": "Interpolation formats typed values."
+            },
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nconst int duration=5;var sessions=3;Console.WriteLine(duration*sessions);\n}\n}\n",
+              "output": "15\n",
+              "annotation": "var infers int from the initializer."
+            }
+          ],
+          "mistakes": "An interpolation needs $ before the opening quote.",
+          "project": "",
+          "exercise": {
+            "task": "Implement public static string Summary(string name,int lessons), returning NAME completed N lessons. including its final period.",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static string Summary(string name,int lessons){return \"\";}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static string Summary(string name,int lessons){return $\"{name} completed {lessons} lessons.\";}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "tests": [
+              {
+                "assertions": "Expect(Program.Summary(\"Luna\",4)==\"Luna completed 4 lessons.\");Expect(Program.Summary(\"Rui\",0)==\"Rui completed 0 lessons.\");",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Return text, rather than printing inside Summary.",
+              "Use an interpolated string.",
+              "Insert {name} and {lessons} into the requested sentence."
+            ],
+            "why": "A typed reusable method produces messages for different callers.",
+            "rules": []
+          }
+        },
+        {
+          "id": "arithmetic",
+          "title": "Complete groups and leftovers",
+          "minutes": 7,
+          "theory": "Integer / truncates the quotient and % returns a remainder. A floating-point or decimal operand changes division's type. Casting after integer division can't restore an already discarded fraction.\n\nTypes have finite ranges. checked arithmetic can detect overflow rather than silently relying on it; test data in this lesson is deliberately small. A divisor must not be zero. Keep calculations separate from display so later code can reuse them.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nConsole.WriteLine($\"{23/5} {23%5}\");\n}\n}\n",
+              "output": "4 3\n",
+              "annotation": "Quotient and remainder describe five-minute groups."
+            },
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\ndecimal mean=7m/2m;Console.WriteLine(mean.ToString(\"F2\",System.Globalization.CultureInfo.InvariantCulture));\n}\n}\n",
+              "output": "3.50\n",
+              "annotation": "The m suffix chooses decimal; invariant formatting makes output predictable."
+            }
+          ],
+          "mistakes": "Don't divide by zero or assume floating-point values are exact decimal money.",
+          "project": "",
+          "exercise": {
+            "task": "Implement Sessions(int minutes), returning zero for negative input and otherwise complete five-minute sessions.",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static int Sessions(int minutes){return 0;}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static int Sessions(int minutes){return minutes<0?0:minutes/5;}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "tests": [
+              {
+                "assertions": "Expect(Program.Sessions(23)==4);Expect(Program.Sessions(0)==0);Expect(Program.Sessions(-2)==0);",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Guard the negative range.",
+              "Use integer division by five.",
+              "Return the calculation, not a formatted message."
+            ],
+            "why": "The calculation has an explicit invalid-range policy.",
+            "rules": []
+          }
+        },
+        {
+          "id": "input",
+          "title": "Input without conversion exceptions",
+          "minutes": 7,
+          "theory": "Console.ReadLine returns the next line, or null at EOF. int.TryParse converts a complete valid integer and reports success through bool, placing the value in an out parameter.\n\nUse TryParse for expected user mistakes instead of throwing exceptions with int.Parse. A blank line, EOF, junk, or an overflowing integer is invalid input, not a reason to crash. Tests supply input automatically, so avoid extra prompts unless requested.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nint n;Console.WriteLine(int.TryParse(\"12\",out n)?n.ToString():\"Invalid\");\n}\n}\n",
+              "output": "12\n",
+              "annotation": "TryParse returns both a success flag and an output value."
+            },
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nint n;Console.WriteLine(int.TryParse(\"12junk\",out n)?\"Valid\":\"Please enter a number.\");\n}\n}\n",
+              "output": "Please enter a number.\n",
+              "annotation": "A numeric prefix isn't enough."
+            }
+          ],
+          "mistakes": "ReadLine can return null; TryParse handles that as a failed conversion.",
+          "project": "",
+          "exercise": {
+            "task": "Read one line. If int.TryParse succeeds, print Minutes: N; otherwise print Please enter a number.",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nstring text=Console.ReadLine();\n// Parse and respond.\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nint n;if(int.TryParse(Console.ReadLine(),out n))Console.WriteLine($\"Minutes: {n}\");else Console.WriteLine(\"Please enter a number.\");\n}\n}\n",
+            "tests": [
+              {
+                "stdin": "12\n",
+                "stdout": "Minutes: 12\n"
+              },
+              {
+                "stdin": "moon\n",
+                "stdout": "Please enter a number.\n"
+              },
+              {
+                "stdin": "",
+                "stdout": "Please enter a number.\n"
+              }
+            ],
+            "hints": [
+              "Declare an int for the out result.",
+              "Use if(int.TryParse(...,out n)).",
+              "Handle the false branch with the exact friendly message."
+            ],
+            "why": "Expected invalid input never becomes an unhandled conversion exception.",
+            "rules": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "logic",
+      "title": "Choices and repetition",
+      "description": "Branches, loops, menus, and an evening planner.",
+      "lessons": [
+        {
+          "id": "conditions",
+          "title": "Make one deliberate choice",
+          "minutes": 7,
+          "theory": "if requires a bool condition. Comparisons include == and >=; &&, ||, and ! combine boolean values. Logical operators short-circuit. Assignment = is not an equality test.\n\nOrder overlapping thresholds from largest to smallest. Use braces to make the controlled statements clear. A method can return early once an answer is known.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nint minutes=10;Console.WriteLine(minutes>=5?\"Learn\":\"Rest\");\n}\n}\n",
+              "output": "Learn\n",
+              "annotation": "A conditional expression chooses between compatible values."
+            },
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nbool rested=true;Console.WriteLine(rested&&5>=5);\n}\n}\n",
+              "output": "True\n",
+              "annotation": "Boolean conditions are explicit."
+            }
+          ],
+          "mistakes": "A semicolon immediately after if creates an empty controlled statement.",
+          "project": "",
+          "exercise": {
+            "task": "Implement Plan(int minutes): at least 15 returns Full lesson; at least 5 returns Quick review; otherwise Rest tonight.",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static string Plan(int minutes){return \"\";}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static string Plan(int minutes){if(minutes>=15)return \"Full lesson\";if(minutes>=5)return \"Quick review\";return \"Rest tonight.\";}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "tests": [
+              {
+                "assertions": "Expect(Program.Plan(15)==\"Full lesson\");Expect(Program.Plan(5)==\"Quick review\");Expect(Program.Plan(4)==\"Rest tonight.\");",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Check the largest threshold first.",
+              "Use >= to include exact boundaries.",
+              "Return the small-range message last."
+            ],
+            "why": "Ordered conditions partition input into clear outcomes.",
+            "rules": []
+          }
+        },
+        {
+          "id": "for-loops",
+          "title": "Accumulate a little at a time",
+          "minutes": 7,
+          "theory": "A for loop groups initialization, condition, and update. for(int i=1;i<=n;i++) visits 1 through n. Declare an accumulator outside the loop so it retains earlier additions.\n\nwhile is useful when a condition determines repetition. Both loop forms need progress toward termination. Luar stops infinite loops with a timeout, but the useful fix is to inspect the condition and update.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nfor(int i=1;i<=3;i++)Console.WriteLine(i);\n}\n}\n",
+              "output": "1\n2\n3\n",
+              "annotation": "An inclusive upper bound visits three numbers."
+            },
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nint n=3;while(n>0){Console.Write($\"{n} \");n--;}Console.WriteLine(\"Ready\");\n}\n}\n",
+              "output": "3 2 1 Ready\n",
+              "annotation": "The update makes the condition eventually false."
+            }
+          ],
+          "mistakes": "Resetting total inside the loop loses previous work.",
+          "project": "",
+          "exercise": {
+            "task": "Read n from 0 to 80. Use a for loop to sum 1 through n and print the total once.",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nint n;if(!int.TryParse(Console.ReadLine(),out n))return;int total=0;\n// Sum the range.\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nint n;if(!int.TryParse(Console.ReadLine(),out n))return;int total=0;for(int i=1;i<=n;i++)total+=i;Console.WriteLine(total);\n}\n}\n",
+            "tests": [
+              {
+                "stdin": "4\n",
+                "stdout": "10\n"
+              },
+              {
+                "stdin": "0\n",
+                "stdout": "0\n"
+              },
+              {
+                "stdin": "80\n",
+                "stdout": "3240\n"
+              }
+            ],
+            "hints": [
+              "Keep total outside the loop.",
+              "Visit i=1 through i<=n.",
+              "Print after all additions."
+            ],
+            "why": "Each included number contributes once, and the empty case remains zero.",
+            "rules": [
+              {
+                "type": "regex",
+                "pattern": "\\bfor\\s*\\(",
+                "description": "a for loop"
+              }
+            ]
+          }
+        },
+        {
+          "id": "switch",
+          "title": "A readable menu",
+          "minutes": 7,
+          "theory": "switch maps a value to constant cases. Use break or return to end a case; C# prevents ordinary accidental fallthrough between nonempty sections. A default handles unsupported values.\n\nC# can switch on strings as well as integers. For a beginner menu, classic case syntax is easy to read and works on both .NET and older Mono. Pattern matching provides more advanced possibilities later.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nint n=2;switch(n){case 1:Console.WriteLine(\"Read\");break;case 2:Console.WriteLine(\"Build\");break;default:Console.WriteLine(\"Rest\");break;}\n}\n}\n",
+              "output": "Build\n",
+              "annotation": "Exactly one section handles this choice."
+            },
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nstring command=\"QUIT\";switch(command){case \"QUIT\":Console.WriteLine(\"Good night\");break;default:Console.WriteLine(\"Try again\");break;}\n}\n}\n",
+              "output": "Good night\n",
+              "annotation": "String cases compare text values."
+            }
+          ],
+          "mistakes": "Don't omit the fallback path.",
+          "project": "",
+          "exercise": {
+            "task": "Implement Menu(int choice) using switch: 1 returns Read, 2 returns Build, default returns Unknown choice.",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static string Menu(int choice){return \"\";}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static string Menu(int choice){switch(choice){case 1:return \"Read\";case 2:return \"Build\";default:return \"Unknown choice.\";}}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "tests": [
+              {
+                "assertions": "Expect(Program.Menu(1)==\"Read\");Expect(Program.Menu(2)==\"Build\");Expect(Program.Menu(9)==\"Unknown choice.\");",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Add a section for each known number.",
+              "A return can finish each case.",
+              "Include default."
+            ],
+            "why": "The method has a predictable response for unsupported choices.",
+            "rules": [
+              {
+                "type": "regex",
+                "pattern": "\\bswitch\\s*\\(",
+                "description": "a switch menu"
+              }
+            ]
+          }
+        },
+        {
+          "id": "study-planner",
+          "title": "Mini-project: an evening plan",
+          "minutes": 12,
+          "theory": "Combine input, a loop, and a summary. Each full session consumes five minutes. Track remaining minutes and sessions separately, and test zero, just below five, exactly five, and an ordinary value.\n\nBoundary-first testing helps later with list indices and file counts. Keeping calculation separate from presentation makes it easier to replace the CLI with a future desktop interface.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nint budget=12,count=0;while(budget>=5){budget-=5;count++;}Console.WriteLine($\"{count} {budget}\");\n}\n}\n",
+              "output": "2 2\n",
+              "annotation": "Each iteration consumes one full session."
+            },
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nint count=0;if(count==0)Console.WriteLine(\"Rest is welcome.\");\n}\n}\n",
+              "output": "Rest is welcome.\n",
+              "annotation": "An empty plan deserves kind feedback."
+            }
+          ],
+          "mistakes": "Using >5 would miss exactly five minutes.",
+          "project": "Evening planner",
+          "exercise": {
+            "task": "Read a budget from 0 to 120. Use while to spend five minutes per session. Print Sessions: N and Remaining: M; add Rest is welcome. if there are no sessions.",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nint budget;if(!int.TryParse(Console.ReadLine(),out budget))return;int sessions=0;\n// Plan and summarize.\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nint budget;if(!int.TryParse(Console.ReadLine(),out budget))return;int sessions=0;while(budget>=5){budget-=5;sessions++;}Console.WriteLine($\"Sessions: {sessions}\\nRemaining: {budget}\");if(sessions==0)Console.WriteLine(\"Rest is welcome.\");\n}\n}\n",
+            "tests": [
+              {
+                "stdin": "12\n",
+                "stdout": "Sessions: 2\nRemaining: 2\n"
+              },
+              {
+                "stdin": "5\n",
+                "stdout": "Sessions: 1\nRemaining: 0\n"
+              },
+              {
+                "stdin": "0\n",
+                "stdout": "Sessions: 0\nRemaining: 0\nRest is welcome.\n"
+              }
+            ],
+            "hints": [
+              "Both variables change during planning.",
+              "Subtract five and increase the count per iteration.",
+              "Print the final summary outside the loop."
+            ],
+            "why": "The loop handles exact and empty budgets without a special-case calculation.",
+            "rules": [
+              {
+                "type": "regex",
+                "pattern": "\\bwhile\\s*\\(",
+                "description": "a bounded while loop"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "collections",
+      "title": "Text and useful collections",
+      "description": "Strings, lists, dictionaries, and LINQ.",
+      "lessons": [
+        {
+          "id": "strings",
+          "title": "Immutable text and clear comparison",
+          "minutes": 7,
+          "theory": "A C# string is immutable: operations like Trim and Replace return another string instead of changing the original. == compares string contents, not object identity.\n\nLength counts UTF-16 code units, not necessarily visible characters. Avoid arbitrary slicing of user text when preserving Unicode matters. Use StringComparison.Ordinal for explicit case-sensitive identifier comparisons and an intentional policy for case-insensitive user-facing search.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nstring name=\"  Luna  \";string clean=name.Trim();Console.WriteLine($\"[{clean}]\");\n}\n}\n",
+              "output": "[Luna]\n",
+              "annotation": "Store the returned trimmed string."
+            },
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nConsole.WriteLine(\"moonrise\".Contains(\"moon\"));\n}\n}\n",
+              "output": "True\n",
+              "annotation": "Contains searches for the requested substring."
+            }
+          ],
+          "mistakes": "Calling Trim without using its return value doesn't trim the original.",
+          "project": "",
+          "exercise": {
+            "task": "Implement CleanTitle(string text). Return empty text for null; otherwise return Trim() without changing the caller's string.",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static string CleanTitle(string text){return \"\";}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static string CleanTitle(string text){return text==null?\"\":text.Trim();}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "tests": [
+              {
+                "assertions": "string original=\"  Read  \";Expect(Program.CleanTitle(original)==\"Read\");Expect(original==\"  Read  \");Expect(Program.CleanTitle(null)==\"\");",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Handle null first.",
+              "Trim returns a new result.",
+              "Return the normalized text."
+            ],
+            "why": "The helper normalizes input without a hidden mutation.",
+            "rules": []
+          }
+        },
+        {
+          "id": "lists",
+          "title": "A list that grows with your data",
+          "minutes": 7,
+          "theory": "List<T> owns an ordered growable collection. Add appends, Count reports active items, and RemoveAt deletes by index. Arrays have fixed length; lists suit a changing task collection.\n\nforeach visits each element without manual indexing. Don't structurally modify a list during ordinary foreach iteration; use a different loop or a staged change. User-supplied indices need checks before the indexer or RemoveAt.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nvar values=new List<int>{2,4};values.Add(6);foreach(int value in values)Console.WriteLine(value);\n}\n}\n",
+              "output": "2\n4\n6\n",
+              "annotation": "The generic list guarantees integer elements."
+            },
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nvar values=new List<string>();Console.WriteLine(values.Count);\n}\n}\n",
+              "output": "0\n",
+              "annotation": "An empty list is a valid collection."
+            }
+          ],
+          "mistakes": "Use i<Count rather than i<=Count if you choose indexing.",
+          "project": "",
+          "exercise": {
+            "task": "Implement PositiveSum(List<int> values), summing only positive entries. Inputs and total fit int; an empty list returns zero.",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static int PositiveSum(List<int> values){return 0;}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static int PositiveSum(List<int> values){int total=0;foreach(int value in values)if(value>0)total+=value;return total;}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "tests": [
+              {
+                "assertions": "Expect(Program.PositiveSum(new List<int>{2,-1,5})==7);Expect(Program.PositiveSum(new List<int>())==0);",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Keep a running total.",
+              "Visit each value with foreach.",
+              "Only add values greater than zero."
+            ],
+            "why": "The list's length doesn't need to be guessed or manually tracked.",
+            "rules": []
+          }
+        },
+        {
+          "id": "dictionaries",
+          "title": "Look up a value by its key",
+          "minutes": 7,
+          "theory": "Dictionary<TKey,TValue> associates keys with values. The indexer throws for an absent key on reads; TryGetValue combines lookup and absence handling. Don't assume dictionary iteration has a meaningful sorted order.\n\nChoose a comparer explicitly when key identity matters. StringComparer.Ordinal treats identifiers as exact text; OrdinalIgnoreCase makes another deliberate policy. Repeated titles in our final organizer are rejected using ordinal equality.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nvar xp=new Dictionary<string,int>{{\"Luna\",25}};int n;Console.WriteLine(xp.TryGetValue(\"Luna\",out n)?n:0);\n}\n}\n",
+              "output": "25\n",
+              "annotation": "TryGetValue supplies a success flag and value."
+            },
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nvar xp=new Dictionary<string,int>();int n;Console.WriteLine(xp.TryGetValue(\"Rui\",out n)?n:0);\n}\n}\n",
+              "output": "0\n",
+              "annotation": "The absent case is normal control flow."
+            }
+          ],
+          "mistakes": "An unknown dictionary key isn't safe to read using the indexer.",
+          "project": "",
+          "exercise": {
+            "task": "Implement XpFor(Dictionary<string,int> xp,string name), using TryGetValue and returning zero when absent.",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static int XpFor(Dictionary<string,int> xp,string name){return 0;}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static int XpFor(Dictionary<string,int> xp,string name){int n;return xp.TryGetValue(name,out n)?n:0;}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "tests": [
+              {
+                "assertions": "var xp=new Dictionary<string,int>{{\"Luna\",25}};Expect(Program.XpFor(xp,\"Luna\")==25);Expect(Program.XpFor(xp,\"Rui\")==0);Expect(xp.Count==1);",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Declare an output integer.",
+              "Use TryGetValue, not the indexer.",
+              "Return zero on false without inserting."
+            ],
+            "why": "Read-only lookup has a clear absent-key policy.",
+            "rules": []
+          }
+        },
+        {
+          "id": "linq",
+          "title": "A pipeline with a clear result",
+          "minutes": 7,
+          "theory": "LINQ supplies typed collection operations such as Where, Select, OrderBy, and Distinct through System.Linq. A lambda n=>n>0 describes a small function.\n\nMany LINQ operations are deferred: they don't enumerate until the result is consumed. ToList materializes a snapshot. Avoid side effects in query lambdas, and don't assume Distinct sorts its output. Sort explicitly when order matters.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nvar values=new[]{3,-1,2};Console.WriteLine(string.Join(\",\",values.Where(n=>n>0).OrderBy(n=>n)));\n}\n}\n",
+              "output": "2,3\n",
+              "annotation": "Filtering and sorting have distinct jobs."
+            },
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nvar lengths=new[]{\"Moon\",\"Sky\"}.Select(s=>s.Length).ToList();Console.WriteLine(string.Join(\",\",lengths));\n}\n}\n",
+              "output": "4,3\n",
+              "annotation": "Projection creates another shape of data."
+            }
+          ],
+          "mistakes": "Distinct alone doesn't promise sorted order.",
+          "project": "",
+          "exercise": {
+            "task": "Implement UniqueSorted(List<int> values), returning a new List<int> using Distinct, OrderBy, and ToList. Preserve the input.",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static List<int> UniqueSorted(List<int> values){return values;}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static List<int> UniqueSorted(List<int> values){return values.Distinct().OrderBy(n=>n).ToList();}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "tests": [
+              {
+                "assertions": "var v=new List<int>{3,1,3,-2};Expect(Program.UniqueSorted(v).SequenceEqual(new[]{-2,1,3}));Expect(v.Count==4);Expect(Program.UniqueSorted(new List<int>()).Count==0);",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Remove duplicates with Distinct.",
+              "Sort explicitly using OrderBy.",
+              "Materialize with ToList before returning."
+            ],
+            "why": "The pipeline communicates intent and returns an independent snapshot.",
+            "rules": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Reusable helpers",
+      "description": "Methods, out parameters, namespaces, and recoverable errors.",
+      "lessons": [
+        {
+          "id": "methods",
+          "title": "Give a reusable job a name",
+          "minutes": 7,
+          "theory": "A method signature names its result type and parameter types. static methods can be called without an instance; instance methods operate on a particular object's state.\n\nReturn results rather than printing inside every helper. The caller then chooses terminal, GUI, or test output. Optional arguments need sensible defaults, and a helper must validate preconditions like a nonzero divisor.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static int Double(int n){return n*2;}\npublic static void Main(string[] args){\nConsole.WriteLine(Double(4));\n}\n}\n",
+              "output": "8\n",
+              "annotation": "The helper returns a calculation."
+            },
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static int Sessions(int n,int duration=5){return n/duration;}\npublic static void Main(string[] args){\nConsole.WriteLine(Sessions(12,3));\n}\n}\n",
+              "output": "4\n",
+              "annotation": "A parameter makes the operation reusable."
+            }
+          ],
+          "mistakes": "A return value and console output are different responsibilities.",
+          "project": "",
+          "exercise": {
+            "task": "Implement SessionsWithDuration(int minutes,int duration=5). Return zero for negative minutes or non-positive duration, else complete sessions.",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static int SessionsWithDuration(int minutes,int duration=5){return 0;}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static int SessionsWithDuration(int minutes,int duration=5){if(minutes<0||duration<=0)return 0;return minutes/duration;}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "tests": [
+              {
+                "assertions": "Expect(Program.SessionsWithDuration(12)==2);Expect(Program.SessionsWithDuration(12,3)==4);Expect(Program.SessionsWithDuration(-1)==0);Expect(Program.SessionsWithDuration(12,0)==0);",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Guard both invalid ranges.",
+              "Use an early return for invalid input.",
+              "Divide only on the valid path."
+            ],
+            "why": "A clear signature and validation make the calculation usable by several interfaces.",
+            "rules": []
+          }
+        },
+        {
+          "id": "out-parameters",
+          "title": "A success flag and an output value",
+          "minutes": 7,
+          "theory": "Ordinary parameters pass values; for a class reference, the reference value is copied, not the entire object. out explicitly lets a method assign a caller's variable and requires assignment before returning.\n\nThe Try pattern combines bool success with an out value. Use it for expected conversion failures. ref has a different contract: the caller must initialize the variable, and the method may read and replace it. Prefer ordinary returns when one result is sufficient.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nint n;Console.WriteLine(int.TryParse(\"42\",out n));Console.WriteLine(n);\n}\n}\n",
+              "output": "True\n42\n",
+              "annotation": "TryParse follows the bool-plus-out convention."
+            },
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static bool TryDouble(int n,out int result){result=n*2;return true;}\npublic static void Main(string[] args){\nint n;bool ok=TryDouble(3,out n);Console.WriteLine($\"{ok}: {n}\");\n}\n}\n",
+              "output": "True: 6\n",
+              "annotation": "Your own method can use the same contract."
+            }
+          ],
+          "mistakes": "An out parameter must be assigned even when the method returns false.",
+          "project": "",
+          "exercise": {
+            "task": "Implement TryMinutes(string text,out int minutes). Accept trimmed integers 0–1440. On any failure set minutes=0 and return false.",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static bool TryMinutes(string text,out int minutes){minutes=0;return false;}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static bool TryMinutes(string text,out int minutes){int n;if(!int.TryParse(text,out n)||n<0||n>1440){minutes=0;return false;}minutes=n;return true;}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "tests": [
+              {
+                "assertions": "int n;Expect(Program.TryMinutes(\" 12 \",out n)&&n==12);Expect(!Program.TryMinutes(\"junk\",out n)&&n==0);Expect(!Program.TryMinutes(\"1441\",out n)&&n==0);Expect(!Program.TryMinutes(null,out n));",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Parse into a temporary local.",
+              "Check the range after conversion.",
+              "Assign the out value on every return path."
+            ],
+            "why": "The output parameter never contains an ambiguous stale result.",
+            "rules": []
+          }
+        },
+        {
+          "id": "namespaces",
+          "title": "Keep related names together",
+          "minutes": 7,
+          "theory": "A namespace groups types and prevents collisions. using shortens names; it doesn't download a package or copy source. A project may split classes into files compiled together.\n\nA class library exposes public types/methods to consumers. Keep internal helpers non-public where possible. Luar's exercises compile a single source, but namespaces and classes preserve the structure you can later split into a normal .csproj.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\nnamespace Planning{public static class Tools{public static int Duration(){return 5;}}}\npublic class Program {\n\npublic static void Main(string[] args){\nConsole.WriteLine(Planning.Tools.Duration());\n}\n}\n",
+              "output": "5\n",
+              "annotation": "The fully qualified name identifies the group."
+            },
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nConsole.WriteLine(Math.Max(0,-2));\n}\n}\n",
+              "output": "0\n",
+              "annotation": "System.Math is another namespaced helper type."
+            }
+          ],
+          "mistakes": "A using directive isn't a package installation.",
+          "project": "",
+          "exercise": {
+            "task": "Define namespace Planning with public static class Tools and public static int Sessions(int minutes), returning zero for negative minutes, otherwise minutes/5.",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\nnamespace Planning{\n// Add the public helper type.\n}\npublic class Program {\n\npublic static void Main(string[] args){\n\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\nnamespace Planning{public static class Tools{public static int Sessions(int minutes){return minutes<0?0:minutes/5;}}}\npublic class Program {\n\npublic static void Main(string[] args){\n\n}\n}\n",
+            "tests": [
+              {
+                "assertions": "Expect(Planning.Tools.Sessions(12)==2);Expect(Planning.Tools.Sessions(-1)==0);",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Put the helper outside Program.",
+              "Expose both the class and its method publicly.",
+              "Keep validation inside Sessions."
+            ],
+            "why": "A named public interface can move into a library without changing callers.",
+            "rules": []
+          }
+        },
+        {
+          "id": "exceptions",
+          "title": "Recover at a useful boundary",
+          "minutes": 7,
+          "theory": "Exceptions report failures that can't be represented by an ordinary result at that point. Catch a specific type when you can recover; don't hide every exception or continue with partially valid state.\n\nUse TryParse for ordinary numeric mistakes. File operations can still throw for permissions, missing paths, and corrupt encodings. Our final app catches those at its save/load boundary, preserving the live model. finally and using support reliable cleanup.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\ntry{throw new InvalidDataException(\"A version is missing.\");}catch(InvalidDataException e){Console.WriteLine(e.Message);}\n}\n}\n",
+              "output": "A version is missing.\n",
+              "annotation": "A specific error gets a meaningful boundary response."
+            },
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nusing(var text=new StringReader(\"Read\\nBuild\")){Console.WriteLine(text.ReadLine());}\n}\n}\n",
+              "output": "Read\n",
+              "annotation": "using disposes an IDisposable even after an exception."
+            }
+          ],
+          "mistakes": "Don't catch all errors merely to pretend an operation succeeded.",
+          "project": "",
+          "exercise": {
+            "task": "Implement ReadFirst(string text), reading one line through StringReader inside a using block. Return empty text for null or no line.",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static string ReadFirst(string text){return \"\";}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static string ReadFirst(string text){using(var input=new StringReader(text??\"\")){return input.ReadLine()??\"\";}}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "tests": [
+              {
+                "assertions": "Expect(Program.ReadFirst(\"Read\\nBuild\")==\"Read\");Expect(Program.ReadFirst(\"\")==\"\");Expect(Program.ReadFirst(null)==\"\");",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Replace null with empty text.",
+              "Create the reader inside using(...).",
+              "ReadLine can itself return null."
+            ],
+            "why": "Resource lifetime is explicit even when later reader code fails.",
+            "rules": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "objects",
+      "title": "Objects with clear contracts",
+      "description": "Encapsulation, properties, interfaces, and callbacks.",
+      "lessons": [
+        {
+          "id": "classes",
+          "title": "Encapsulate state and its rules",
+          "minutes": 7,
+          "theory": "A class is a reference type: assigning its variable copies a reference to the same object. Fields store state, and methods control permitted changes. private hides implementation details; public exposes the supported interface.\n\nA constructor establishes initial invariants. A read-only property can expose observations without allowing arbitrary replacement. Classes needn't expose writable lists just because they own one.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class Counter{private int value;public int Value{get{return value;}}public void Increment(){value++;}}\npublic class Program {\n\npublic static void Main(string[] args){\nvar a=new Counter();var b=a;b.Increment();Console.WriteLine(a.Value);\n}\n}\n",
+              "output": "1\n",
+              "annotation": "Both references identify the same object."
+            },
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class Counter{private int value;public int Value{get{return value;}}public void Increment(){value++;}}\npublic class Program {\n\npublic static void Main(string[] args){\nvar a=new Counter();var b=new Counter();a.Increment();Console.WriteLine(b.Value);\n}\n}\n",
+              "output": "0\n",
+              "annotation": "Two new expressions create independent instances."
+            }
+          ],
+          "mistakes": "Two references to one class instance aren't independent copies.",
+          "project": "",
+          "exercise": {
+            "task": "Implement class Counter with private int value initialized to zero, public Increment(), and a public read-only int Value property.",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class Counter{\n// Add private state and the public interface.\n}\npublic class Program {\n\npublic static void Main(string[] args){\n\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class Counter{private int value=0;public void Increment(){value++;}public int Value{get{return value;}}}\npublic class Program {\n\npublic static void Main(string[] args){\n\n}\n}\n",
+            "tests": [
+              {
+                "assertions": "var a=new Counter();var b=new Counter();a.Increment();a.Increment();Expect(a.Value==2&&b.Value==0);",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Put the field inside the class.",
+              "Expose a getter without a public setter.",
+              "Increment updates the private field."
+            ],
+            "why": "An object's interface controls how its state changes.",
+            "rules": []
+          }
+        },
+        {
+          "id": "properties",
+          "title": "Validate at the model boundary",
+          "minutes": 7,
+          "theory": "Properties provide method-like access with field-like syntax. A private setter lets the class change a value while callers only observe it. A constructor is a useful place to normalize input and reject invalid initial state.\n\nAvoid throwing from a harmless getter. Keep validation in the mutation or factory that receives new user data. Our task class owns its title and completion state, while the organizer validates additions.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class TaskItem{public string Title{get;private set;}public TaskItem(string title){Title=title;}}\npublic class Program {\n\npublic static void Main(string[] args){\nvar task=new TaskItem(\"Read\");Console.WriteLine(task.Title);\n}\n}\n",
+              "output": "Read\n",
+              "annotation": "The constructor initializes the externally readable property."
+            },
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class TaskItem{public string Title{get;private set;}public bool Done{get;private set;}public TaskItem(string title){Title=title;}public void Complete(){Done=true;}}\npublic class Program {\n\npublic static void Main(string[] args){\nvar task=new TaskItem(\"Read\");task.Complete();Console.WriteLine(task.Done);\n}\n}\n",
+              "output": "True\n",
+              "annotation": "A named operation changes completion deliberately."
+            }
+          ],
+          "mistakes": "A Complete operation shouldn't toggle an already completed task back open.",
+          "project": "",
+          "exercise": {
+            "task": "Implement public TaskItem(string title), read-only-to-callers Title and Done properties, and Complete(). New tasks begin incomplete; Complete is idempotent.",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class TaskItem{\n// Add properties, constructor, and completion method.\n}\npublic class Program {\n\npublic static void Main(string[] args){\n\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class TaskItem{public string Title{get;private set;}public bool Done{get;private set;}public TaskItem(string title){Title=title;Done=false;}public void Complete(){Done=true;}}\npublic class Program {\n\npublic static void Main(string[] args){\n\n}\n}\n",
+            "tests": [
+              {
+                "assertions": "var t=new TaskItem(\"Read\");Expect(t.Title==\"Read\"&&!t.Done);t.Complete();t.Complete();Expect(t.Done);",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Use private set on both properties.",
+              "Set the title in the constructor.",
+              "Complete should assign true rather than toggle."
+            ],
+            "why": "The interface exposes a deliberate transition rather than arbitrary flags.",
+            "rules": []
+          }
+        },
+        {
+          "id": "interfaces",
+          "title": "Describe the capability you need",
+          "minutes": 7,
+          "theory": "An interface names operations without choosing their implementation. Different classes can satisfy the same contract. This supports substituting a memory store in tests or a file store in production.\n\nComposition often communicates intent more clearly than a deep inheritance tree. Accept a narrow capability rather than a large concrete object when the caller only needs one operation. Don't make an interface for every class mechanically: introduce it when substitution is useful.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic interface IGreeter{string Greet();}public class MoonGreeter:IGreeter{public string Greet(){return \"Hello, moon!\";}}\npublic class Program {\n\npublic static void Main(string[] args){\nIGreeter g=new MoonGreeter();Console.WriteLine(g.Greet());\n}\n}\n",
+              "output": "Hello, moon!\n",
+              "annotation": "The caller depends on the capability."
+            },
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic interface IStep{int Size();}public class SmallStep:IStep{public int Size(){return 1;}}\npublic class Program {\npublic static int Twice(IStep step){return step.Size()*2;}\npublic static void Main(string[] args){\nConsole.WriteLine(Twice(new SmallStep()));\n}\n}\n",
+              "output": "2\n",
+              "annotation": "The implementation can vary."
+            }
+          ],
+          "mistakes": "A concrete-type check would defeat this substitution.",
+          "project": "",
+          "exercise": {
+            "task": "Implement public interface ILabel { string Text(); } and class MoonLabel returning Moon Book. Implement Program.Render(ILabel label) returning [TEXT].",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic interface ILabel{string Text();}\npublic class MoonLabel:ILabel{public string Text(){return \"\";}}\npublic class AlternateLabel:ILabel{public string Text(){return \"Other\";}}\npublic class Program {\npublic static string Render(ILabel label){return \"\";}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic interface ILabel{string Text();}public class MoonLabel:ILabel{public string Text(){return \"Moon Book\";}}public class AlternateLabel:ILabel{public string Text(){return \"Other\";}}\npublic class Program {\npublic static string Render(ILabel label){return \"[\"+label.Text()+\"]\";}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "tests": [
+              {
+                "assertions": "Expect(Program.Render(new MoonLabel())==\"[Moon Book]\");Expect(Program.Render(new AlternateLabel())==\"[Other]\");",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "The class implements the named interface.",
+              "Call the capability rather than hardcoding Moon Book in Render.",
+              "Surround the returned text with brackets."
+            ],
+            "why": "The renderer works for any implementation of the small contract.",
+            "rules": []
+          }
+        },
+        {
+          "id": "enums-events",
+          "title": "Named states and small callbacks",
+          "minutes": 7,
+          "theory": "An enum gives names to related states, avoiding undocumented integer flags. A delegate represents a callable method; Action is a common built-in delegate for a callback without a return value.\n\nAn event restricts who can raise notifications, while subscribers register handlers. GUI controls use events for clicks. Keep model work separate from the event handler so it stays testable without opening a window. A callback can be absent, so check before invoking.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic enum State{Open,Done}\npublic class Program {\n\npublic static void Main(string[] args){\nState state=State.Done;Console.WriteLine(state);\n}\n}\n",
+              "output": "Done\n",
+              "annotation": "A named state is clearer than a magic number."
+            },
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nAction action=()=>Console.WriteLine(\"One small step\");action();\n}\n}\n",
+              "output": "One small step\n",
+              "annotation": "A lambda supplies a callback."
+            }
+          ],
+          "mistakes": "A callback that captures a UI object must not be kept longer than its intended lifetime.",
+          "project": "",
+          "exercise": {
+            "task": "Implement RunTwice(Action action), invoking a non-null callback exactly twice and safely doing nothing for null.",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static void RunTwice(Action action){}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static void RunTwice(Action action){if(action==null)return;action();action();}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "tests": [
+              {
+                "assertions": "int count=0;Program.RunTwice(()=>count++);Expect(count==2);Program.RunTwice(null);",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Guard null first.",
+              "Call the delegate with ().",
+              "Don't introduce a loop that runs more than twice."
+            ],
+            "why": "The callback is decoupled from whatever UI triggers it.",
+            "rules": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "Build Moon Tasks",
+      "description": "An optional GUI horizon, then a verified model, commands, and persistent CLI.",
+      "lessons": [
+        {
+          "id": "optional-winforms",
+          "title": "Optional horizon: a WinForms window",
+          "minutes": 7,
+          "theory": "Windows Forms is a Windows-only .NET GUI toolkit. It isn't required for this Linux-friendly console course. A button's Click event calls a handler; Application.Run starts the message loop.\n\nOn Windows with a .NET SDK, create a WinForms project, replace Program.cs with example two, and add WINDOWS_FORMS to DefineConstants in the project file. Keep its netX.0-windows target and UseWindowsForms=true. Run dotnet run on Windows. The guarded branch is a real small counter window; Luar builds only its console fallback.\n\nDon't present WinForms as cross-platform. A future Linux GUI would need a different toolkit; your model can remain reusable either way.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nint count=0;Action click=()=>count++;click();Console.WriteLine(count);\n}\n}\n",
+              "output": "1\n",
+              "annotation": "Event-like behavior is testable without a window."
+            },
+            {
+              "code": "#if WINDOWS_FORMS\nusing System;\nusing System.Windows.Forms;\npublic class Program{[STAThread]public static void Main(){Application.EnableVisualStyles();var window=new Form{Text=\"Moon Counter\",Width=340,Height=180};var button=new Button{Text=\"One small step\",Dock=DockStyle.Fill};int count=0;button.Click+=(s,e)=>button.Text=\"Steps: \"+(++count);window.Controls.Add(button);Application.Run(window);}}\n#else\nusing System;\npublic class Program{public static void Main(){Console.WriteLine(\"WinForms is optional and Windows-only.\");}}\n#endif\n",
+              "output": "WinForms is optional and Windows-only.\n",
+              "annotation": "The actual Windows branch is intentionally inactive in Luar."
+            }
+          ],
+          "mistakes": "A Windows GUI cannot be validated by merely running a Linux console fallback.",
+          "project": "",
+          "exercise": {
+            "task": "Implement OnClicks(Action click,int count), invoking the callback count times for nonnegative counts, and doing nothing for negative counts or a null action.",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static void OnClicks(Action click,int count){}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static void OnClicks(Action click,int count){if(click==null)return;for(int i=0;i<count;i++)click();}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "tests": [
+              {
+                "assertions": "int n=0;Program.OnClicks(()=>n++,3);Expect(n==3);Program.OnClicks(()=>n++,-1);Expect(n==3);Program.OnClicks(null,2);",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Guard null.",
+              "Use a bounded loop.",
+              "Keep UI-specific code outside this helper."
+            ],
+            "why": "The callback contract is verified independently of Windows.",
+            "rules": []
+          }
+        },
+        {
+          "id": "task-model",
+          "title": "Moon Tasks · a protected organizer",
+          "minutes": 12,
+          "theory": "The organizer owns up to twenty tasks. Titles are trimmed, unique, single-line text up to eighty UTF-16 code units. A TaskItem protects Title and Done with private setters.\n\nExpose Entries as an enumerable read-only collection instead of a writable list. Add validates before mutation. Complete marks rather than toggles, and Remove checks one-based selections. The same model can serve console commands or an optional future GUI.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class TaskItem{public string Title{get;private set;}public bool Done{get;private set;}public TaskItem(string title){Title=title;}public void Complete(){Done=true;}}\npublic class Organizer{private List<TaskItem> rows=new List<TaskItem>();public int Count{get{return rows.Count;}}public IEnumerable<TaskItem> Entries{get{return rows.AsReadOnly();}}\npublic bool Add(string text){if(text==null)return false;string title=text.Trim();if(title.Length==0||title.Length>80||title.IndexOfAny(new[]{'\\r','\\n','\\t'})>=0||rows.Count>=20||rows.Any(t=>t.Title==title))return false;rows.Add(new TaskItem(title));return true;}\npublic bool Complete(int number){if(number<1||number>rows.Count)return false;rows[number-1].Complete();return true;}\npublic bool Remove(int number){if(number<1||number>rows.Count)return false;rows.RemoveAt(number-1);return true;}\n}\npublic class Program {\n\npublic static void Main(string[] args){\nConsole.WriteLine(new TaskItem(\"Read\").Title);\n}\n}\n",
+              "output": "Read\n",
+              "annotation": "A task owns a stable title."
+            },
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class TaskItem{public string Title{get;private set;}public bool Done{get;private set;}public TaskItem(string title){Title=title;}public void Complete(){Done=true;}}\npublic class Organizer{private List<TaskItem> rows=new List<TaskItem>();public int Count{get{return rows.Count;}}public IEnumerable<TaskItem> Entries{get{return rows.AsReadOnly();}}\npublic bool Add(string text){if(text==null)return false;string title=text.Trim();if(title.Length==0||title.Length>80||title.IndexOfAny(new[]{'\\r','\\n','\\t'})>=0||rows.Count>=20||rows.Any(t=>t.Title==title))return false;rows.Add(new TaskItem(title));return true;}\npublic bool Complete(int number){if(number<1||number>rows.Count)return false;rows[number-1].Complete();return true;}\npublic bool Remove(int number){if(number<1||number>rows.Count)return false;rows.RemoveAt(number-1);return true;}\n}\npublic class Program {\n\npublic static void Main(string[] args){\nvar book=new Organizer();book.Add(\"Read\");Console.WriteLine(book.Count);\n}\n}\n",
+              "output": "1\n",
+              "annotation": "The organizer controls accepted additions."
+            }
+          ],
+          "mistakes": "A read-only enumerable doesn't justify exposing mutable fields on each record.",
+          "project": "Moon Tasks · 1 / 3",
+          "exercise": {
+            "task": "Complete Organizer.Add, Complete, and Remove using the supplied fields/properties. Enforce trimmed unique titles, 1–80 code units, no internal CR/newline/tab, and at most twenty tasks. Return false on rejection; Complete and Remove use one-based numbers.",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class TaskItem{public string Title{get;private set;}public bool Done{get;private set;}public TaskItem(string title){Title=title;}public void Complete(){Done=true;}}\npublic class Organizer{private List<TaskItem> rows=new List<TaskItem>();public int Count{get{return rows.Count;}}public IEnumerable<TaskItem> Entries{get{return rows.AsReadOnly();}}\npublic bool Add(string text){return false;}public bool Complete(int number){return false;}public bool Remove(int number){return false;}}\npublic class Program {\n\npublic static void Main(string[] args){\n\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class TaskItem{public string Title{get;private set;}public bool Done{get;private set;}public TaskItem(string title){Title=title;}public void Complete(){Done=true;}}\npublic class Organizer{private List<TaskItem> rows=new List<TaskItem>();public int Count{get{return rows.Count;}}public IEnumerable<TaskItem> Entries{get{return rows.AsReadOnly();}}\npublic bool Add(string text){if(text==null)return false;string title=text.Trim();if(title.Length==0||title.Length>80||title.IndexOfAny(new[]{'\\r','\\n','\\t'})>=0||rows.Count>=20||rows.Any(t=>t.Title==title))return false;rows.Add(new TaskItem(title));return true;}\npublic bool Complete(int number){if(number<1||number>rows.Count)return false;rows[number-1].Complete();return true;}\npublic bool Remove(int number){if(number<1||number>rows.Count)return false;rows.RemoveAt(number-1);return true;}\n}\npublic class Program {\n\npublic static void Main(string[] args){\n\n}\n}\n",
+            "tests": [
+              {
+                "assertions": "var b=new Organizer();Expect(b.Add(\"  Read  \"));Expect(b.Entries.First().Title==\"Read\");Expect(!b.Add(\"Read\"));Expect(!b.Add(\"a\\nb\"));Expect(!b.Add(new string('x',81)));Expect(!b.Complete(0));Expect(b.Complete(1)&&b.Entries.First().Done);Expect(b.Remove(1)&&b.Count==0);for(int i=0;i<20;i++)Expect(b.Add(\"Task \"+i));Expect(!b.Add(\"Overflow\"));",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Normalize before checking duplicates.",
+              "Check the number before subtracting one.",
+              "Append only after every validation succeeds."
+            ],
+            "why": "The object owns its rules instead of relying on every UI caller to remember them.",
+            "rules": []
+          }
+        },
+        {
+          "id": "task-commands",
+          "title": "Moon Tasks · clear console actions",
+          "minutes": 12,
+          "theory": "Translate text into model operations. ADD takes the rest of the line as a title; DONE and REMOVE take a complete integer; LIST formats a stable snapshot in insertion order.\n\nThe command helper returns text, letting tests inspect it without redirecting the console. int.TryParse rejects junk and overflow before a selection reaches the model. LINQ helps display rows but shouldn't introduce hidden mutations.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nConsole.WriteLine(string.Join(\",\",new[]{\"Read\",\"Build\"}.Select((t,i)=>(i+1)+\". \"+t)));\n}\n}\n",
+              "output": "1. Read,2. Build\n",
+              "annotation": "Indexed Select supplies display numbers."
+            },
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nint n;Console.WriteLine(int.TryParse(\"1junk\",out n));\n}\n}\n",
+              "output": "False\n",
+              "annotation": "A complete number is required."
+            }
+          ],
+          "mistakes": "Don't use Contains to recognize commands: a title could contain the same word.",
+          "project": "Moon Tasks · 2 / 3",
+          "exercise": {
+            "task": "Implement Command(Organizer book,string line): ADD title, DONE n, REMOVE n, and LIST. Success messages are Added., Marked complete., Removed.; invalid add returns Could not add task.; invalid selection returns Invalid task number. LIST uses 1. [ ] TITLE or [x]; empty returns Your list is quiet. Otherwise Unknown command.",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class TaskItem{public string Title{get;private set;}public bool Done{get;private set;}public TaskItem(string title){Title=title;}public void Complete(){Done=true;}}\npublic class Organizer{private List<TaskItem> rows=new List<TaskItem>();public int Count{get{return rows.Count;}}public IEnumerable<TaskItem> Entries{get{return rows.AsReadOnly();}}\npublic bool Add(string text){if(text==null)return false;string title=text.Trim();if(title.Length==0||title.Length>80||title.IndexOfAny(new[]{'\\r','\\n','\\t'})>=0||rows.Count>=20||rows.Any(t=>t.Title==title))return false;rows.Add(new TaskItem(title));return true;}\npublic bool Complete(int number){if(number<1||number>rows.Count)return false;rows[number-1].Complete();return true;}\npublic bool Remove(int number){if(number<1||number>rows.Count)return false;rows.RemoveAt(number-1);return true;}\n}\npublic class Program {\npublic static string Command(Organizer book,string line){return \"Unknown command.\";}\npublic static void Main(string[] args){\n\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class TaskItem{public string Title{get;private set;}public bool Done{get;private set;}public TaskItem(string title){Title=title;}public void Complete(){Done=true;}}\npublic class Organizer{private List<TaskItem> rows=new List<TaskItem>();public int Count{get{return rows.Count;}}public IEnumerable<TaskItem> Entries{get{return rows.AsReadOnly();}}\npublic bool Add(string text){if(text==null)return false;string title=text.Trim();if(title.Length==0||title.Length>80||title.IndexOfAny(new[]{'\\r','\\n','\\t'})>=0||rows.Count>=20||rows.Any(t=>t.Title==title))return false;rows.Add(new TaskItem(title));return true;}\npublic bool Complete(int number){if(number<1||number>rows.Count)return false;rows[number-1].Complete();return true;}\npublic bool Remove(int number){if(number<1||number>rows.Count)return false;rows.RemoveAt(number-1);return true;}\n}\npublic class Program {\npublic static string Command(Organizer book,string line){\nif(line==\"LIST\"){if(book.Count==0)return \"Your list is quiet.\";return string.Join(\"\\n\",book.Entries.Select((t,i)=>$\"{i+1}. [{(t.Done?\"x\":\" \")}] {t.Title}\"));}\nif(line.StartsWith(\"ADD \",StringComparison.Ordinal))return book.Add(line.Substring(4))?\"Added.\":\"Could not add task.\";\nif(line.StartsWith(\"DONE \",StringComparison.Ordinal)||line.StartsWith(\"REMOVE \",StringComparison.Ordinal)){bool remove=line.StartsWith(\"REMOVE \",StringComparison.Ordinal);int n;if(!int.TryParse(line.Substring(remove?7:5),out n))return \"Invalid task number.\";return (remove?book.Remove(n):book.Complete(n))?(remove?\"Removed.\":\"Marked complete.\"):\"Invalid task number.\";}return \"Unknown command.\"; }\npublic static void Main(string[] args){\n\n}\n}\n",
+            "tests": [
+              {
+                "assertions": "var b=new Organizer();Expect(Program.Command(b,\"ADD Read\")==\"Added.\");Expect(Program.Command(b,\"DONE 0\")==\"Invalid task number.\");Expect(Program.Command(b,\"DONE 1junk\")==\"Invalid task number.\");Expect(Program.Command(b,\"DONE 1\")==\"Marked complete.\");Expect(Program.Command(b,\"LIST\")==\"1. [x] Read\");Expect(Program.Command(b,\"REMOVE 1\")==\"Removed.\");Expect(Program.Command(b,\"LIST\")==\"Your list is quiet.\");",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Use ordinal StartsWith for command prefixes.",
+              "Parse the full selection suffix before calling the model.",
+              "Join formatted lines with newline, not an extra final blank line."
+            ],
+            "why": "Text mistakes produce messages without corrupting the model.",
+            "rules": []
+          }
+        },
+        {
+          "id": "moon-tasks",
+          "title": "Moon Tasks · remember your work",
+          "minutes": 12,
+          "theory": "The complete app adds SAVE, LOAD, and QUIT. Its versioned UTF-8 file records a count and status-tab-title rows. Load validates every row into a staged Organizer and replaces the live model only on success.\n\nSave writes a distinct temporary neighbor and then replaces an existing target or moves a new file into place. Exceptions become false at this boundary, and failure doesn't delete the old save. This teaching format assumes one writer per path and isn't a backup guarantee.\n\nExport and create a local .NET console project, replacing its Program.cs with your source. dotnet run optionally accepts a save path after --. It uses only the framework, no NuGet packages. The supplied interface remains fully functional when you finish the persistence helpers.",
+          "examples": [
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nConsole.WriteLine(\"0\\tRead tonight\");\n}\n}\n",
+              "output": "0\tRead tonight\n",
+              "annotation": "A restricted single-line title fits the simple record format."
+            },
+            {
+              "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nusing(var input=new StringReader(\"MOON_TASKS_V1\\n1\\n0\\tRead\"))Console.WriteLine(input.ReadLine());\n}\n}\n",
+              "output": "MOON_TASKS_V1\n",
+              "annotation": "A version header makes future changes detectable."
+            }
+          ],
+          "mistakes": "Don't replace the live model on a failed or partial load. Don't delete the old target to force an overwrite.",
+          "project": "Moon Tasks · 3 / 3",
+          "exercise": {
+            "task": "Finish Save(Organizer,string) and Load(string,out Organizer). Save the MOON_TASKS_V1 header, count, then status-tab-title lines through a temporary neighbor before replacing/moving the target. Load checks exact count <=20, valid flags and model rules, returning false/null on failure. Preserve the supplied complete CLI; failed LOAD must leave it unchanged.",
+            "starter": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class TaskItem{public string Title{get;private set;}public bool Done{get;private set;}public TaskItem(string title){Title=title;}public void Complete(){Done=true;}}\npublic class Organizer{private List<TaskItem> rows=new List<TaskItem>();public int Count{get{return rows.Count;}}public IEnumerable<TaskItem> Entries{get{return rows.AsReadOnly();}}\npublic bool Add(string text){if(text==null)return false;string title=text.Trim();if(title.Length==0||title.Length>80||title.IndexOfAny(new[]{'\\r','\\n','\\t'})>=0||rows.Count>=20||rows.Any(t=>t.Title==title))return false;rows.Add(new TaskItem(title));return true;}\npublic bool Complete(int number){if(number<1||number>rows.Count)return false;rows[number-1].Complete();return true;}\npublic bool Remove(int number){if(number<1||number>rows.Count)return false;rows.RemoveAt(number-1);return true;}\n}\npublic class Program {\npublic static bool Save(Organizer book,string path){return false;}\npublic static bool Load(string path,out Organizer result){result=null;return false;}\npublic static string Command(Organizer book,string line){\nif(line==\"LIST\"){if(book.Count==0)return \"Your list is quiet.\";return string.Join(\"\\n\",book.Entries.Select((t,i)=>$\"{i+1}. [{(t.Done?\"x\":\" \")}] {t.Title}\"));}\nif(line.StartsWith(\"ADD \",StringComparison.Ordinal))return book.Add(line.Substring(4))?\"Added.\":\"Could not add task.\";\nif(line.StartsWith(\"DONE \",StringComparison.Ordinal)||line.StartsWith(\"REMOVE \",StringComparison.Ordinal)){bool remove=line.StartsWith(\"REMOVE \",StringComparison.Ordinal);int n;if(!int.TryParse(line.Substring(remove?7:5),out n))return \"Invalid task number.\";return (remove?book.Remove(n):book.Complete(n))?(remove?\"Removed.\":\"Marked complete.\"):\"Invalid task number.\";}return \"Unknown command.\"; }\npublic static void Main(string[] args){\nstring path=args.Length>0?args[0]:\"moon-tasks.txt\";var book=new Organizer();Console.WriteLine(\"Moon Tasks ready.\");string line;while((line=Console.ReadLine())!=null){if(line==\"QUIT\"){Console.WriteLine(\"Good night.\");break;}if(line.Length==0)continue;if(line.Length>256){Console.WriteLine(\"Command too long.\");continue;}if(line==\"SAVE\"){Console.WriteLine(Save(book,path)?\"Saved.\":\"Couldn't save yet.\");continue;}if(line==\"LOAD\"){Organizer restored;if(Load(path,out restored)){book=restored;Console.WriteLine(\"Loaded.\");}else Console.WriteLine(\"Couldn't load; your list is unchanged.\");continue;}Console.WriteLine(Command(book,line));}\n}\n}\n",
+            "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class TaskItem{public string Title{get;private set;}public bool Done{get;private set;}public TaskItem(string title){Title=title;}public void Complete(){Done=true;}}\npublic class Organizer{private List<TaskItem> rows=new List<TaskItem>();public int Count{get{return rows.Count;}}public IEnumerable<TaskItem> Entries{get{return rows.AsReadOnly();}}\npublic bool Add(string text){if(text==null)return false;string title=text.Trim();if(title.Length==0||title.Length>80||title.IndexOfAny(new[]{'\\r','\\n','\\t'})>=0||rows.Count>=20||rows.Any(t=>t.Title==title))return false;rows.Add(new TaskItem(title));return true;}\npublic bool Complete(int number){if(number<1||number>rows.Count)return false;rows[number-1].Complete();return true;}\npublic bool Remove(int number){if(number<1||number>rows.Count)return false;rows.RemoveAt(number-1);return true;}\n}\npublic class Program {\npublic static bool Save(Organizer book,string path){string temp=path+\".tmp\";try{var lines=new List<string>{\"MOON_TASKS_V1\",book.Count.ToString(System.Globalization.CultureInfo.InvariantCulture)};lines.AddRange(book.Entries.Select(t=>(t.Done?\"1\":\"0\")+\"\\t\"+t.Title));File.WriteAllLines(temp,lines,new System.Text.UTF8Encoding(false,true));if(File.Exists(path))File.Replace(temp,path,null);else File.Move(temp,path);return true;}catch(IOException){return false;}catch(UnauthorizedAccessException){return false;}finally{try{if(File.Exists(temp))File.Delete(temp);}catch(IOException){}catch(UnauthorizedAccessException){}}}\npublic static bool Load(string path,out Organizer result){result=null;try{string[] lines=File.ReadAllLines(path,new System.Text.UTF8Encoding(false,true));int count;if(lines.Length<2||lines[0]!=\"MOON_TASKS_V1\"||!int.TryParse(lines[1],out count)||count<0||count>20||lines.Length!=count+2)return false;var staged=new Organizer();for(int i=0;i<count;i++){string row=lines[i+2];if(row.Length<3||row[1]!='\\t'||(row[0]!='0'&&row[0]!='1')||!staged.Add(row.Substring(2)))return false;if(row[0]=='1')staged.Complete(i+1);}result=staged;return true;}catch(IOException){return false;}catch(UnauthorizedAccessException){return false;}catch(System.Text.DecoderFallbackException){return false;}}\npublic static string Command(Organizer book,string line){\nif(line==\"LIST\"){if(book.Count==0)return \"Your list is quiet.\";return string.Join(\"\\n\",book.Entries.Select((t,i)=>$\"{i+1}. [{(t.Done?\"x\":\" \")}] {t.Title}\"));}\nif(line.StartsWith(\"ADD \",StringComparison.Ordinal))return book.Add(line.Substring(4))?\"Added.\":\"Could not add task.\";\nif(line.StartsWith(\"DONE \",StringComparison.Ordinal)||line.StartsWith(\"REMOVE \",StringComparison.Ordinal)){bool remove=line.StartsWith(\"REMOVE \",StringComparison.Ordinal);int n;if(!int.TryParse(line.Substring(remove?7:5),out n))return \"Invalid task number.\";return (remove?book.Remove(n):book.Complete(n))?(remove?\"Removed.\":\"Marked complete.\"):\"Invalid task number.\";}return \"Unknown command.\"; }\npublic static void Main(string[] args){\nstring path=args.Length>0?args[0]:\"moon-tasks.txt\";var book=new Organizer();Console.WriteLine(\"Moon Tasks ready.\");string line;while((line=Console.ReadLine())!=null){if(line==\"QUIT\"){Console.WriteLine(\"Good night.\");break;}if(line.Length==0)continue;if(line.Length>256){Console.WriteLine(\"Command too long.\");continue;}if(line==\"SAVE\"){Console.WriteLine(Save(book,path)?\"Saved.\":\"Couldn't save yet.\");continue;}if(line==\"LOAD\"){Organizer restored;if(Load(path,out restored)){book=restored;Console.WriteLine(\"Loaded.\");}else Console.WriteLine(\"Couldn't load; your list is unchanged.\");continue;}Console.WriteLine(Command(book,line));}\n}\n}\n",
+            "tests": [
+              {
+                "assertions": "var b=new Organizer();Expect(b.Add(\"Read tonight\"));b.Complete(1);Expect(Program.Save(b,\"tasks.txt\"));Organizer restored;Expect(Program.Load(\"tasks.txt\",out restored)&&restored.Count==1&&restored.Entries.First().Done);Expect(b.Add(\"Build\"));Expect(Program.Save(b,\"tasks.txt\"));Expect(Program.Load(\"tasks.txt\",out restored)&&restored.Count==2);File.WriteAllText(\"bad.txt\",\"MOON_TASKS_V1\\n2\\n0\\tRead\\n\");Expect(!Program.Load(\"bad.txt\",out restored)&&restored==null);Expect(!Program.Save(b,\"missing-folder/tasks.txt\"));",
+                "stdout": ""
+              },
+              {
+                "stdin": "ADD Read tonight\nDONE 1\nSAVE\nADD Build\nLOAD\nLIST\nQUIT\n",
+                "stdout": "Moon Tasks ready.\nAdded.\nMarked complete.\nSaved.\nAdded.\nLoaded.\n1. [x] Read tonight\nGood night.\n"
+              }
+            ],
+            "hints": [
+              "Use a staged Organizer and its Add method to validate file records.",
+              "Write the temporary file completely before replacement; catch expected I/O failures.",
+              "Require exact header/count/flags and only publish the staged model after every row passes."
+            ],
+            "why": "The complete CLI combines OOP, LINQ, checked parsing, and recoverable persistence without an external library.",
+            "rules": []
+          }
+        }
+      ]
+    }
+  ]
+}

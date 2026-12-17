@@ -1,0 +1,18 @@
+{
+  "id":"tests","title":"Give your future self confidence","minutes":7,
+  "theory":"A test checks a small expectation. assert condition raises AssertionError when the condition isn't true. Add a message after a comma to explain the expected behavior.\n\nTest ordinary inputs and boundaries. A removal method should work for the first and last indexes, and do nothing for an index outside the list. Decide those rules explicitly instead of accidentally inheriting Python's negative indexing.\n\nTests don't prove every possible behavior, but they make your intended behavior repeatable. We'll use this model-method pattern behind the final GUI buttons.",
+  "examples":[
+    {"code":"def double(number):\n    return number * 2\n\nassert double(3) == 6\nassert double(0) == 0\nprint(\"Checks passed\")","output":"Checks passed\n","annotation":"Passing assertions are silent, so a final message can summarize a test run."},
+    {"code":"items = [\"Read\", \"Build\"]\nindex = 1\nif 0 <= index < len(items):\n    items.pop(index)\nprint(items)","output":"['Read']\n","annotation":"The boundary condition protects pop from invalid indexes."}
+  ],
+  "mistakes":"assert is for developer checks, not user input validation: Python can disable it with -O. Use if statements for rules that must always protect a running app.",
+  "exercise":{
+    "task":"Implement remove(self, index) on the provided Notebook. For an integer index from 0 to len(notes)-1, remove that item and return True. For a negative or too-large index return False without changing notes. Keep the existing add method.",
+    "starter":"class Notebook:\n    def __init__(self, title):\n        self.title = title\n        self.notes = []\n\n    def add(self, text):\n        text = text.strip()\n        if not text or text in self.notes:\n            return False\n        self.notes.append(text)\n        return True\n\n    def remove(self, index):\n        pass\n",
+    "solution":"class Notebook:\n    def __init__(self, title):\n        self.title = title\n        self.notes = []\n\n    def add(self, text):\n        text = text.strip()\n        if not text or text in self.notes:\n            return False\n        self.notes.append(text)\n        return True\n\n    def remove(self, index):\n        if 0 <= index < len(self.notes):\n            self.notes.pop(index)\n            return True\n        return False",
+    "rules":[{"type":"ast","node":"FunctionDef","name":"remove","description":"a remove method"},{"type":"ast","node":"Call","call":"pop","description":".pop()"}],
+    "tests":[{"assertions":"book = learner.Notebook('Moon')\nassert book.remove(0) is False\nbook.add('Read')\nbook.add('Build')\nassert book.remove(-1) is False\nassert book.remove(2) is False\nassert book.notes == ['Read', 'Build']\nassert book.remove(0) is True\nassert book.notes == ['Build']\nassert book.remove(0) is True\nassert book.notes == []","stdout":""}],
+    "hints":["Check both ends of the valid range before calling pop.","Use 0 <= index < len(self.notes), then remove by position.","Return True only after pop(index). Return False outside the valid-index branch."],
+    "why":"The model now has a clear removal contract, including empty and invalid cases. You have the data rules needed for safe GUI callbacks."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id":"lines","title":"Read the whole thought","minutes":8,
+  "theory":"scanf with %s stops at whitespace. fgets reads a line, including spaces, into a bounded buffer. fgets(buffer, sizeof buffer, stdin) leaves room for a terminating zero and returns NULL on end-of-input or a read failure.\n\nIf a newline fits, fgets stores it. A common cleanup is buffer[strcspn(buffer, \"\\n\")] = '\\0';. strcspn finds the first matching newline, or the end of the string.\n\nA line longer than the buffer doesn't all fit. The remaining bytes stay in the input stream. Later our command reader will detect and drain overlong lines rather than treating their fragments as new commands. Don't mix scanf and fgets casually: a leftover newline can become an unexpected empty line.",
+  "examples":[
+    {"code":"#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char line[] = \"Read under the moon\\n\";\n    line[strcspn(line, \"\\n\")] = '\\0';\n    puts(line);\n    return 0;\n}\n","output":"Read under the moon\n","annotation":"Newline trimming changes one byte inside a writable array."},
+    {"code":"#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char line[] = \"\\n\";\n    line[strcspn(line, \"\\n\")] = '\\0';\n    printf(\"Bytes: %zu\\n\", strlen(line));\n    return 0;\n}\n","output":"Bytes: 0\n","annotation":"A blank line becomes a valid empty string, not an invalid pointer."}
+  ],
+  "mistakes":"Use fgets' buffer bound, and check its result before using the buffer. Do not remove the last character blindly: input may end without a newline.",
+  "exercise":{
+    "task":"Read one line with fgets into a 64-byte buffer. Inputs fit within 63 bytes including any newline. Trim only its newline with strcspn. Print Note: followed by a space and the text. If input is empty (EOF), print No input.",
+    "starter":"#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char line[64] = {0};\n    /* Read and trim, or handle end-of-input. */\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char line[64] = {0};\n    if (fgets(line, sizeof line, stdin) == NULL) {\n        puts(\"No input.\");\n        return 0;\n    }\n    line[strcspn(line, \"\\n\")] = '\\0';\n    printf(\"Note: %s\\n\", line);\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"\\bfgets\\s*\\(","description":"bounded fgets()"},{"type":"regex","pattern":"\\bstrcspn\\s*\\(","description":"strcspn() newline trimming"}],
+    "tests":[{"stdin":"Read under the moon\n","stdout":"Note: Read under the moon\n"},{"stdin":"Last line","stdout":"Note: Last line\n"},{"stdin":"\n","stdout":"Note: \n"},{"stdin":"","stdout":"No input.\n"}],
+    "hints":["Check for NULL first; a failed read doesn't provide a usable line.","After a successful read, find the newline with strcspn(line, \"\\n\").","Replace that position with '\\0', then display the cleaned line using %s."],
+    "why":"Bounded line input preserves spaces. Trimming a discovered newline, instead of an assumed final byte, also handles input that ends without a newline."
+  }
+}

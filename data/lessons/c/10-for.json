@@ -1,0 +1,18 @@
+{
+  "id":"for-loops","title":"Repeat a known number of times","minutes":7,
+  "theory":"A for loop has three parts: initialization; condition; update. In for (int i = 0; i < 3; ++i), i starts at zero, the body runs while i is below three, and ++i increases it after each iteration.\n\nThe body belongs inside braces. A variable declared in the loop header belongs to that loop's scope. Put an accumulator outside the loop when you want it to survive afterward.\n\nUse small boundary cases to reason about your loop: zero iterations, one iteration, and several iterations.",
+  "examples":[
+    {"code":"#include <stdio.h>\nint main(void) {\n    for (int step = 1; step <= 3; ++step) printf(\"Step %d\\n\", step);\n    return 0;\n}\n","output":"Step 1\nStep 2\nStep 3\n","annotation":"The <= condition includes the final step."},
+    {"code":"#include <stdio.h>\nint main(void) {\n    int total = 0;\n    for (int n = 1; n <= 4; ++n) total += n;\n    printf(\"%d\\n\", total);\n    return 0;\n}\n","output":"10\n","annotation":"The total starts once, then grows with each iteration."}
+  ],
+  "mistakes":"Don't reset an accumulator inside the loop. A semicolon immediately after for (...) creates an empty loop body.",
+  "exercise":{
+    "task":"Read n from 0 to 100. Use a for loop to sum the integers from 1 through n, inclusive, and print the total once. For n = 0, print 0.",
+    "starter":"#include <stdio.h>\nint main(void) {\n    int n = 0, total = 0;\n    if (scanf(\"%d\", &n) != 1) return 0;\n    /* Accumulate, then display the result. */\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\nint main(void) {\n    int n = 0, total = 0;\n    if (scanf(\"%d\", &n) != 1) return 0;\n    for (int number = 1; number <= n; ++number) total += number;\n    printf(\"%d\\n\", total);\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"\\bfor\\s*\\(","description":"a for loop"}],
+    "tests":[{"stdin":"4\n","stdout":"10\n"},{"stdin":"1\n","stdout":"1\n"},{"stdin":"0\n","stdout":"0\n"},{"stdin":"100\n","stdout":"5050\n"}],
+    "hints":["Start the counter at 1 and include n in the condition.","Use number <= n and increase number with ++number.","Inside the loop add number to total. Print total after the loop finishes."],
+    "why":"The loop includes each intended number once. When n is zero, the initial condition is false and the initialized total remains zero."
+  }
+}

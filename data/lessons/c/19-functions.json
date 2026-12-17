@@ -1,0 +1,18 @@
+{
+  "id":"functions","title":"Give a small job a name","minutes":7,
+  "theory":"A function groups a job behind a name and a clear interface. Its declaration specifies a return type and parameter types. int double_value(int value) returns an integer based on one integer argument.\n\nreturn gives a result back and ends that call. Printing and returning are different: returning lets another part of your program decide how to use or display the result.\n\nParameters are local copies unless you deliberately pass access to other storage, such as a pointer. Define a function before main for now, so the compiler knows its interface when you call it.",
+  "examples":[
+    {"code":"#include <stdio.h>\nint double_value(int value) { return value * 2; }\nint main(void) {\n    printf(\"%d\\n\", double_value(4));\n    return 0;\n}\n","output":"8\n","annotation":"The returned value becomes an argument to printf."},
+    {"code":"#include <stdio.h>\nint clamp_zero(int value) {\n    if (value < 0) return 0;\n    return value;\n}\nint main(void) {\n    printf(\"%d %d\\n\", clamp_zero(-3), clamp_zero(7));\n    return 0;\n}\n","output":"0 7\n","annotation":"An early return handles an edge case before the normal path."}
+  ],
+  "mistakes":"A non-void function must return an appropriate value on every path you use. Printing the answer doesn't return it to the caller.",
+  "exercise":{
+    "task":"Implement int full_sessions(int minutes). Return minutes / 5 for non-negative minutes and 0 for negative minutes. Do not print inside the function. Luar calls it with several small values using a C assertion harness.",
+    "starter":"#include <stdio.h>\nint full_sessions(int minutes) {\n    /* Return a count without printing. */\n    return 0;\n}\nint main(void) {\n    printf(\"%d\\n\", full_sessions(23));\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\nint full_sessions(int minutes) {\n    if (minutes < 0) return 0;\n    return minutes / 5;\n}\nint main(void) {\n    printf(\"%d\\n\", full_sessions(23));\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"\\bint\\s+full_sessions\\s*\\(\\s*int\\s+minutes\\s*\\)\\s*\\{","description":"the full_sessions function definition"}],
+    "tests":[{"assertions":"assert(full_sessions(23) == 4);\nassert(full_sessions(5) == 1);\nassert(full_sessions(0) == 0);\nassert(full_sessions(-8) == 0);\nassert(full_sessions(99) == 19);","stdout":""}],
+    "hints":["Move the calculation into the function and return it rather than displaying it.","Check minutes < 0 before dividing.","Use if (minutes < 0) return 0; followed by return minutes / 5;."],
+    "why":"The function now has a reusable input/output contract. Tests call it directly without relying on the sample main's printed demonstration."
+  }
+}

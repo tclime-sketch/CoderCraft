@@ -1,0 +1,18 @@
+{
+  "id":"modules","title":"A boundary around a little module","minutes":8,
+  "theory":"A C module usually has a header for public declarations and a .c file for definitions. For example, study.h declares int full_sessions(int minutes);, study.c defines it, and main.c includes \"study.h\". Compile both source files: gcc -std=c17 main.c study.c -o planner.\n\nHeaders often use #ifndef, #define, and #endif guards to avoid repeated declarations. Don't put ordinary externally linked function definitions in a shared header.\n\nA static function at file scope is private to that translation unit. It can support a public function without exposing extra names. Luar's single editor checks a combined single-file representation of this boundary; you can split it into files after exporting.",
+  "examples":[
+    {"code":"#include <stdio.h>\n#define SESSION_MINUTES 5\nstatic int nonnegative(int value) { return value < 0 ? 0 : value; }\nint full_sessions(int minutes) { return nonnegative(minutes) / SESSION_MINUTES; }\nint main(void) {\n    printf(\"%d\\n\", full_sessions(17));\n    return 0;\n}\n","output":"3\n","annotation":"The private helper serves the public function; the macro supplies a shared constant."},
+    {"code":"#include <stdio.h>\n#ifndef STUDY_H\n#define STUDY_H\nint lesson_minutes(void);\n#endif\nint lesson_minutes(void) { return 5; }\nint main(void) {\n    printf(\"%d\\n\", lesson_minutes());\n    return 0;\n}\n","output":"5\n","annotation":"The guarded declaration illustrates a header, combined here with its implementation so the example remains runnable."}
+  ],
+  "mistakes":"Including a header doesn't compile a separate .c file automatically. If a function is declared but its source isn't linked, expect an undefined reference.",
+  "exercise":{
+    "task":"Build a single-file study module. Define macro SESSION_MINUTES as 5, a private static int nonnegative(int value) helper, and public int full_sessions(int minutes). The public function must call nonnegative and divide by SESSION_MINUTES. Retain the prototype and sample main.",
+    "starter":"#include <stdio.h>\n/* Add the macro and private helper here. */\nint full_sessions(int minutes);\nint full_sessions(int minutes) {\n    return 0;\n}\nint main(void) {\n    printf(\"%d\\n\", full_sessions(17));\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\n#define SESSION_MINUTES 5\nstatic int nonnegative(int value) {\n    if (value < 0) return 0;\n    return value;\n}\nint full_sessions(int minutes);\nint full_sessions(int minutes) {\n    return nonnegative(minutes) / SESSION_MINUTES;\n}\nint main(void) {\n    printf(\"%d\\n\", full_sessions(17));\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"#\\s*define\\s+SESSION_MINUTES\\s+5\\b","description":"the SESSION_MINUTES macro"},{"type":"regex","pattern":"\\bstatic\\s+int\\s+nonnegative\\s*\\(","description":"a private static helper"},{"type":"regex","pattern":"\\breturn\\s+nonnegative\\s*\\(\\s*minutes\\s*\\)\\s*/\\s*SESSION_MINUTES","description":"the public function delegating to its helper"}],
+    "tests":[{"assertions":"assert(full_sessions(17) == 3);\nassert(full_sessions(5) == 1);\nassert(full_sessions(-4) == 0);\nassert(full_sessions(0) == 0);\nassert(nonnegative(-3) == 0);\nassert(nonnegative(8) == 8);","stdout":""}],
+    "hints":["The public function should be small because the private helper owns the validation rule.","Define #define SESSION_MINUTES 5, then static int nonnegative(int value).","Return nonnegative(minutes) / SESSION_MINUTES from full_sessions."],
+    "why":"You've defined a clear public interface and kept its supporting operation private. The same arrangement can be split into a header and implementation without changing the caller."
+  }
+}

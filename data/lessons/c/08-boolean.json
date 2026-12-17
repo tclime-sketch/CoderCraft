@@ -1,0 +1,18 @@
+{
+  "id":"boolean","title":"Combine two small questions","minutes":6,
+  "theory":"C's logical operators are && for AND, || for OR, and ! for NOT. A comparison or logical operation produces 0 for false or 1 for true.\n\n&& and || short-circuit: the second side is evaluated only if needed. That lets you check a precondition before an operation that depends on it. For example, divisor != 0 && total / divisor > 2 won't divide by zero.\n\n#include <stdbool.h> provides bool, true, and false for clearer intent. Use && rather than the bitwise operator & when combining logical questions.",
+  "examples":[
+    {"code":"#include <stdio.h>\n#include <stdbool.h>\nint main(void) {\n    bool rested = true;\n    int minutes = 8;\n    printf(\"%d\\n\", minutes >= 5 && rested);\n    return 0;\n}\n","output":"1\n","annotation":"Both requirements hold, so the combined result is true."},
+    {"code":"#include <stdio.h>\nint main(void) {\n    int divisor = 0;\n    if (divisor != 0 && 10 / divisor > 2) puts(\"Enough\");\n    else puts(\"No division needed\");\n    return 0;\n}\n","output":"No division needed\n","annotation":"Short-circuit evaluation skips the unsafe division."}
+  ],
+  "mistakes":"&& and & are different operators. Write both comparisons explicitly: minutes >= 5 && minutes <= 30, not 5 <= minutes <= 30.",
+  "exercise":{
+    "task":"Read minutes and rested as two integers. Inputs use minutes from 0–1000 and rested as 0 or 1. Use && to print Let's learn only when minutes >= 5 and rested is nonzero. Otherwise print Take it gently.",
+    "starter":"#include <stdio.h>\nint main(void) {\n    int minutes = 0, rested = 0;\n    if (scanf(\"%d %d\", &minutes, &rested) != 2) return 0;\n    /* Require both conditions. */\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\nint main(void) {\n    int minutes = 0, rested = 0;\n    if (scanf(\"%d %d\", &minutes, &rested) != 2) return 0;\n    if (minutes >= 5 && rested) puts(\"Let's learn\");\n    else puts(\"Take it gently\");\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"&&","description":"the logical AND operator (&&)"}],
+    "tests":[{"stdin":"5 1\n","stdout":"Let's learn\n"},{"stdin":"30 0\n","stdout":"Take it gently\n"},{"stdin":"4 1\n","stdout":"Take it gently\n"}],
+    "hints":["Both conditions are requirements, rather than alternatives.","Use minutes >= 5 && rested inside the if parentheses.","Put the encouraging learning message in the true branch and the rest message in else."],
+    "why":"Logical AND requires enough time and a rested learner. Either condition failing selects the gentler option."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id":"conditions","title":"Choose one path","minutes":6,
+  "theory":"if runs a block when its condition is nonzero. else handles the other case; else if tests another condition. Conditions go inside parentheses, and braces make the block boundaries explicit.\n\nComparison operators include ==, !=, <, >, <=, and >=. Check larger thresholds first when several ranges overlap.\n\nIn C, assignment with = is also an expression, so accidentally using it in a condition can compile but change your program's behavior. Treat compiler warnings as useful early feedback.",
+  "examples":[
+    {"code":"#include <stdio.h>\nint main(void) {\n    int minutes = 10;\n    if (minutes >= 5) {\n        puts(\"A little learning\");\n    } else {\n        puts(\"A little rest\");\n    }\n    return 0;\n}\n","output":"A little learning\n","annotation":"The condition selects exactly one of the two branches."},
+    {"code":"#include <stdio.h>\nint main(void) {\n    int score = 7;\n    if (score >= 9) {\n        puts(\"Full moon\");\n    } else if (score >= 5) {\n        puts(\"Growing moon\");\n    } else {\n        puts(\"New moon\");\n    }\n    return 0;\n}\n","output":"Growing moon\n","annotation":"Once a branch matches, later alternatives are skipped."}
+  ],
+  "mistakes":"Use == to compare, not =. Don't put a stray semicolon immediately after if (...): that makes the controlled statement empty.",
+  "exercise":{
+    "task":"Read an integer minutes (0–1000). If it is at least 15 print Full lesson. Otherwise, if at least 5 print Quick review. Otherwise print Rest tonight. Produce one line only.",
+    "starter":"#include <stdio.h>\nint main(void) {\n    int minutes = 0;\n    if (scanf(\"%d\", &minutes) != 1) return 0;\n    /* Choose one message. */\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\nint main(void) {\n    int minutes = 0;\n    if (scanf(\"%d\", &minutes) != 1) return 0;\n    if (minutes >= 15) {\n        puts(\"Full lesson\");\n    } else if (minutes >= 5) {\n        puts(\"Quick review\");\n    } else {\n        puts(\"Rest tonight\");\n    }\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"\\belse\\s+if\\s*\\(","description":"an else if branch"}],
+    "tests":[{"stdin":"15\n","stdout":"Full lesson\n"},{"stdin":"5\n","stdout":"Quick review\n"},{"stdin":"4\n","stdout":"Rest tonight\n"},{"stdin":"0\n","stdout":"Rest tonight\n"}],
+    "hints":["Start with the largest threshold so it doesn't match a smaller range first.","Use if (minutes >= 15), then else if (minutes >= 5), then else.","Put one puts statement inside each braced branch."],
+    "why":"The ordered if/else chain partitions the input into non-overlapping outcomes, including the exact five- and fifteen-minute boundaries."
+  }
+}

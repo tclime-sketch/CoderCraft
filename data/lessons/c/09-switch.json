@@ -1,0 +1,18 @@
+{
+  "id":"switch","title":"A small menu of choices","minutes":6,
+  "theory":"switch selects a case based on an integer or character value. Each case label names a constant. default handles values without a matching case.\n\nA case doesn't automatically end when another label is reached. Use break to leave the switch; otherwise execution falls through into the next case's statements. Intentional fallthrough can be useful, but make it explicit when you need it.\n\nA switch is a good fit for a small numeric menu. Strings aren't directly comparable with switch; later we'll compare command text using strcmp.",
+  "examples":[
+    {"code":"#include <stdio.h>\nint main(void) {\n    int choice = 2;\n    switch (choice) {\n        case 1: puts(\"Read\"); break;\n        case 2: puts(\"Practice\"); break;\n        default: puts(\"Rest\"); break;\n    }\n    return 0;\n}\n","output":"Practice\n","annotation":"The matching case runs and break leaves the switch."},
+    {"code":"#include <stdio.h>\nint main(void) {\n    char choice = 'x';\n    switch (choice) {\n        case 'q': puts(\"Good night\"); break;\n        default: puts(\"Try another choice\"); break;\n    }\n    return 0;\n}\n","output":"Try another choice\n","annotation":"A default branch gives unfamiliar values a predictable outcome."}
+  ],
+  "mistakes":"Without break, one choice may print several messages. Each case value must be a compile-time integer constant, not an arbitrary string.",
+  "exercise":{
+    "task":"Read a numeric menu choice. Use switch: 1 prints Read, 2 prints Practice, 3 prints Build, and any other small integer prints Unknown choice. Avoid fallthrough.",
+    "starter":"#include <stdio.h>\nint main(void) {\n    int choice = 0;\n    if (scanf(\"%d\", &choice) != 1) return 0;\n    /* Add a switch with a default branch. */\n    return 0;\n}\n",
+    "solution":"#include <stdio.h>\nint main(void) {\n    int choice = 0;\n    if (scanf(\"%d\", &choice) != 1) return 0;\n    switch (choice) {\n        case 1: puts(\"Read\"); break;\n        case 2: puts(\"Practice\"); break;\n        case 3: puts(\"Build\"); break;\n        default: puts(\"Unknown choice\"); break;\n    }\n    return 0;\n}\n",
+    "rules":[{"type":"regex","pattern":"\\bswitch\\s*\\(","description":"a switch statement"},{"type":"regex","pattern":"\\bdefault\\s*:","description":"a default case"}],
+    "tests":[{"stdin":"1\n","stdout":"Read\n"},{"stdin":"2\n","stdout":"Practice\n"},{"stdin":"3\n","stdout":"Build\n"},{"stdin":"9\n","stdout":"Unknown choice\n"}],
+    "hints":["Give each accepted integer its own case label.","Add a break after each puts call.","Use default: for the unknown-choice message so unsupported values still get feedback."],
+    "why":"The switch makes the menu's mapping explicit. Breaks ensure exactly one action is displayed for each choice."
+  }
+}

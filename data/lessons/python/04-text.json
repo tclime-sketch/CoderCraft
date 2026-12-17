@@ -1,0 +1,18 @@
+{
+  "id":"text","title":"Make text your own","minutes":5,
+  "theory":"A string is Python's name for a text value. You can join strings with +, or insert values into an f-string.\n\nAn f-string starts with f just before the opening quote. Inside it, {name} inserts the value of a variable or expression. This is especially helpful when combining words and numbers.\n\nStrings have useful methods: .strip() removes whitespace from their edges, .upper() creates an uppercase version, and .lower() creates a lowercase version. Methods use parentheses. They return a new string instead of changing the original.",
+  "examples":[
+    {"code":"name = \"Luna\"\nprint(f\"Hello, {name}!\")","output":"Hello, Luna!\n","annotation":"The f prefix enables interpolation inside the braces."},
+    {"code":"message = \"  moonlight  \"\nprint(message.strip())\nprint(message.strip().upper())","output":"moonlight\nMOONLIGHT\n","annotation":"Methods can be chained: remove edge spaces, then create uppercase text."}
+  ],
+  "mistakes":"Without the f prefix, braces appear literally. Calling a method needs parentheses: name.upper() gets transformed text; name.upper alone refers to the method.",
+  "exercise":{
+    "task":"Use the provided name and lessons variables. Clean name with .strip(), store it back in name, and use one f-string to print Luna completed 3 lessons.",
+    "starter":"name = \"  Luna  \"\nlessons = 3\n# Clean the name and build a friendly message.\n",
+    "solution":"name = \"  Luna  \"\nlessons = 3\nname = name.strip()\nprint(f\"{name} completed {lessons} lessons.\")",
+    "rules":[{"type":"ast","node":"JoinedStr","description":"an f-string"},{"type":"ast","node":"Call","call":"strip","description":"a .strip() call"}],
+    "tests":[{"assertions":"assert learner.name == 'Luna'","stdout":"Luna completed 3 lessons.\n"}],
+    "hints":["First remove spaces at the edges of name. Then create a sentence that inserts both variables.","Use name = name.strip(). Start your quoted message with f and put variable names inside braces.","Your print call can start print(f\"{name} completed {lessons} ...\"). Finish with the word lessons and a period."],
+    "why":"strip() returns the cleaned name. The f-string inserts the name and converts the lesson count into text within one readable sentence."
+  }
+}
