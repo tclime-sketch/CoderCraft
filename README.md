@@ -1,14 +1,17 @@
 # Codercraft
 
-<img src="assets/codercraft.svg" alt="Codercraft" align="right" width="128">
+<img src="assets/codercraft.svg" alt="Codercraft — ArtCraft-style tortoise icon" align="right" width="128">
 
 **A little code. A little closer.** A local-first Python/PySide6 learning desktop,
 with DarkShadowShell-style rose glass, moonlit learning trails, and vector progress.
 
 ## This delivery
 
-Version **0.5.0, All Seven** includes the rose-glass desktop, constellation
-endgame, all seven execution/validation adapters, and seven complete courses:
+Version **0.5.0, All Seven** is the Codercraft edition (formerly Luar): the same
+engine, all seven courses, and saved progress are preserved, with a new name and
+an original ArtCraft-style tortoise app icon. This release includes the
+rose-glass desktop, constellation endgame, all seven execution/validation
+adapters, and seven complete courses:
 
 - **Python:** 36 lessons across six levels, ending in the six-checkpoint Tkinter
   application **Moon Notes**.
@@ -474,7 +477,10 @@ when ready to publish. A local build does not publish anything.
 DarkShadowShell's actual QML (`Card.qml`, `WPal.qml`, `Rail.qml`, `Theme.qml`, and
 `HomePage.qml`) informed the 26px rounded glass panels, subtle top-edge shine,
 pill navigation, tonal groups, type hierarchy, and emphasized short motion.
-Codercraft's QWidget implementation and moon art are original. The supplied screenshot's
+Codercraft's QWidget implementation and moon art are original. The app icon is an
+original engraved tortoise on a rose tile, styled after the ArtCraft Craft Apps
+icon lineup (<https://getartcraft.com/apps>): a flat rounded-square color field
+with a black-and-white copperplate-style animal engraving. The supplied screenshot's
 rose accent now dominates tinted charcoal glass and luminous moon-white panels,
 with saturated blue-purple shadows retaining Codercraft's night identity. DarkShadowShell
 derives its colors from wallpaper, so there is no single universal exact palette.
