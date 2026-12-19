@@ -19,6 +19,10 @@ def verify(package):
 import sys
 sys.path.insert(0, sys.argv[1])
 import tkinter
+preview = tkinter.Tk()
+preview.withdraw()
+preview.update_idletasks()
+preview.destroy()
 from pathlib import Path
 from core.lesson_loader import discover
 from core.checker import check, run_example
