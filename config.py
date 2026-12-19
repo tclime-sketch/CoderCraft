@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 
 APP_NAME = "Codercraft"
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 ROOT = Path(__file__).resolve().parent
 LESSONS = ROOT / "data" / "lessons"
 ASSETS = ROOT / "assets"
@@ -41,8 +41,23 @@ SYNTAX = {
 
 
 def data_dir() -> Path:
-    base = Path(os.environ.get("XDG_DATA_HOME", str(Path.home() / ".local/share")))
+    default = (Path(os.environ.get("LOCALAPPDATA", str(Path.home() / "AppData/Local")))
+               if os.name == "nt" else Path.home() / ".local/share")
+    base = Path(os.environ.get("XDG_DATA_HOME", str(default)))
     # XDG specifies absolute paths; ignore an invalid relative override.
     if not base.is_absolute():
-        base = Path.home() / ".local/share"
-    return base / APP_NAME
+        base = default
+    directory = base / APP_NAME
+    # Compatibility only: move the complete previous data directory, including
+    # SQLite journals and custom courses. Never merge or overwrite newer data.
+    candidates = [base / "Luar"]
+    if os.name == "nt" and "XDG_DATA_HOME" not in os.environ:
+        # Older source versions used Unix-style paths even on Windows.
+        candidates.extend((Path.home() / ".local/share/Codercraft",
+                           Path.home() / ".local/share/Luar"))
+    for legacy in candidates:
+        if legacy.is_dir() and not directory.exists():
+            directory.parent.mkdir(parents=True, exist_ok=True)
+            legacy.rename(directory)
+            break
+    return directory

@@ -5,7 +5,7 @@ import sys
 
 def python_command() -> str:
     # The AppImage uses an actual relocatable interpreter, not a frozen executable.
-    return os.environ.get("LUAR_PYTHON", sys.executable)
+    return os.environ.get("CODERCRAFT_PYTHON", sys.executable)
 
 
 def compiler(language: str) -> str | None:

@@ -9,10 +9,11 @@
     <p>All seven curricula are included: Python, C, C++, C#, Rust, HTML, and CSS. Build GUI and terminal projects, persistent organizers, and exportable offline websites across 193 lessons.</p>
     <p>Rose glass navigation, guided learning trails, and a seven-course constellation endgame with Mastery replays and offline weekly challenges.</p>
   </description>
-  <launchable type="desktop-id">luar.desktop</launchable>
+  <launchable type="desktop-id">codercraft.desktop</launchable>
   <provides><binary>AppRun</binary></provides>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.6.0" date="2026-12-19"/>
     <release version="0.5.0" date="2026-12-19"/>
     <release version="0.3.0" date="2026-12-17"/>
     <release version="0.2.0" date="2026-12-16"/>

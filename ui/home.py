@@ -6,6 +6,7 @@ from core.learning_path import resume_target
 from ui.theme import label, eyebrow, button, column, scroll_page
 from ui.widgets.card import Card
 from ui.widgets.moon import Moon
+from ui.widgets.language_logo import language_logo
 from ui.widgets.constellation import Constellation, RankCard
 
 
@@ -78,11 +79,7 @@ class Home(QWidget):
         if course.installed:
             card.clicked.connect(lambda: self.controller.select_course(course.id))
         top = QHBoxLayout()
-        badge = label(course.symbol, 18, ACCENT, 500)
-        badge.setStyleSheet(f"color: {ACCENT}; background: {SURFACE_HIGH}; border-radius: 14px;")
-        badge.setFixedSize(46, 42)
-        badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        top.addWidget(badge)
+        top.addWidget(language_logo(course))
         top.addStretch()
         total = len(course.lessons)
         done = len(self.controller.store.completed(course.id) & {l.id for l in course.lessons})

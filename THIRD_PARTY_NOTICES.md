@@ -4,7 +4,7 @@
 
 DarkShadowShell, https://github.com/shadowww-dev/DarkShadowShell (MIT).
 Source inspected at commit `b202838e85e805d6a591d3638de098ec00fb4d9b`.
-Luar reimplements the visual concepts in original Python widgets, rather than
+Codercraft reimplements the visual concepts in original Python widgets, rather than
 embedding the shell's QML or depending on Quickshell.
 
 ## Fonts
@@ -29,7 +29,7 @@ https://github.com/google/fonts/tree/main/ofl/googlesanscode.
   https://code.qt.io/cgit/pyside/pyside-setup.git/ and
   https://code.qt.io/cgit/qt/qtbase.git/
   The AppImage can be extracted with `--appimage-extract` for library inspection
-  and replacement. Luar does not restrict debugging or replacement of LGPL
+  and replacement. Codercraft does not restrict debugging or replacement of LGPL
   components.
   Full LGPLv3, LGPLv2.1, GPLv3, and Qt exception texts are also included under
   `assets/licenses/`. Exact corresponding upstream source releases:
@@ -44,3 +44,10 @@ https://github.com/google/fonts/tree/main/ofl/googlesanscode.
 
 The build environment also installs pytest and dependencies to run the test
 suite. Their package metadata and licenses remain in this initial AppImage.
+
+## Language logos
+
+The bundled language logos in `assets/languages/` come from Devicon v2.17.0
+(https://github.com/devicons/devicon), distributed under the MIT license.
+The complete license is included in `assets/languages/LICENSE`. Language names
+and logos belong to their respective owners; no endorsement is implied.

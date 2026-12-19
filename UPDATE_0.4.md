@@ -1,4 +1,4 @@
-# Luar 0.4.0 — All Seven
+# Codercraft 0.4.0 — All Seven
 
 All seven bundled curricula are installed and usable offline:
 
@@ -43,7 +43,7 @@ solution, and local checks. Python/C lesson IDs and content remain unchanged.
 
 ## Installation and compatibility
 
-Use `Luar-0.4.0-x86_64.AppImage` or the complete source ZIP. The separate
+Use `Codercraft-0.4.0-x86_64.AppImage` or the complete source ZIP. The separate
 `seven-course-curricula.zip` is a full-file content review/backup, **not an
 independently runnable update for the older engine**. Inline catalogs, new
 assertion harnesses, and bundled web exports require the 0.4 engine.
@@ -52,7 +52,7 @@ The 0.3 four-part visual-update ZIPs remain historical artifacts.
 No new Python dependencies. The AppImage bundles Python/Qt/Tkinter. Native
 exercise execution still needs optional host `gcc`, `g++`, `rustc`, or a .NET
 SDK 6+ with local framework packs (alternatively compatible Mono). Missing
-tools show setup guidance; Luar never fetches packages. HTML/CSS need no compiler.
+tools show setup guidance; Codercraft never fetches packages. HTML/CSS need no compiler.
 
 Progress remains in the same SQLite database. Installation does not mark new
 lessons complete, grant XP, or change ordinary drafts/hints. The existing additive

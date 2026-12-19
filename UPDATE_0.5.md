@@ -1,10 +1,10 @@
 # Codercraft 0.5.0 — All Seven
 
-Codercraft 0.5.0 is the first release under the Codercraft name (formerly Luar).
+Codercraft 0.5.0 introduces the Codercraft name and tortoise identity.
 
 ## New in 0.5.0
 
-- Rebranded from Luar to Codercraft across the application, packaging, and docs.
+- Consistent Codercraft branding across the application, packaging, and docs.
 - New original app icon: an ArtCraft-style engraved tortoise on a rose tile
   (inspired by the Craft Apps icon lineup at https://getartcraft.com/apps).
 - Version bumped to 0.5.0. All seven courses, 193 lessons, saved progress,

@@ -28,7 +28,7 @@ def test_model_capacity_and_strict_parsing_in_final_program():
     # Independent assertions protect against accidentally weakening later scaffolds.
     runner = CRunner()
     import tempfile
-    with tempfile.TemporaryDirectory(prefix="luar-c-test-") as directory:
+    with tempfile.TemporaryDirectory(prefix="codercraft-c-test-") as directory:
         result = runner.run(source, Path(directory), assertions=r"""
 TaskList list = {0};
 for (int i = 0; i < TASK_CAPACITY; ++i) {
@@ -111,7 +111,7 @@ def test_solutions_with_memory_and_undefined_behavior_sanitizers(lesson, monkeyp
 
 def test_optional_gtk_examples_only_build_standard_c_fallback():
     lesson = next(lesson for lesson in C.lessons if lesson.id == "optional-gtk")
-    assert "-DLUAR_USE_GTK" in lesson.theory
+    assert "-DCODERCRAFT_USE_GTK" in lesson.theory
     assert "pkg-config" in lesson.theory
     result = run_example("c", lesson.examples[1]["code"])
     assert result.status == "example" and result.stdout == lesson.examples[1]["output"]

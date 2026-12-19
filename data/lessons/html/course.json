@@ -16,7 +16,7 @@
           "id": "document",
           "title": "Give a page its document structure",
           "minutes": 7,
-          "theory": "HTML describes meaning and structure, not a series of drawing commands. A browser reads elements and attributes to build a document tree. Most elements have opening and closing tags; void elements such as meta and img don't contain children.\n\n<!doctype html> selects standards mode. html carries the document language, head contains metadata, and body holds visible content. A title names the browser tab; it is different from the visible h1. Luar parses structure locally and never runs scripts or fetches assets. Export .html to view it in your own browser.",
+          "theory": "HTML describes meaning and structure, not a series of drawing commands. A browser reads elements and attributes to build a document tree. Most elements have opening and closing tags; void elements such as meta and img don't contain children.\n\n<!doctype html> selects standards mode. html carries the document language, head contains metadata, and body holds visible content. A title names the browser tab; it is different from the visible h1. Codercraft parses structure locally and never runs scripts or fetches assets. Export .html to view it in your own browser.",
           "examples": [
             {
               "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Hello</title>\n\n</head>\n<body>\n<h1>Hello, moon!</h1>\n</body>\n</html>\n",
@@ -1561,7 +1561,7 @@
           "id": "media",
           "title": "Media needs an alternative too",
           "minutes": 7,
-          "theory": "video can provide native controls, a poster image, and source alternatives. Captions are supplied with track, usually in WebVTT format. Audio needs a transcript, and essential visual information may need description.\n\nAvoid autoplay and surprise sound. Referencing media in HTML doesn't make it exist: export the local assets and caption files yourself. Luar doesn't play media or contact a remote server; its checks only inspect structure.",
+          "theory": "video can provide native controls, a poster image, and source alternatives. Captions are supplied with track, usually in WebVTT format. Audio needs a transcript, and essential visual information may need description.\n\nAvoid autoplay and surprise sound. Referencing media in HTML doesn't make it exist: export the local assets and caption files yourself. Codercraft doesn't play media or contact a remote server; its checks only inspect structure.",
           "examples": [
             {
               "code": "<video controls width=\"320\"><source src=\"tour.mp4\" type=\"video/mp4\"><track kind=\"captions\" src=\"captions.vtt\" srclang=\"en\" label=\"English\"><p>Read the transcript instead.</p></video>",

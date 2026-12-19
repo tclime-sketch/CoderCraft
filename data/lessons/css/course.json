@@ -16,7 +16,7 @@
           "id": "rules",
           "title": "A selector and a declaration",
           "minutes": 7,
-          "theory": "CSS styles a structured document. A rule has a selector and a brace-enclosed declaration block; each declaration is a property:value pair. Semicolons separate declarations.\n\nLink a local styles.css from HTML with rel=stylesheet. Luar parses CSS locally but doesn't claim to be a full browser renderer. Export your stylesheet and companion page to inspect real layout. Unsupported or misspelled properties can be ignored by browsers, so parser success alone isn't proof of a useful style.",
+          "theory": "CSS styles a structured document. A rule has a selector and a brace-enclosed declaration block; each declaration is a property:value pair. Semicolons separate declarations.\n\nLink a local styles.css from HTML with rel=stylesheet. Codercraft parses CSS locally but doesn't claim to be a full browser renderer. Export your stylesheet and companion page to inspect real layout. Unsupported or misspelled properties can be ignored by browsers, so parser success alone isn't proof of a useful style.",
           "examples": [
             {
               "code": "p { color: #ffb4cc; }",

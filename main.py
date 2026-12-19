@@ -19,7 +19,7 @@ def main():
     args = parser.parse_args()
     app = QApplication(sys.argv[:1])
     app.setApplicationName("Codercraft")
-    app.setDesktopFileName("luar")
+    app.setDesktopFileName("codercraft")
     app.setOrganizationName("Codercraft")
     install_theme(app)
     try:

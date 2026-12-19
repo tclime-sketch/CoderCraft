@@ -45,7 +45,7 @@ def check(language: str, lesson: Lesson, source: str, cancel: threading.Event | 
         return CheckResult("structure", tr("structure"),
                            guidance=[tr("rule_missing", description=description) for description in failures])
     outputs = []
-    with tempfile.TemporaryDirectory(prefix="luar-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="codercraft-") as temporary:
         for index, test in enumerate(lesson.exercise["tests"]):
             if cancel and cancel.is_set():
                 return CheckResult("cancelled", tr("cancelled"))
@@ -78,7 +78,7 @@ def run_example(language: str, source: str, cancel=None) -> CheckResult:
         if failures:
             return CheckResult("structure", tr("structure"), guidance=failures)
         return CheckResult("example", tr("markup_output"), guidance=[tr("markup_example_note")])
-    with tempfile.TemporaryDirectory(prefix="luar-example-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="codercraft-example-") as temporary:
         result = runner_for(language).run(source, Path(temporary), cancel=cancel)
         if result.status != "ok":
             return run_failure(result, language)

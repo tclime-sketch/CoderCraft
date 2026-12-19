@@ -7,9 +7,9 @@ with DarkShadowShell-style rose glass, moonlit learning trails, and vector progr
 
 ## This delivery
 
-Version **0.5.0, All Seven** is the Codercraft edition (formerly Luar): the same
-engine, all seven courses, and saved progress are preserved, with a new name and
-an original ArtCraft-style tortoise app icon. This release includes the
+Version **0.6.0, Windows & clearer learning** adds a Windows x64 portable edition,
+offline language logos, clearer lesson guidance, and a refined tortoise icon. The same
+engine, all seven courses, and saved progress are preserved. This release includes the
 rose-glass desktop, constellation endgame, all seven execution/validation
 adapters, and seven complete courses:
 
@@ -36,20 +36,53 @@ Programming examples run locally; HTML/CSS examples are parsed, not executed.
 
 All seven Home cards now open installed curricula. Additional packs can be added
 without changing the engine or losing progress. Existing Python/C course and
-lesson IDs remain unchanged, as does the progress location.
+lesson IDs remain unchanged. The previous data directory is automatically moved
+to `Codercraft` on first launch, preserving progress and custom course packs.
+If both old and new directories exist, the new directory is used without merging
+or overwriting either one.
 The v1 → v2 database migration is additive, preserves every ordinary lesson row,
 and creates `progress-v1-backup.sqlite3` before migrating an existing v1 database.
 No course completion, XP, ordinary draft, or hint counter is reset.
-See `UPDATE_0.4.md` for this release; `UPDATE_0.3.md` documents the historical
+See `UPDATE_0.6.md` for this release; `UPDATE_0.3.md` documents the historical
 four-part visual update.
 
-## Run the AppImage
+## Downloads
 
-The artifact is `dist/Codercraft-0.5.0-x86_64.AppImage`.
+[Latest release](https://github.com/tclime-sketch/CoderCraft/releases/latest)
+contains the Linux AppImage, Windows portable ZIP, source, course backup,
+and SHA-256 files.
+
+### Windows 10/11 x64
+
+1. Download `Codercraft-0.6.0-windows-x86_64.zip` from the release.
+2. Extract **all** files to a writable folder.
+3. Open `Codercraft.exe` inside the extracted folder.
+
+Keep the executable beside its `runtime` and `app` folders. Python, Qt, Tcl/Tk,
+language logos, fonts, and all seven courses are included; Python/pip are not
+required on the target machine. Progress is stored separately under
+`%LOCALAPPDATA%\Codercraft`. No administrator access is required.
+
+The launcher uses .NET Framework 4, included in Windows 10/11. If MSVC runtime
+DLLs are missing, install the official
+[Visual C++ x64 Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe).
+The app is **unsigned**: SmartScreen may warn about an unrecognized publisher.
+Only use downloads you trust and verify the checksum rather than assuming
+the warning means the build is signed or independently audited.
+
+```powershell
+Get-FileHash .\Codercraft-0.6.0-windows-x86_64.zip -Algorithm SHA256
+```
+
+Compare the result with the adjacent `.zip.sha256` file.
+
+### Linux AppImage
+
+The artifact is `dist/Codercraft-0.6.0-x86_64.AppImage`.
 
 ```bash
-chmod +x dist/Codercraft-0.5.0-x86_64.AppImage
-./dist/Codercraft-0.5.0-x86_64.AppImage
+chmod +x dist/Codercraft-0.6.0-x86_64.AppImage
+./dist/Codercraft-0.6.0-x86_64.AppImage
 ```
 
 Or make the downloaded file executable in your file manager, then double-click.
@@ -58,13 +91,13 @@ The SHA-256 checksum is next to the artifact:
 
 ```bash
 cd dist
-sha256sum -c Codercraft-0.5.0-x86_64.AppImage.sha256
+sha256sum -c Codercraft-0.6.0-x86_64.AppImage.sha256
 ```
 
 On systems without usable FUSE, use the built-in extraction fallback:
 
 ```bash
-APPIMAGE_EXTRACT_AND_RUN=1 ./dist/Codercraft-0.5.0-x86_64.AppImage
+APPIMAGE_EXTRACT_AND_RUN=1 ./dist/Codercraft-0.6.0-x86_64.AppImage
 ```
 
 Target: **x86_64 Linux, glibc 2.34+**, with a working graphical desktop and the
@@ -85,7 +118,8 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-On Windows activate `.venv\Scripts\activate` instead. For Python GUI previews,
+On Windows activate `.venv\Scripts\activate` instead (PowerShell:
+`.\.venv\Scripts\Activate.ps1`). For Python GUI previews,
 your source interpreter must include Tkinter (often `python3-tk` on Debian/Ubuntu).
 The AppImage already includes Tcl/Tk.
 
@@ -160,13 +194,19 @@ installation/compilation instructions. Inside Codercraft, its standard-C fallbac
 without GTK. Enable and link the GTK branch only when building it separately:
 
 ```bash
-gcc -std=c17 -DLUAR_USE_GTK gtk_preview.c $(pkg-config --cflags --libs gtk4) -o gtk_preview
+gcc -std=c17 -DCODERCRAFT_USE_GTK gtk_preview.c $(pkg-config --cflags --libs gtk4) -o gtk_preview
 ./gtk_preview
 ```
 
 No GTK installation is required to finish Moon Tasks or use Codercraft.
 
 ## Learning
+
+Course cards and course headers show bundled language logos, available offline.
+Lessons follow **Understand → Explore → Try**: preview the task, predict each
+example's behavior, run it, and compare before editing your own starter.
+Practice shows sample input beside expected output, and explains when functions
+are tested directly rather than just comparing printed text.
 
 1. Use **Continue where you left off** for one-click exercise resume, or select a course.
 2. Follow its winding trail, open a level, then select a step: at most three clicks
@@ -247,15 +287,16 @@ ordinary completion records.
 
 ## Local data and safety
 
-Progress is transactional SQLite under `$XDG_DATA_HOME/Luar`, normally
-`~/.local/share/Luar/progress.sqlite3`. This includes drafts, hints, per-course
+Windows uses `%LOCALAPPDATA%\Codercraft`. On Linux,
+progress is transactional SQLite under `$XDG_DATA_HOME/Codercraft`, normally
+`~/.local/share/Codercraft/progress.sqlite3`. This includes drafts, hints, per-course
 completion, active course, XP, streak days, and reduced-motion preference.
 Repeated ordinary checks do not award extra XP. Bonus XP has its own
 transactional, idempotent ledger. A streak reflects new ordinary completions or
 successful Mastery/weekly activity on consecutive local calendar days.
 Reopening yesterday's work doesn't silently rewrite completion history.
 
-Back up the entire `Luar` data folder while the app is closed, including any
+Back up the entire `Codercraft` data folder while the app is closed, including any
 SQLite journal files. The app never writes progress into its installation.
 
 No accounts, telemetry, AI, HTTP clients, or runtime update checks. All fonts,
@@ -315,7 +356,7 @@ Its `language` selects an existing adapter; a course does not need new UI code.
 Course and lesson IDs are persistent progress keys: don't rename them casually.
 
 An AppImage is read-only. Add writable course packs under
-`$XDG_DATA_HOME/Luar/courses/<folder>/` (normally `~/.local/share/Luar/courses/`),
+`$XDG_DATA_HOME/Codercraft/courses/<folder>/` (normally `~/.local/share/Codercraft/courses/`),
 then restart. A valid local course with the same ID overrides its bundled course;
 an invalid local pack is reported and does not erase the bundled one. Course
 packs are trusted code because their behavior assertions run locally.
@@ -436,6 +477,21 @@ Tests cover every reference solution and example, unfinished starters, malformed
 data, course discovery, progress/streaks, process timeouts and cancellation,
 missing compilers, output flooding, syntax checks, HTML/CSS rules, and GUI flows.
 
+## Build the Windows portable edition
+
+On Windows x64 with a complete CPython 3.12 installation (including Tcl/Tk) and
+the .NET Framework 4 C# compiler:
+
+```powershell
+python -m pip install -r requirements-dev.txt
+python packaging/build_windows.py
+```
+
+The builder copies the Python runtime, installs pinned application dependencies,
+compiles the GUI launcher with the tortoise icon, verifies the relocated runtime
+and launcher, and creates the portable ZIP plus checksum in `dist/`.
+It must run on Windows; it does not pretend to cross-compile from Linux.
+
 ## Build the AppImage
 
 On x86_64 Linux with Python 3.12+ available to run the build script:
@@ -444,9 +500,9 @@ On x86_64 Linux with Python 3.12+ available to run the build script:
 python3 packaging/build_appimage.py
 ```
 
-The build also creates `dist/Codercraft-0.5.0-source.zip` with the complete source,
+The build also creates `dist/Codercraft-0.6.0-source.zip` with the complete source,
 curriculum, bundled font licenses, tests, and packaging scripts.
-`dist/Codercraft-0.5.0-seven-course-curricula.zip` contains full content catalogs for
+`dist/Codercraft-0.6.0-seven-course-curricula.zip` contains full content catalogs for
 review/backup, not an independently runnable update for the old engine. The
 0.3 four-part archives remain historical artifacts. Use the complete source
 archive or AppImage to install the new engine and all courses together.
@@ -454,7 +510,7 @@ archive or AppImage to install the new engine and all courses together.
 Verify the actual artifact's interpreter, installed-course answers/examples, and desktop:
 
 ```bash
-python3 packaging/verify_appimage.py dist/Codercraft-0.5.0-x86_64.AppImage
+python3 packaging/verify_appimage.py dist/Codercraft-0.6.0-x86_64.AppImage
 ```
 
 Build-time internet access downloads checksum-verified standalone CPython,
@@ -468,9 +524,11 @@ The official PySide6 Essentials package supplies all required Qt modules without
 the unrelated WebEngine/multimedia add-ons. Store-specific AppStream validation
 is skipped until the project has a real published homepage; none is fabricated.
 
-For CI, a workflow builds and uploads the AppImage and checksum as workflow
-artifacts, including on release tags. Attach those artifacts to a GitHub Release
-when ready to publish. A local build does not publish anything.
+CI builds Linux and Windows independently and uploads workflow artifacts.
+On a version tag, it publishes a GitHub release only after both platform builds
+and packaged checks pass. The release includes the matching README, release
+notes, source/content archives, both platform downloads, and checksums.
+A local build does not publish anything.
 
 ## Design and licenses
 

@@ -54,12 +54,22 @@ class Exercise(QWidget):
         if mode == "mastery":
             instructions.box.addWidget(label(tr("mastery_rules"), 12, MUTED, wrap=True))
         instructions.box.addWidget(label(lesson.exercise["task"], 15, wrap=True))
+        if mode == "normal":
+            instructions.box.addWidget(label(tr("practice_steps"), 12, MUTED, wrap=True))
         if lesson.exercise.get("mode") == "gui":
             instructions.box.addWidget(label(tr("gui_check_note"), 12, MUTED, wrap=True))
-        expected = lesson.exercise["tests"][0].get("stdout")
-        if expected:
-            instructions.box.addWidget(eyebrow(tr("expected").upper()))
-            instructions.box.addWidget(label(expected.rstrip(), 13, ACCENT, wrap=True))
+        for index, test in enumerate(lesson.exercise["tests"][:3], 1):
+            if "stdout" not in test or self.course.language in {"html", "css"}:
+                continue
+            instructions.box.addWidget(eyebrow(tr("test_case", number=index)))
+            if test.get("stdin"):
+                instructions.box.addWidget(label(tr("sample_input") + "\n" + test["stdin"],
+                                                13, MUTED, wrap=True))
+            instructions.box.addWidget(label(tr("expected") + "\n" +
+                                            (test["stdout"] or tr("no_output")),
+                                            13, ACCENT, wrap=True))
+        if any("assertions" in test for test in lesson.exercise["tests"]):
+            instructions.box.addWidget(label(tr("function_checks"), 12, MUTED, wrap=True))
         instructions.box.addStretch()
         self.hint_text = label("", 13, MUTED, wrap=True)
         instructions.box.addWidget(self.hint_text)

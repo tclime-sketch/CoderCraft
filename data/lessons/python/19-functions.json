@@ -7,7 +7,7 @@
   ],
   "mistakes":"Don't indent the call under the function unless it belongs in the body. A function's local parameter name doesn't need to match a variable name outside it.",
   "exercise":{
-    "task":"Define a function greet(name) that prints Good evening, NAME. Don't call it at the top level; Luar will call it with different arguments.",
+    "task":"Define a function greet(name) that prints Good evening, NAME. Don't call it at the top level; Codercraft will call it with different arguments.",
     "starter":"def greet(name):\n    # Display a greeting using the parameter.\n    pass\n",
     "solution":"def greet(name):\n    print(f\"Good evening, {name}.\")",
     "rules":[{"type":"ast","node":"FunctionDef","name":"greet","description":"a function named greet"}],

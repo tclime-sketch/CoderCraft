@@ -66,7 +66,7 @@ def test_mono_assertion_harness_selects_entry_point_and_imports_framework_helper
         result = CSharpRunner().run("public class Program{public static void Main(){}}",
                                     tmp_path, assertions="Expect(new List<int>().Count==0);")
     assert result.status == "ok"
-    assert "-main:LuarCheckpoint" in calls[0]
+    assert "-main:CodercraftCheckpoint" in calls[0]
     harness = (tmp_path/"Checkpoint.cs").read_text()
     assert "using System.Collections.Generic;" in harness
     assert "using System.Linq;" in harness and "using System.IO;" in harness

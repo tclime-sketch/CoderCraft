@@ -27,7 +27,7 @@ class CompiledRunner:
             compile_path = directory / f"checkpoint{self.suffix}"
             compile_path.write_text(
                 '#include <assert.h>\n'
-                '#define main luar_learner_main\n'
+                '#define main codercraft_learner_main\n'
                 f'#include "{path.name}"\n'
                 '#undef main\n'
                 'int main(void) {\n' + assertions + '\nreturn 0;\n}\n',

@@ -57,7 +57,7 @@ def cl(id, title, theory, samples, task, starter_body, body, assertions,
 def csharp():
     fundamentals = [
         lesson("hello", "A first message from C#",
-               "Codercraft runs on .NET (or a compatible Mono installation). Codercraft compiles locally, never downloads NuGet packages, and shows setup guidance if the optional compiler is absent.\n\nA class groups members. Main is the executable entry point; static means no Program instance is required. Console.WriteLine writes a newline; Console.Write doesn't. Braces group statements and semicolons end them. We'll use a traditional Program class so the same examples also work with older Mono compilers.",
+               "C# runs on .NET (or a compatible Mono installation). Codercraft compiles locally, never downloads NuGet packages, and shows setup guidance if the optional compiler is absent.\n\nA class groups members. Main is the executable entry point; static means no Program instance is required. Console.WriteLine writes a newline; Console.Write doesn't. Braces group statements and semicolons end them. We'll use a traditional Program class so the same examples also work with older Mono compilers.",
                [ce('Console.WriteLine("Hello, moon!");', "Hello, moon!\n", "WriteLine includes a newline."),
                 ce('Console.Write("Small ");Console.WriteLine("steps");', "Small steps\n", "Write and WriteLine can compose a line.")],
                "Display Hello, moon! then I am learning C#. on separate lines.",
@@ -281,7 +281,7 @@ public class Program{public static void Main(){Console.WriteLine("WinForms is op
         cl("optional-winforms", "Optional horizon: a WinForms window",
            "Windows Forms is a Windows-only .NET GUI toolkit. It isn't required for this Linux-friendly console course. A button's Click event calls a handler; Application.Run starts the message loop.\n\nOn Windows with a .NET SDK, create a WinForms project, replace Program.cs with example two, and add WINDOWS_FORMS to DefineConstants in the project file. Keep its netX.0-windows target and UseWindowsForms=true. Run dotnet run on Windows. The guarded branch is a real small counter window; Codercraft builds only its console fallback.\n\nDon't present WinForms as cross-platform. A future Linux GUI would need a different toolkit; your model can remain reusable either way.",
            [ce('int count=0;Action click=()=>count++;click();Console.WriteLine(count);', "1\n", "Event-like behavior is testable without a window."),
-            example(forms, "WinForms is optional and Windows-only.\n", "The actual Windows branch is intentionally inactive in Luar.")],
+            example(forms, "WinForms is optional and Windows-only.\n", "The actual Windows branch is intentionally inactive in Codercraft.")],
            "Implement OnClicks(Action click,int count), invoking the callback count times for nonnegative counts, and doing nothing for negative counts or a null action.",
            'public static void OnClicks(Action click,int count){}', 'public static void OnClicks(Action click,int count){if(click==null)return;for(int i=0;i<count;i++)click();}',
            'int n=0;Program.OnClicks(()=>n++,3);Expect(n==3);Program.OnClicks(()=>n++,-1);Expect(n==3);Program.OnClicks(null,2);',
@@ -398,7 +398,7 @@ HOME = document("Home · Moon Studio", NAV+'''<main id="content"><h1>Small proje
 def html():
     basics = [
         wl("document", "Give a page its document structure",
-           "HTML describes meaning and structure, not a series of drawing commands. A browser reads elements and attributes to build a document tree. Most elements have opening and closing tags; void elements such as meta and img don't contain children.\n\n<!doctype html> selects standards mode. html carries the document language, head contains metadata, and body holds visible content. A title names the browser tab; it is different from the visible h1. Luar parses structure locally and never runs scripts or fetches assets. Export .html to view it in your own browser.",
+           "HTML describes meaning and structure, not a series of drawing commands. A browser reads elements and attributes to build a document tree. Most elements have opening and closing tags; void elements such as meta and img don't contain children.\n\n<!doctype html> selects standards mode. html carries the document language, head contains metadata, and body holds visible content. A title names the browser tab; it is different from the visible h1. Codercraft parses structure locally and never runs scripts or fetches assets. Export .html to view it in your own browser.",
            [(document("Hello", "<h1>Hello, moon!</h1>"), "The title labels the tab; h1 labels the page."),
             ('<p>A small <strong>important</strong> beginning.</p>', "Nesting describes which words have strong importance.")],
            "Create a full HTML document with doctype, html lang=en, head containing title Moon Notes and meta charset=utf-8, and body containing h1 Hello, moon!.",
@@ -586,7 +586,7 @@ def html():
            ["Make the skip link the first interactive element.", "The target is main's id.", "Use a real href rather than a scripted click."],
            "Repeated navigation can be bypassed with native keyboard behavior.", "Never remove focus outlines without supplying an equally visible replacement."),
         wl("media", "Media needs an alternative too",
-           "video can provide native controls, a poster image, and source alternatives. Captions are supplied with track, usually in WebVTT format. Audio needs a transcript, and essential visual information may need description.\n\nAvoid autoplay and surprise sound. Referencing media in HTML doesn't make it exist: export the local assets and caption files yourself. Luar doesn't play media or contact a remote server; its checks only inspect structure.",
+           "video can provide native controls, a poster image, and source alternatives. Captions are supplied with track, usually in WebVTT format. Audio needs a transcript, and essential visual information may need description.\n\nAvoid autoplay and surprise sound. Referencing media in HTML doesn't make it exist: export the local assets and caption files yourself. Codercraft doesn't play media or contact a remote server; its checks only inspect structure.",
            [('<video controls width="320"><source src="tour.mp4" type="video/mp4"><track kind="captions" src="captions.vtt" srclang="en" label="English"><p>Read the transcript instead.</p></video>',"Local media includes controls and a caption track."),
             ('<audio controls><source src="intro.ogg" type="audio/ogg"><p>Audio unavailable.</p></audio><p>Transcript: Welcome to the studio.</p>',"A visible transcript communicates the audio's words.")],
            "Create video controls with source src=tour.mp4 type=video/mp4, track kind=captions src=captions.vtt srclang=en label=English, and a paragraph saying Read the transcript. No media file is required for this structural checkpoint.",
@@ -723,7 +723,7 @@ footer{color:var(--muted)}
 def css():
     basics = [
         wl("rules", "A selector and a declaration",
-           "CSS styles a structured document. A rule has a selector and a brace-enclosed declaration block; each declaration is a property:value pair. Semicolons separate declarations.\n\nLink a local styles.css from HTML with rel=stylesheet. Luar parses CSS locally but doesn't claim to be a full browser renderer. Export your stylesheet and companion page to inspect real layout. Unsupported or misspelled properties can be ignored by browsers, so parser success alone isn't proof of a useful style.",
+           "CSS styles a structured document. A rule has a selector and a brace-enclosed declaration block; each declaration is a property:value pair. Semicolons separate declarations.\n\nLink a local styles.css from HTML with rel=stylesheet. Codercraft parses CSS locally but doesn't claim to be a full browser renderer. Export your stylesheet and companion page to inspect real layout. Unsupported or misspelled properties can be ignored by browsers, so parser success alone isn't proof of a useful style.",
            [('p { color: #ffb4cc; }',"Every matched paragraph gets the rose text color."),
             ('body { background: #19171c; color: #f5eef3; }',"Background and foreground should be chosen together.")],
            "Style body with background:#19171c and color:#f5eef3; style p with color:#ffb4cc.",

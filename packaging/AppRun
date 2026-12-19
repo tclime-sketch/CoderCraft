@@ -1,9 +1,9 @@
 #!/bin/sh
 set -eu
 HERE="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
-export LUAR_PYTHON="$HERE/usr/python/bin/python3"
+export CODERCRAFT_PYTHON="$HERE/usr/python/bin/python3"
 export PYTHONNOUSERSITE=1
 export PYTHONDONTWRITEBYTECODE=1
 # Do not inherit host Qt plugin overrides (common on KDE/Quickshell desktops).
 unset PYTHONHOME PYTHONPATH QT_PLUGIN_PATH QT_QPA_PLATFORM_PLUGIN_PATH
-exec "$LUAR_PYTHON" "$HERE/usr/share/luar/main.py" "$@"
+exec "$CODERCRAFT_PYTHON" "$HERE/usr/share/codercraft/main.py" "$@"

@@ -16,7 +16,7 @@
           "id": "hello",
           "title": "A first message from C#",
           "minutes": 7,
-          "theory": "C# runs on .NET (or a compatible Mono installation). Luar compiles locally, never downloads NuGet packages, and shows setup guidance if the optional compiler is absent.\n\nA class groups members. Main is the executable entry point; static means no Program instance is required. Console.WriteLine writes a newline; Console.Write doesn't. Braces group statements and semicolons end them. We'll use a traditional Program class so the same examples also work with older Mono compilers.",
+          "theory": "C# runs on .NET (or a compatible Mono installation). Codercraft compiles locally, never downloads NuGet packages, and shows setup guidance if the optional compiler is absent.\n\nA class groups members. Main is the executable entry point; static means no Program instance is required. Console.WriteLine writes a newline; Console.Write doesn't. Braces group statements and semicolons end them. We'll use a traditional Program class so the same examples also work with older Mono compilers.",
           "examples": [
             {
               "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nConsole.WriteLine(\"Hello, moon!\");\n}\n}\n",
@@ -220,7 +220,7 @@
           "id": "for-loops",
           "title": "Accumulate a little at a time",
           "minutes": 7,
-          "theory": "A for loop groups initialization, condition, and update. for(int i=1;i<=n;i++) visits 1 through n. Declare an accumulator outside the loop so it retains earlier additions.\n\nwhile is useful when a condition determines repetition. Both loop forms need progress toward termination. Luar stops infinite loops with a timeout, but the useful fix is to inspect the condition and update.",
+          "theory": "A for loop groups initialization, condition, and update. for(int i=1;i<=n;i++) visits 1 through n. Declare an accumulator outside the loop so it retains earlier additions.\n\nwhile is useful when a condition determines repetition. Both loop forms need progress toward termination. Codercraft stops infinite loops with a timeout, but the useful fix is to inspect the condition and update.",
           "examples": [
             {
               "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nfor(int i=1;i<=3;i++)Console.WriteLine(i);\n}\n}\n",
@@ -610,7 +610,7 @@
           "id": "namespaces",
           "title": "Keep related names together",
           "minutes": 7,
-          "theory": "A namespace groups types and prevents collisions. using shortens names; it doesn't download a package or copy source. A project may split classes into files compiled together.\n\nA class library exposes public types/methods to consumers. Keep internal helpers non-public where possible. Luar's exercises compile a single source, but namespaces and classes preserve the structure you can later split into a normal .csproj.",
+          "theory": "A namespace groups types and prevents collisions. using shortens names; it doesn't download a package or copy source. A project may split classes into files compiled together.\n\nA class library exposes public types/methods to consumers. Keep internal helpers non-public where possible. Codercraft's exercises compile a single source, but namespaces and classes preserve the structure you can later split into a normal .csproj.",
           "examples": [
             {
               "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\nnamespace Planning{public static class Tools{public static int Duration(){return 5;}}}\npublic class Program {\n\npublic static void Main(string[] args){\nConsole.WriteLine(Planning.Tools.Duration());\n}\n}\n",
@@ -852,7 +852,7 @@
           "id": "optional-winforms",
           "title": "Optional horizon: a WinForms window",
           "minutes": 7,
-          "theory": "Windows Forms is a Windows-only .NET GUI toolkit. It isn't required for this Linux-friendly console course. A button's Click event calls a handler; Application.Run starts the message loop.\n\nOn Windows with a .NET SDK, create a WinForms project, replace Program.cs with example two, and add WINDOWS_FORMS to DefineConstants in the project file. Keep its netX.0-windows target and UseWindowsForms=true. Run dotnet run on Windows. The guarded branch is a real small counter window; Luar builds only its console fallback.\n\nDon't present WinForms as cross-platform. A future Linux GUI would need a different toolkit; your model can remain reusable either way.",
+          "theory": "Windows Forms is a Windows-only .NET GUI toolkit. It isn't required for this Linux-friendly console course. A button's Click event calls a handler; Application.Run starts the message loop.\n\nOn Windows with a .NET SDK, create a WinForms project, replace Program.cs with example two, and add WINDOWS_FORMS to DefineConstants in the project file. Keep its netX.0-windows target and UseWindowsForms=true. Run dotnet run on Windows. The guarded branch is a real small counter window; Codercraft builds only its console fallback.\n\nDon't present WinForms as cross-platform. A future Linux GUI would need a different toolkit; your model can remain reusable either way.",
           "examples": [
             {
               "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nint count=0;Action click=()=>count++;click();Console.WriteLine(count);\n}\n}\n",
@@ -862,7 +862,7 @@
             {
               "code": "#if WINDOWS_FORMS\nusing System;\nusing System.Windows.Forms;\npublic class Program{[STAThread]public static void Main(){Application.EnableVisualStyles();var window=new Form{Text=\"Moon Counter\",Width=340,Height=180};var button=new Button{Text=\"One small step\",Dock=DockStyle.Fill};int count=0;button.Click+=(s,e)=>button.Text=\"Steps: \"+(++count);window.Controls.Add(button);Application.Run(window);}}\n#else\nusing System;\npublic class Program{public static void Main(){Console.WriteLine(\"WinForms is optional and Windows-only.\");}}\n#endif\n",
               "output": "WinForms is optional and Windows-only.\n",
-              "annotation": "The actual Windows branch is intentionally inactive in Luar."
+              "annotation": "The actual Windows branch is intentionally inactive in Codercraft."
             }
           ],
           "mistakes": "A Windows GUI cannot be validated by merely running a Linux console fallback.",

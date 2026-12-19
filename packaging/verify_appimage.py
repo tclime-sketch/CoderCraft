@@ -14,13 +14,13 @@ import tempfile
 
 
 def verify(image: Path):
-    with tempfile.TemporaryDirectory(prefix="luar-release-") as directory:
+    with tempfile.TemporaryDirectory(prefix="codercraft-release-") as directory:
         temporary = Path(directory)
         subprocess.run([str(image.resolve()), "--appimage-extract"], cwd=temporary,
                        stdout=subprocess.DEVNULL, check=True)
         appdir = temporary / "squashfs-root"
         interpreter = appdir / "usr/python/bin/python3"
-        application = appdir / "usr/share/luar"
+        application = appdir / "usr/share/codercraft"
         code = """
 import sys
 import shutil

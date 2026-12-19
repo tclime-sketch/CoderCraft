@@ -49,7 +49,7 @@ class MainWindow(QMainWindow):
     def __init__(self, store: ProgressStore | None = None, show_errors=True):
         super().__init__()
         self.setWindowTitle(tr("app"))
-        self.setWindowIcon(QIcon(str(ASSETS / "luar.svg")))
+        self.setWindowIcon(QIcon(str(ASSETS / "codercraft.svg")))
         self.setMinimumSize(1280, 720)
         self.resize(1440, 940)
         self.store = store or ProgressStore()

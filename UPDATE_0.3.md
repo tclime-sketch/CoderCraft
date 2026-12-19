@@ -1,4 +1,4 @@
-# Luar 0.3 — full-file delivery, in requested order
+# Codercraft 0.3 — full-file delivery, in requested order
 
 Install the complete AppImage or extract the full source archive. The four part
 archives contain full updated/new files, **not patches**. They have cross-part
@@ -8,7 +8,7 @@ Requirements are unchanged. Existing Python/C lesson IDs/content are retained.
 ## 1. Color tokens and stylesheet
 
 `config.py`, `ui/theme.py`, shared card/background/moon/sidebar/editor/highlighter/
-feedback widgets, `ui/celebration.py`, and `assets/luar.svg`.
+feedback widgets, `ui/celebration.py`, and `assets/codercraft.svg`.
 
 Rose `#e8b3bd` from the supplied visual reference, `WPal.qml`'s foreground roles,
 26px glass cards, subtle white/rose edges, tonal filled buttons, finite hover
@@ -51,7 +51,7 @@ idempotent. No AI, network, `eval`, new dependencies, or invented course complet
 
 ## Compatibility and operational notes
 
-- Progress remains in `$XDG_DATA_HOME/Luar/progress.sqlite3`.
+- Progress remains in `$XDG_DATA_HOME/Codercraft/progress.sqlite3`.
 - Before the first v1 migration, `progress-v1-backup.sqlite3` is created.
 - Ordinary XP remains 25 per first lesson completion. Bonuses are separate.
 - Normal completion/drafts/hints are never reset by replays or prestige cycles.

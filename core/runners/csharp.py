@@ -26,7 +26,7 @@ class CSharpRunner:
             path.write_text(source, encoding="utf-8")
             command = [mcs, "-out:" + str(binary), str(path)]
             if assertions:
-                command += ["-main:LuarCheckpoint", str(self._harness(directory, assertions))]
+                command += ["-main:CodercraftCheckpoint", str(self._harness(directory, assertions))]
             result = execute(command, directory, COMPILE_TIMEOUT, cancel=cancel)
             if result.status == "ok":
                 return execute([mono, str(binary)], directory, RUN_TIMEOUT, stdin, cancel)
@@ -39,7 +39,7 @@ class CSharpRunner:
         path = directory / "Checkpoint.cs"
         path.write_text(
             "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n"
-            "public static class LuarCheckpoint {\n"
+            "public static class CodercraftCheckpoint {\n"
             "public static void Expect(bool condition, string message = \"Checkpoint needs another look\") {\n"
             "if (!condition) throw new Exception(message);\n}\n"
             "public static void Main() {\n" + assertions + "\n}\n}\n", encoding="utf-8")
@@ -50,7 +50,7 @@ class CSharpRunner:
         startup = ""
         if assertions:
             self._harness(directory, assertions)
-            startup = "<StartupObject>LuarCheckpoint</StartupObject>"
+            startup = "<StartupObject>CodercraftCheckpoint</StartupObject>"
         (directory / "Codercraft.csproj").write_text(
             '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>'
             f'<OutputType>Exe</OutputType><TargetFramework>net{major}.0</TargetFramework>'

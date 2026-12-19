@@ -1,4 +1,4 @@
-name: Test and build AppImage
+name: Test, build and release desktop apps
 on:
   workflow_dispatch:
   push:
@@ -23,15 +23,57 @@ jobs:
         run: .build/Codercraft.AppDir/usr/python/bin/python3 -m pytest -q
       - name: Package
         run: python packaging/build_appimage.py
-      - name: Smoke test extracted AppImage
-        env:
-          QT_QPA_PLATFORM: offscreen
-          APPIMAGE_EXTRACT_AND_RUN: "1"
-          XDG_DATA_HOME: /tmp/codercraft-ci-data
-        run: ./dist/Codercraft-*-x86_64.AppImage --smoke-test
-      - name: Verify packaged exercises
+      - name: Verify packaged exercises and desktop
         run: python packaging/verify_appimage.py dist/Codercraft-*-x86_64.AppImage
+      - name: Include release documentation
+        run: cp README.md UPDATE_0.6.md dist/
       - uses: actions/upload-artifact@v4
         with:
-          name: Codercraft-x86_64
+          name: Codercraft-linux
           path: dist/*
+          if-no-files-found: error
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - name: Install build dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Test portable packaging helpers
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m pytest -q tests/test_windows_packaging.py
+      - name: Build and verify Windows portable package
+        run: python packaging/build_windows.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Codercraft-windows
+          path: dist/*
+          if-no-files-found: error
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: Codercraft-*
+          merge-multiple: true
+          path: dist
+      - name: Verify version matches tag
+        run: |
+          VERSION=$(python -c 'import config; print(config.VERSION)')
+          test "$GITHUB_REF_NAME" = "v$VERSION"
+      - name: Publish verified Windows and Linux builds together
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --verify-tag --title "Codercraft ${GITHUB_REF_NAME#v}" \
+            --notes-file UPDATE_0.6.md

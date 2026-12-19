@@ -1,6 +1,6 @@
 {
   "id":"while-loops","title":"Until the moment is right","minutes":6,
-  "theory":"A while loop repeats as long as its condition remains true. Unlike a for loop, it doesn't need a known collection of items.\n\nAlways ask: what changes so this loop can stop? A countdown decreases its counter. A reading loop gets a new input value. If nothing can make the condition false, the loop runs forever.\n\nLuar stops long-running programs after ten seconds. A timeout is a chance to inspect your stopping condition, not a judgment about your ability.",
+  "theory":"A while loop repeats as long as its condition remains true. Unlike a for loop, it doesn't need a known collection of items.\n\nAlways ask: what changes so this loop can stop? A countdown decreases its counter. A reading loop gets a new input value. If nothing can make the condition false, the loop runs forever.\n\nCodercraft stops long-running programs after ten seconds. A timeout is a chance to inspect your stopping condition, not a judgment about your ability.",
   "examples":[
     {"code":"count = 3\nwhile count > 0:\n    print(count)\n    count -= 1\nprint(\"Begin\")","output":"3\n2\n1\nBegin\n","annotation":"The subtraction moves count toward the stopping condition."},
     {"code":"value = 1\nwhile value < 10:\n    value *= 2\nprint(value)","output":"16\n","annotation":"The condition is checked before each repetition, not after every individual instruction."}

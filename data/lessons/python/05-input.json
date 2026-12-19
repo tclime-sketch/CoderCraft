@@ -1,13 +1,13 @@
 {
   "id":"input","title":"Let someone answer","minutes":5,
-  "theory":"So far your programs have used values you wrote in advance. input() reads a line of text from the person using the program.\n\nStore its result in a variable, then use that value like any other string. You can pass a prompt, such as input(\"Name: \"), but prompts are part of the output too. In Luar, exercises supply input automatically so checks can repeat the same conversation.\n\nFor this lesson use input() without a prompt. In exported programs run from a terminal, input() waits until the user types a line and presses Enter.",
+  "theory":"So far your programs have used values you wrote in advance. input() reads a line of text from the person using the program.\n\nStore its result in a variable, then use that value like any other string. You can pass a prompt, such as input(\"Name: \"), but prompts are part of the output too. In Codercraft, exercises supply input automatically so checks can repeat the same conversation.\n\nFor this lesson use input() without a prompt. In exported programs run from a terminal, input() waits until the user types a line and presses Enter.",
   "examples":[
     {"code":"# Simulating what input() returns:\nanswer = \"Luna\"\nprint(f\"Welcome, {answer}.\")","output":"Welcome, Luna.\n","annotation":"If someone types Luna, this is the resulting greeting. The example uses a fixed value so it can run without waiting."},
     {"code":"# A user may type extra spaces.\nanswer = \"  Rui  \"\nprint(answer.strip())","output":"Rui\n","annotation":"Input is text; string methods work on it immediately."}
   ],
   "mistakes":"input() always returns text, even when someone types digits. Don't write a fixed answer instead of reading input: your program should work for different people.",
   "exercise":{
-    "task":"Read a person's name with input() without a prompt. Remove edge whitespace with .strip(). Print Welcome, NAME. using the name they provided. Luar will try more than one name.",
+    "task":"Read a person's name with input() without a prompt. Remove edge whitespace with .strip(). Print Welcome, NAME. using the name they provided. Codercraft will try more than one name.",
     "starter":"# Read, clean, then greet.\n",
     "solution":"name = input().strip()\nprint(f\"Welcome, {name}.\")",
     "rules":[{"type":"ast","node":"Call","call":"input","description":"an input() call"}],

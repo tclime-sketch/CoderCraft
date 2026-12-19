@@ -9,6 +9,7 @@ from core.learning_path import level_unlocked, resume_target
 from ui.theme import label, eyebrow, button, column, scroll_page, alpha
 from ui.widgets.card import Card
 from ui.widgets.moon import Moon
+from ui.widgets.language_logo import language_logo
 
 
 class Roadmap(QWidget):
@@ -76,7 +77,10 @@ class Learn(QWidget):
             return
         hero = Card(hero=True)
         hero.box.addWidget(eyebrow(tr("trail_eyebrow")))
-        hero.box.addWidget(label(course.title, 34, weight=500))
+        title = QHBoxLayout()
+        title.addWidget(language_logo(course, 52))
+        title.addWidget(label(course.title, 34, weight=500), 1)
+        hero.box.addLayout(title)
         hero.box.addWidget(label(course.outcome, 15, MUTED, wrap=True))
         target = resume_target(controller.courses, controller.store, course.id)
         if target:

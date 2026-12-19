@@ -66,6 +66,38 @@ def test_lesson_exercise_and_draft_resume(window, app):
     assert window.page.hints == 1
 
 
+def test_lesson_has_learning_steps_and_goal(window):
+    from PySide6.QtWidgets import QLabel
+    from strings import tr
+    lesson = window.current_course.lessons[0]
+    window.open_lesson(lesson)
+    texts = [widget.text() for widget in window.page.findChildren(QLabel)]
+    assert tr("lesson_steps") in texts
+    assert tr("lesson_goal") in texts
+    assert lesson.exercise["task"] in texts
+    assert tr("predict_example") in texts
+
+
+def test_sidebar_brand_fits_without_clipping(window, app):
+    from ui.widgets.sidebar import Sidebar
+    app.processEvents()
+    sidebar = window.findChild(Sidebar)
+    title = sidebar.brand_label
+    assert title.width() >= title.fontMetrics().horizontalAdvance(title.text())
+
+
+def test_practice_pairs_input_with_expected_output(window):
+    from PySide6.QtWidgets import QLabel
+    from strings import tr
+    lesson = next(lesson for lesson in window.current_course.lessons
+                  if any(test.get("stdin") for test in lesson.exercise["tests"]))
+    window.open_exercise(lesson)
+    texts = [widget.text() for widget in window.page.findChildren(QLabel)]
+    assert tr("practice_steps") in texts
+    assert any(text.startswith(tr("sample_input") + "\n") for text in texts)
+    assert any(text.startswith(tr("expected") + "\n") for text in texts)
+
+
 def test_async_run_awards_xp_once(window, app):
     lesson = window.current_course.lessons[0]
     window.open_exercise(lesson)

@@ -33,7 +33,7 @@ def source_archive():
     folders = ("core", "ui", "data", "assets", "tests", "packaging", ".github")
     files = [ROOT / name for name in (
         "main.py", "config.py", "strings.py", "requirements.txt", "requirements-dev.txt",
-        "README.md", "UPDATE_0.3.md", "UPDATE_0.4.md", "UPDATE_0.5.md",
+        "README.md", "UPDATE_0.3.md", "UPDATE_0.4.md", "UPDATE_0.5.md", "UPDATE_0.6.md",
         "THIRD_PARTY_NOTICES.md", ".gitignore")]
     for folder in folders:
         files.extend(p for p in (ROOT / folder).rglob("*")
@@ -50,7 +50,7 @@ def update_archives():
         "1-colors-and-theme": [
             "config.py", "ui/theme.py", "ui/widgets/card.py", "ui/widgets/background.py",
             "ui/widgets/moon.py", "ui/widgets/sidebar.py", "ui/widgets/editor.py",
-            "ui/widgets/highlighter.py", "ui/widgets/feedback.py", "ui/celebration.py", "assets/luar.svg"],
+            "ui/widgets/highlighter.py", "ui/widgets/feedback.py", "ui/celebration.py", "assets/codercraft.svg"],
         "2-home-course-levels": [
             "ui/home.py", "ui/learn.py", "ui/level.py", "ui/lesson.py", "ui/main_window.py",
             "core/learning_path.py", "strings.py", "tests/test_learning_path.py", "tests/test_ui.py"],
@@ -60,7 +60,7 @@ def update_archives():
         "4-weekly-challenges": [
             "core/weekly.py", "data/lessons/python/weekly.json", "data/lessons/c/weekly.json",
             "tests/test_weekly.py", "packaging/build_appimage.py", "packaging/verify_appimage.py",
-            "packaging/luar.appdata.xml", "README.md"],
+            "packaging/codercraft.appdata.xml", "README.md"],
     }
     for group, files in groups.items():
         path = ROOT / "dist" / f"Codercraft-{VERSION}-part-{group}.zip"
@@ -75,7 +75,7 @@ def curriculum_archive():
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in sorted((ROOT / "data/lessons").rglob("*.json")):
             archive.write(path, "Codercraft/" + str(path.relative_to(ROOT)))
-        archive.write(ROOT/"UPDATE_0.5.md", "Codercraft/UPDATE_0.5.md")
+        archive.write(ROOT/"UPDATE_0.6.md", "Codercraft/UPDATE_0.6.md")
 
 
 def download(url, destination, digest):
@@ -104,14 +104,14 @@ def prepare():
 
 def build():
     interpreter = prepare()
-    app = APPDIR / "usr" / "share" / "luar"
+    app = APPDIR / "usr" / "share" / "codercraft"
     app.mkdir(parents=True, exist_ok=True)
     for folder in ("core", "ui", "data", "assets"):
         shutil.copytree(ROOT / folder, app / folder, dirs_exist_ok=True,
                         ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
-    for name in ("main.py", "config.py", "strings.py", "README.md", "UPDATE_0.3.md", "UPDATE_0.4.md", "UPDATE_0.5.md", "THIRD_PARTY_NOTICES.md"):
+    for name in ("main.py", "config.py", "strings.py", "README.md", "UPDATE_0.3.md", "UPDATE_0.4.md", "UPDATE_0.5.md", "UPDATE_0.6.md", "THIRD_PARTY_NOTICES.md"):
         shutil.copy2(ROOT / name, app / name)
-    for name in ("AppRun", "luar.desktop"):
+    for name in ("AppRun", "codercraft.desktop"):
         shutil.copy2(ROOT / "packaging" / name, APPDIR / name)
     (APPDIR / "AppRun").chmod(0o755)
     shutil.copy2(ROOT / "assets" / "codercraft.svg", APPDIR / "codercraft.svg")
@@ -127,7 +127,7 @@ def build():
     shutil.copy2(APPDIR / "codercraft.png", APPDIR / ".DirIcon")
     metainfo = APPDIR / "usr" / "share" / "metainfo"
     metainfo.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(ROOT / "packaging/luar.appdata.xml", metainfo / "luar.appdata.xml")
+    shutil.copy2(ROOT / "packaging/codercraft.appdata.xml", metainfo / "codercraft.appdata.xml")
     tool, runtime = BUILD / "appimagetool.AppImage", BUILD / "runtime-x86_64"
     download(TOOL_URL, tool, TOOL_SHA)
     download(RUNTIME_URL, runtime, RUNTIME_SHA)

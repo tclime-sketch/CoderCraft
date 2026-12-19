@@ -1,11 +1,10 @@
 from PySide6.QtCore import Signal, Qt, QRectF
-from PySide6.QtGui import QPainter, QColor, QPen, QPainterPath
+from PySide6.QtGui import QPainter, QColor, QPen, QPainterPath, QIcon
 from PySide6.QtWidgets import QWidget, QHBoxLayout, QPushButton
 from strings import tr
-from config import ACCENT, MUTED, ACCENT_CONTAINER, BORDER, SURFACE_HIGH
+from config import ACCENT, MUTED, ACCENT_CONTAINER, BORDER, SURFACE_HIGH, ASSETS
 from ui.theme import label
 from ui.widgets.card import Card
-from ui.widgets.moon import Moon
 
 
 class NavIcon(QWidget):
@@ -49,9 +48,14 @@ class Sidebar(Card):
         super().__init__(parent, padding=14)
         self.setFixedWidth(184)
         brand = QHBoxLayout()
-        brand.setSpacing(0)
-        brand.addWidget(Moon(.65, 50))
-        brand.addWidget(label("luar", 31, weight=500))
+        brand.setSpacing(6)
+        logo = label("", 12)
+        logo.setFixedSize(32, 32)
+        logo.setPixmap(QIcon(str(ASSETS / "codercraft.svg")).pixmap(32, 32))
+        logo.setAccessibleName(tr("app"))
+        brand.addWidget(logo)
+        self.brand_label = label("codercraft", 18, weight=500)
+        brand.addWidget(self.brand_label)
         brand.addStretch()
         self.box.addLayout(brand)
         subtitle = label(tr("tagline"), 11, MUTED, wrap=True)

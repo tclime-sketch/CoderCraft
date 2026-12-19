@@ -7,7 +7,7 @@
   ],
   "mistakes":"A non-void function must return an appropriate value on every path you use. Printing the answer doesn't return it to the caller.",
   "exercise":{
-    "task":"Implement int full_sessions(int minutes). Return minutes / 5 for non-negative minutes and 0 for negative minutes. Do not print inside the function. Luar calls it with several small values using a C assertion harness.",
+    "task":"Implement int full_sessions(int minutes). Return minutes / 5 for non-negative minutes and 0 for negative minutes. Do not print inside the function. Codercraft calls it with several small values using a C assertion harness.",
     "starter":"#include <stdio.h>\nint full_sessions(int minutes) {\n    /* Return a count without printing. */\n    return 0;\n}\nint main(void) {\n    printf(\"%d\\n\", full_sessions(23));\n    return 0;\n}\n",
     "solution":"#include <stdio.h>\nint full_sessions(int minutes) {\n    if (minutes < 0) return 0;\n    return minutes / 5;\n}\nint main(void) {\n    printf(\"%d\\n\", full_sessions(23));\n    return 0;\n}\n",
     "rules":[{"type":"regex","pattern":"\\bint\\s+full_sessions\\s*\\(\\s*int\\s+minutes\\s*\\)\\s*\\{","description":"the full_sessions function definition"}],
