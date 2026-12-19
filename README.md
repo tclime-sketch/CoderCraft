@@ -1,5 +1,7 @@
 # Codercraft
 
+<img src="assets/codercraft.svg" alt="Codercraft" align="right" width="128">
+
 **A little code. A little closer.** A local-first Python/PySide6 learning desktop,
 with DarkShadowShell-style rose glass, moonlit learning trails, and vector progress.
 
