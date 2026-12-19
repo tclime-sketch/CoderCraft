@@ -2,8 +2,8 @@
 import os
 from pathlib import Path
 
-APP_NAME = "Luar"
-VERSION = "0.4.0"
+APP_NAME = "Codercraft"
+VERSION = "0.5.0"
 ROOT = Path(__file__).resolve().parent
 LESSONS = ROOT / "data" / "lessons"
 ASSETS = ROOT / "assets"

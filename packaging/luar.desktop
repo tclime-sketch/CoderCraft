@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=Luar
+Name=Codercraft
 Comment=A quiet place to learn to code
 Exec=AppRun
-Icon=luar
+Icon=codercraft
 Categories=Education;ComputerScience;
 Terminal=false
-StartupWMClass=Luar
+StartupWMClass=Codercraft

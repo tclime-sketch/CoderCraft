@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <!-- Tortoise shell -->
+  <path d="M2 2 h60 v60 H2 Z" fill="#8B5A2B"/>
+  <!-- Tortoise body -->
+  <path d="M12 12 C20 12, 28 18, 32 28 C36 34 28 40 20 44 C12 44 4 36 4 28 C4 20 12 12 12 12 Z" fill="#A07D51"/>
+  <!-- Shell segments -->
+  <path d="M12 18 C18 18 22 22 22 28" stroke="#8B5A2B" stroke-width="2" fill="none"/>
+  <path d="M22 22 C28 22 32 26 32 32" stroke="#8B5A2B" stroke-width="2" fill="none"/>
+  <path d="M32 26 C38 26 42 30 42 36" stroke="#8B5A2B" stroke-width="2" fill="none"/>
+  <!-- Head -->
+  <path d="M36 32 C40 32 44 36 44 40 C44 44 40 44 40 44" fill="#8B5A2B"/>
+  <!-- Legs -->
+  <path d="M16 44 L16 52" stroke="#8B5A2B" stroke-width="2" fill="none"/>
+  <path d="M28 44 L28 52" stroke="#8B5A2B" stroke-width="2" fill="none"/>
+  <path d="M38 40 L38 48" stroke="#8B5A2B" stroke-width="2" fill="none"/>
+  <path d="M44 40 L44 48" stroke="#8B5A2B" stroke-width="2" fill="none"/>
+  <!-- Eye -->
+  <circle cx="40" cy="36" r="2" fill="#E8B3BD"/>
+</svg>

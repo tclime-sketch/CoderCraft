@@ -12,13 +12,13 @@ def test_dotnet_targets_installed_sdk_and_clears_remote_sources(tmp_path):
         calls.append(command)
         if "--list-sdks" in command:
             return RunResult("ok", "8.0.100 [/sdk]\n9.0.100 [/sdk]\n")
-        return RunResult("ok", "moon\n" if str(command[-1]).endswith("Luar.dll") else "")
+        return RunResult("ok", "moon\n" if str(command[-1]).endswith("Codercraft.dll") else "")
 
     with patch("core.runners.csharp.shutil.which", return_value="/tools/dotnet"), \
          patch("core.runners.csharp.execute", side_effect=execute):
         result = CSharpRunner().run('Console.WriteLine("moon");', tmp_path)
     assert result.status == "ok" and result.stdout == "moon\n"
-    assert "<TargetFramework>net9.0</TargetFramework>" in (tmp_path / "Luar.csproj").read_text()
+    assert "<TargetFramework>net9.0</TargetFramework>" in (tmp_path / "Codercraft.csproj").read_text()
     assert "<clear />" in (tmp_path / "NuGet.Config").read_text()
     assert any("build" in command for command in calls)
     assert not any("add" in command or "install" in command for command in calls)

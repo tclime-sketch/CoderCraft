@@ -20,18 +20,18 @@ jobs:
       - name: Test
         env:
           QT_QPA_PLATFORM: offscreen
-        run: .build/Luar.AppDir/usr/python/bin/python3 -m pytest -q
+        run: .build/Codercraft.AppDir/usr/python/bin/python3 -m pytest -q
       - name: Package
         run: python packaging/build_appimage.py
       - name: Smoke test extracted AppImage
         env:
           QT_QPA_PLATFORM: offscreen
           APPIMAGE_EXTRACT_AND_RUN: "1"
-          XDG_DATA_HOME: /tmp/luar-ci-data
-        run: ./dist/Luar-*-x86_64.AppImage --smoke-test
+          XDG_DATA_HOME: /tmp/codercraft-ci-data
+        run: ./dist/Codercraft-*-x86_64.AppImage --smoke-test
       - name: Verify packaged exercises
-        run: python packaging/verify_appimage.py dist/Luar-*-x86_64.AppImage
+        run: python packaging/verify_appimage.py dist/Codercraft-*-x86_64.AppImage
       - uses: actions/upload-artifact@v4
         with:
-          name: Luar-x86_64
+          name: Codercraft-x86_64
           path: dist/*

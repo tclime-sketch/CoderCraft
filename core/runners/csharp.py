@@ -51,7 +51,7 @@ class CSharpRunner:
         if assertions:
             self._harness(directory, assertions)
             startup = "<StartupObject>LuarCheckpoint</StartupObject>"
-        (directory / "Luar.csproj").write_text(
+        (directory / "Codercraft.csproj").write_text(
             '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>'
             f'<OutputType>Exe</OutputType><TargetFramework>net{major}.0</TargetFramework>'
             '<ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>'
@@ -69,5 +69,5 @@ class CSharpRunner:
                 result.status = "compile_error"
             return result
         # Running the built DLL avoids a second restore/build during the 10s run.
-        return execute([tool, str(directory / "out" / "Luar.dll")],
+        return execute([tool, str(directory / "out" / "Codercraft.dll")],
                        directory, RUN_TIMEOUT, stdin, cancel, env)

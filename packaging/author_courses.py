@@ -57,7 +57,7 @@ def cl(id, title, theory, samples, task, starter_body, body, assertions,
 def csharp():
     fundamentals = [
         lesson("hello", "A first message from C#",
-               "C# runs on .NET (or a compatible Mono installation). Luar compiles locally, never downloads NuGet packages, and shows setup guidance if the optional compiler is absent.\n\nA class groups members. Main is the executable entry point; static means no Program instance is required. Console.WriteLine writes a newline; Console.Write doesn't. Braces group statements and semicolons end them. We'll use a traditional Program class so the same examples also work with older Mono compilers.",
+               "Codercraft runs on .NET (or a compatible Mono installation). Codercraft compiles locally, never downloads NuGet packages, and shows setup guidance if the optional compiler is absent.\n\nA class groups members. Main is the executable entry point; static means no Program instance is required. Console.WriteLine writes a newline; Console.Write doesn't. Braces group statements and semicolons end them. We'll use a traditional Program class so the same examples also work with older Mono compilers.",
                [ce('Console.WriteLine("Hello, moon!");', "Hello, moon!\n", "WriteLine includes a newline."),
                 ce('Console.Write("Small ");Console.WriteLine("steps");', "Small steps\n", "Write and WriteLine can compose a line.")],
                "Display Hello, moon! then I am learning C#. on separate lines.",
@@ -104,7 +104,7 @@ def csharp():
            ["Check the largest threshold first.", "Use >= to include exact boundaries.", "Return the small-range message last."],
            "Ordered conditions partition input into clear outcomes.", "A semicolon immediately after if creates an empty controlled statement."),
         lesson("for-loops", "Accumulate a little at a time",
-               "A for loop groups initialization, condition, and update. for(int i=1;i<=n;i++) visits 1 through n. Declare an accumulator outside the loop so it retains earlier additions.\n\nwhile is useful when a condition determines repetition. Both loop forms need progress toward termination. Luar stops infinite loops with a timeout, but the useful fix is to inspect the condition and update.",
+               "A for loop groups initialization, condition, and update. for(int i=1;i<=n;i++) visits 1 through n. Declare an accumulator outside the loop so it retains earlier additions.\n\nwhile is useful when a condition determines repetition. Both loop forms need progress toward termination. Codercraft stops infinite loops with a timeout, but the useful fix is to inspect the condition and update.",
                [ce('for(int i=1;i<=3;i++)Console.WriteLine(i);', "1\n2\n3\n", "An inclusive upper bound visits three numbers."),
                 ce('int n=3;while(n>0){Console.Write($"{n} ");n--;}Console.WriteLine("Ready");', "3 2 1 Ready\n", "The update makes the condition eventually false.")],
                "Read n from 0 to 80. Use a for loop to sum 1 through n and print the total once.",
@@ -194,7 +194,7 @@ def csharp():
            ["Parse into a temporary local.", "Check the range after conversion.", "Assign the out value on every return path."],
            "The output parameter never contains an ambiguous stale result.", "An out parameter must be assigned even when the method returns false."),
         cl("namespaces", "Keep related names together",
-           "A namespace groups types and prevents collisions. using shortens names; it doesn't download a package or copy source. A project may split classes into files compiled together.\n\nA class library exposes public types/methods to consumers. Keep internal helpers non-public where possible. Luar's exercises compile a single source, but namespaces and classes preserve the structure you can later split into a normal .csproj.",
+           "A namespace groups types and prevents collisions. using shortens names; it doesn't download a package or copy source. A project may split classes into files compiled together.\n\nA class library exposes public types/methods to consumers. Keep internal helpers non-public where possible. Codercraft's exercises compile a single source, but namespaces and classes preserve the structure you can later split into a normal .csproj.",
            [ce('Console.WriteLine(Planning.Tools.Duration());', "5\n", "The fully qualified name identifies the group.", types='namespace Planning{public static class Tools{public static int Duration(){return 5;}}}'),
             ce('Console.WriteLine(Math.Max(0,-2));', "0\n", "System.Math is another namespaced helper type.")],
            "Define namespace Planning with public static class Tools and public static int Sessions(int minutes), returning zero for negative minutes, otherwise minutes/5.",
@@ -279,7 +279,7 @@ public class Program{public static void Main(){Console.WriteLine("WinForms is op
 '''
     projects = [
         cl("optional-winforms", "Optional horizon: a WinForms window",
-           "Windows Forms is a Windows-only .NET GUI toolkit. It isn't required for this Linux-friendly console course. A button's Click event calls a handler; Application.Run starts the message loop.\n\nOn Windows with a .NET SDK, create a WinForms project, replace Program.cs with example two, and add WINDOWS_FORMS to DefineConstants in the project file. Keep its netX.0-windows target and UseWindowsForms=true. Run dotnet run on Windows. The guarded branch is a real small counter window; Luar builds only its console fallback.\n\nDon't present WinForms as cross-platform. A future Linux GUI would need a different toolkit; your model can remain reusable either way.",
+           "Windows Forms is a Windows-only .NET GUI toolkit. It isn't required for this Linux-friendly console course. A button's Click event calls a handler; Application.Run starts the message loop.\n\nOn Windows with a .NET SDK, create a WinForms project, replace Program.cs with example two, and add WINDOWS_FORMS to DefineConstants in the project file. Keep its netX.0-windows target and UseWindowsForms=true. Run dotnet run on Windows. The guarded branch is a real small counter window; Codercraft builds only its console fallback.\n\nDon't present WinForms as cross-platform. A future Linux GUI would need a different toolkit; your model can remain reusable either way.",
            [ce('int count=0;Action click=()=>count++;click();Console.WriteLine(count);', "1\n", "Event-like behavior is testable without a window."),
             example(forms, "WinForms is optional and Windows-only.\n", "The actual Windows branch is intentionally inactive in Luar.")],
            "Implement OnClicks(Action click,int count), invoking the callback count times for nonnegative counts, and doing nothing for negative counts or a null action.",

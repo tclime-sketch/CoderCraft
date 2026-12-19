@@ -18,7 +18,7 @@ import runpy
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = runpy.run_path(str(ROOT / "config.py"))["VERSION"]
 BUILD = ROOT / ".build"
-APPDIR = BUILD / "Luar.AppDir"
+APPDIR = BUILD / "Codercraft.AppDir"
 PYTHON_URL = "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
 PYTHON_SHA = "482ab7e324d42b0701f9ae88a8a86e9591b84a9a89d69e91d760796474609aad"
 TOOL_URL = "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage"
@@ -28,7 +28,7 @@ RUNTIME_SHA = "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46"
 
 
 def source_archive():
-    output = ROOT / "dist" / f"Luar-{VERSION}-source.zip"
+    output = ROOT / "dist" / f"Codercraft-{VERSION}-source.zip"
     output.parent.mkdir(exist_ok=True)
     folders = ("core", "ui", "data", "assets", "tests", "packaging", ".github")
     files = [ROOT / name for name in (
@@ -39,7 +39,7 @@ def source_archive():
                      if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc")
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(files):
-            archive.write(path, "Luar/" + str(path.relative_to(ROOT)))
+            archive.write(path, "Codercraft/" + str(path.relative_to(ROOT)))
     return output
 
 
@@ -62,19 +62,19 @@ def update_archives():
             "packaging/luar.appdata.xml", "README.md"],
     }
     for group, files in groups.items():
-        path = ROOT / "dist" / f"Luar-{VERSION}-part-{group}.zip"
+        path = ROOT / "dist" / f"Codercraft-{VERSION}-part-{group}.zip"
         with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:
             for name in files + ["UPDATE_0.3.md"]:
-                archive.write(ROOT/name, "Luar/"+name)
+                archive.write(ROOT/name, "Codercraft/"+name)
 
 
 def curriculum_archive():
     """Portable data catalogs; updated engine comes from the full source/image."""
-    output = ROOT / "dist" / f"Luar-{VERSION}-seven-course-curricula.zip"
+    output = ROOT / "dist" / f"Codercraft-{VERSION}-seven-course-curricula.zip"
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in sorted((ROOT / "data/lessons").rglob("*.json")):
-            archive.write(path, "Luar/" + str(path.relative_to(ROOT)))
-        archive.write(ROOT/"UPDATE_0.4.md", "Luar/UPDATE_0.4.md")
+            archive.write(path, "Codercraft/" + str(path.relative_to(ROOT)))
+        archive.write(ROOT/"UPDATE_0.5.md", "Codercraft/UPDATE_0.5.md")
 
 
 def download(url, destination, digest):
@@ -113,7 +113,7 @@ def build():
     for name in ("AppRun", "luar.desktop"):
         shutil.copy2(ROOT / "packaging" / name, APPDIR / name)
     (APPDIR / "AppRun").chmod(0o755)
-    shutil.copy2(ROOT / "assets" / "luar.svg", APPDIR / "luar.svg")
+    shutil.copy2(ROOT / "assets" / "codercraft.svg", APPDIR / "codercraft.svg")
     # AppImage thumbnailers need PNG even though the app itself uses vector art.
     subprocess.run([str(interpreter), "-c",
         "import sys; from PySide6.QtGui import QGuiApplication,QImage,QPainter; "
@@ -121,9 +121,9 @@ def build():
         "app=QGuiApplication([]); image=QImage(256,256,QImage.Format.Format_ARGB32); "
         "image.fill(0); p=QPainter(image); QSvgRenderer(sys.argv[1]).render(p); "
         "p.end(); image.save(sys.argv[2])",
-        str(ROOT / "assets/luar.svg"), str(APPDIR / "luar.png")],
+        str(ROOT / "assets/codercraft.svg"), str(APPDIR / "codercraft.png")],
         env={**os.environ, "QT_QPA_PLATFORM": "offscreen"}, check=True)
-    shutil.copy2(APPDIR / "luar.png", APPDIR / ".DirIcon")
+    shutil.copy2(APPDIR / "codercraft.png", APPDIR / ".DirIcon")
     metainfo = APPDIR / "usr" / "share" / "metainfo"
     metainfo.mkdir(parents=True, exist_ok=True)
     shutil.copy2(ROOT / "packaging/luar.appdata.xml", metainfo / "luar.appdata.xml")
@@ -131,7 +131,7 @@ def build():
     download(TOOL_URL, tool, TOOL_SHA)
     download(RUNTIME_URL, runtime, RUNTIME_SHA)
     tool.chmod(0o755)
-    output = ROOT / "dist" / f"Luar-{VERSION}-x86_64.AppImage"
+    output = ROOT / "dist" / f"Codercraft-{VERSION}-x86_64.AppImage"
     output.parent.mkdir(exist_ok=True)
     env = {**os.environ, "ARCH": "x86_64", "APPIMAGE_EXTRACT_AND_RUN": "1"}
     # This local-first app has no published homepage/store identity yet. Preserve

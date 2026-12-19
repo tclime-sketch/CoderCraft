@@ -1,11 +1,11 @@
-# Luar
+# Codercraft
 
 **A little code. A little closer.** A local-first Python/PySide6 learning desktop,
 with DarkShadowShell-style rose glass, moonlit learning trails, and vector progress.
 
 ## This delivery
 
-Version **0.4.0, All Seven** includes the rose-glass desktop, constellation
+Version **0.5.0, All Seven** includes the rose-glass desktop, constellation
 endgame, all seven execution/validation adapters, and seven complete courses:
 
 - **Python:** 36 lessons across six levels, ending in the six-checkpoint Tkinter
@@ -40,11 +40,11 @@ four-part visual update.
 
 ## Run the AppImage
 
-The artifact is `dist/Luar-0.4.0-x86_64.AppImage`.
+The artifact is `dist/Codercraft-0.5.0-x86_64.AppImage`.
 
 ```bash
-chmod +x dist/Luar-0.4.0-x86_64.AppImage
-./dist/Luar-0.4.0-x86_64.AppImage
+chmod +x dist/Codercraft-0.5.0-x86_64.AppImage
+./dist/Codercraft-0.5.0-x86_64.AppImage
 ```
 
 Or make the downloaded file executable in your file manager, then double-click.
@@ -53,13 +53,13 @@ The SHA-256 checksum is next to the artifact:
 
 ```bash
 cd dist
-sha256sum -c Luar-0.4.0-x86_64.AppImage.sha256
+sha256sum -c Codercraft-0.5.0-x86_64.AppImage.sha256
 ```
 
 On systems without usable FUSE, use the built-in extraction fallback:
 
 ```bash
-APPIMAGE_EXTRACT_AND_RUN=1 ./dist/Luar-0.4.0-x86_64.AppImage
+APPIMAGE_EXTRACT_AND_RUN=1 ./dist/Codercraft-0.5.0-x86_64.AppImage
 ```
 
 Target: **x86_64 Linux, glibc 2.34+**, with a working graphical desktop and the
@@ -101,13 +101,13 @@ guidance rather than a traceback.
 
 Debian/Ubuntu: `sudo apt install build-essential rustc` installs the C/C++/Rust
 tools. Install the .NET **SDK**, not only the runtime, separately if desired.
-Luar does not install compilers, invoke a package manager, fetch packages, or
+Codercraft does not install compilers, invoke a package manager, fetch packages, or
 download NuGet dependencies. Mono supports older C# syntax; exercises for it
 must use compatible syntax. .NET projects target the highest installed SDK.
 
 WinForms GUI execution requires Windows. Linux checks can verify console code
 and extracted logic, not run Windows Forms. GTK, Qt, egui, and iced are optional
-course topics, not dependencies of Luar. Their guarded GUI examples supply
+course topics, not dependencies of Codercraft. Their guarded GUI examples supply
 console fallbacks for local checks; running those fallbacks does not verify
 external GUI branches.
 
@@ -151,7 +151,7 @@ a full power-loss guarantee. Platforms that refuse replacement report a save
 failure instead of deleting the original.
 
 The optional GTK lesson provides a real guarded GTK4 window example and local
-installation/compilation instructions. Inside Luar, its standard-C fallback runs
+installation/compilation instructions. Inside Codercraft, its standard-C fallback runs
 without GTK. Enable and link the GTK branch only when building it separately:
 
 ```bash
@@ -159,7 +159,7 @@ gcc -std=c17 -DLUAR_USE_GTK gtk_preview.c $(pkg-config --cflags --libs gtk4) -o 
 ./gtk_preview
 ```
 
-No GTK installation is required to finish Moon Tasks or use Luar.
+No GTK installation is required to finish Moon Tasks or use Codercraft.
 
 ## Learning
 
@@ -439,9 +439,9 @@ On x86_64 Linux with Python 3.12+ available to run the build script:
 python3 packaging/build_appimage.py
 ```
 
-The build also creates `dist/Luar-0.4.0-source.zip` with the complete source,
+The build also creates `dist/Codercraft-0.5.0-source.zip` with the complete source,
 curriculum, bundled font licenses, tests, and packaging scripts.
-`dist/Luar-0.4.0-seven-course-curricula.zip` contains full content catalogs for
+`dist/Codercraft-0.5.0-seven-course-curricula.zip` contains full content catalogs for
 review/backup, not an independently runnable update for the old engine. The
 0.3 four-part archives remain historical artifacts. Use the complete source
 archive or AppImage to install the new engine and all courses together.
@@ -449,7 +449,7 @@ archive or AppImage to install the new engine and all courses together.
 Verify the actual artifact's interpreter, installed-course answers/examples, and desktop:
 
 ```bash
-python3 packaging/verify_appimage.py dist/Luar-0.4.0-x86_64.AppImage
+python3 packaging/verify_appimage.py dist/Codercraft-0.5.0-x86_64.AppImage
 ```
 
 Build-time internet access downloads checksum-verified standalone CPython,
@@ -472,9 +472,9 @@ when ready to publish. A local build does not publish anything.
 DarkShadowShell's actual QML (`Card.qml`, `WPal.qml`, `Rail.qml`, `Theme.qml`, and
 `HomePage.qml`) informed the 26px rounded glass panels, subtle top-edge shine,
 pill navigation, tonal groups, type hierarchy, and emphasized short motion.
-Luar's QWidget implementation and moon art are original. The supplied screenshot's
+Codercraft's QWidget implementation and moon art are original. The supplied screenshot's
 rose accent now dominates tinted charcoal glass and luminous moon-white panels,
-with saturated blue-purple shadows retaining Luar's night identity. DarkShadowShell
+with saturated blue-purple shadows retaining Codercraft's night identity. DarkShadowShell
 derives its colors from wallpaper, so there is no single universal exact palette.
 
 See `THIRD_PARTY_NOTICES.md` and font licenses under `assets/fonts/`. PySide6/Qt

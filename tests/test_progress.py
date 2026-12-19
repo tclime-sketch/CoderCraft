@@ -44,6 +44,6 @@ def test_streak_dates(tmp_path):
 
 def test_xdg(monkeypatch, tmp_path):
     monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path))
-    assert data_dir() == tmp_path / "Luar"
+    assert data_dir() == tmp_path / "Codercraft"
     monkeypatch.setenv("XDG_DATA_HOME", "relative/path")
     assert data_dir().is_absolute()

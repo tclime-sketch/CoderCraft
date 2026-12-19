@@ -12,15 +12,15 @@ from ui.main_window import MainWindow
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Luar — a quiet place to learn to code")
+    parser = argparse.ArgumentParser(description="Codercraft — a quiet place to learn to code")
     parser.add_argument("--version", action="version", version=VERSION)
     parser.add_argument("--smoke-test", action="store_true", help="Render then exit without interaction")
     parser.add_argument("--screenshot", type=Path, help="Save a Home screenshot (test mode)")
     args = parser.parse_args()
     app = QApplication(sys.argv[:1])
-    app.setApplicationName("Luar")
+    app.setApplicationName("Codercraft")
     app.setDesktopFileName("luar")
-    app.setOrganizationName("Luar")
+    app.setOrganizationName("Codercraft")
     install_theme(app)
     try:
         window = MainWindow(show_errors=not args.smoke_test)
