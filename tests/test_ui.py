@@ -140,7 +140,7 @@ def test_finishing_capstone_celebrates_even_if_explored_early(window):
     window.celebrate.assert_called_once()
 
 
-@pytest.mark.parametrize("language", ["python", "c", "cpp", "csharp", "rust", "html", "css"])
+@pytest.mark.parametrize("language", ["python", "c", "cpp", "csharp", "rust", "html", "css", "javascript", "assembly"])
 def test_all_highlighters(app, language):
     document = QTextDocument()
     highlighter = Highlighter(document, language)
@@ -149,7 +149,7 @@ def test_all_highlighters(app, language):
     assert document.blockCount() == 5
 
 
-@pytest.mark.parametrize("course_id", ["cpp", "csharp", "rust", "html", "css"])
+@pytest.mark.parametrize("course_id", ["cpp", "csharp", "rust", "html", "css", "javascript", "assembly"])
 def test_new_course_navigation_and_capstone_fit_minimum_window(window, app, course_id):
     course = next(c for c in window.courses if c.id == course_id)
     window.select_course(course.id)

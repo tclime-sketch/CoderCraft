@@ -30,20 +30,21 @@ def test_each_course_is_complete_and_weekly_capable(course):
 
 def test_actual_seven_course_gate_and_no_fabricated_completion(tmp_path):
     store = ProgressStore(tmp_path)
+    required = [course for course in COURSES if course.id in PRESTIGE_COURSES]
     for course in COURSES:
         for lesson in course.lessons[:-1]:
             store.complete(course.id, lesson.id)
     store.sync_prestige(COURSES)
     assert store.prestige_state is None
-    for course in COURSES[:-1]:
+    for course in required[:-1]:
         store.complete(course.id, course.lessons[-1].id)
     store.sync_prestige(COURSES)
     assert store.prestige_state is None
-    final = COURSES[-1]
+    final = required[-1]
     store.complete(final.id, final.lessons[-1].id)
     store.sync_prestige(COURSES)
     assert store.prestige_state and store.stars == set(PRESTIGE_COURSES)
-    assert store.xp == sum(len(c.lessons) for c in COURSES)*25
+    assert store.xp == (sum(len(c.lessons) - 1 for c in COURSES) + len(required))*25
     store.close()
 
 

@@ -35,7 +35,7 @@ def test_existing_new_data_is_never_overwritten(tmp_path, monkeypatch):
     assert (tmp_path / "Luar").exists()
 
 
-@pytest.mark.parametrize("language", ["python", "c", "cpp", "csharp", "rust", "html", "css"])
+@pytest.mark.parametrize("language", ["python", "c", "cpp", "csharp", "rust", "html", "css", "javascript", "assembly"])
 def test_language_logos_render(language):
     app = QApplication.instance() or QApplication([])
     course = SimpleNamespace(language=language, title=language, symbol="?")

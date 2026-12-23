@@ -24,7 +24,7 @@ def test_challenge_is_persisted_stable_and_awards_once_per_week(tmp_path):
     unlock(store, courses)
     store.set("weekly_seed", "fixed-seed")
     challenge = ensure_weekly(store, courses, DAY)
-    assert challenge["payload"]["course"] in PRESTIGE_COURSES
+    assert challenge["payload"]["course"] in {course.id for course in courses}
     store.set("weekly_seed", "cannot-reroll-a-created-week")
     assert ensure_weekly(store, courses, DAY+timedelta(days=1)) == challenge
     store.save_weekly(challenge["week"], "weekly draft", 2)

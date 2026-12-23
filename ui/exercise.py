@@ -313,7 +313,8 @@ class Exercise(QWidget):
 
     def export(self):
         suffix = {"python": ".py", "c": ".c", "cpp": ".cpp", "csharp": ".cs",
-                  "rust": ".rs", "html": ".html", "css": ".css"}[self.course.language]
+                  "rust": ".rs", "html": ".html", "css": ".css",
+                  "javascript": ".cjs", "assembly": ".asm"}[self.course.language]
         bundled = bool(self.lesson.exercise.get("companion_files"))
         name, _ = QFileDialog.getSaveFileName(
             self, tr("export_title"), self.lesson.id+(".zip" if bundled else suffix),

@@ -1,0 +1,8 @@
+{
+  "templates": [
+    {
+      "lesson": "counted-loop",
+      "generator": "assembly_sum"
+    }
+  ]
+}

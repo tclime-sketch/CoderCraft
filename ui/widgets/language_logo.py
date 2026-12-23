@@ -15,7 +15,7 @@ def language_logo(course, size=46):
     badge.setStyleSheet(
         f"color: {ACCENT}; background: {background}; border-radius: 12px;")
     # Only canonical names may select an asset; custom course IDs are not paths.
-    if course.language in {"python", "c", "cpp", "csharp", "rust", "html", "css"}:
+    if course.language in {"python", "c", "cpp", "csharp", "rust", "html", "css", "javascript", "assembly"}:
         icon = QIcon(str(ASSETS / "languages" / f"{course.language}.svg"))
         pixmap = icon.pixmap(size - 10, size - 10)
         if not pixmap.isNull():

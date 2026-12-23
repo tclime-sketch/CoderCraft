@@ -13,8 +13,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install Qt platform dependencies
-        run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libxcb-cursor0 libxkbcommon-x11-0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Qt platform and exercise dependencies
+        run: sudo apt-get update && sudo apt-get install -y nasm gcc libegl1 libgl1 libxkbcommon0 libxcb-cursor0 libxkbcommon-x11-0
+      - name: Require exercise runtimes
+        run: |
+          nasm -v
+          gcc -dumpmachine
+          node --version
       - name: Prepare standalone runtime
         run: python packaging/build_appimage.py --prepare-only
       - name: Test
@@ -26,7 +34,7 @@ jobs:
       - name: Verify packaged exercises and desktop
         run: python packaging/verify_appimage.py dist/Codercraft-*-x86_64.AppImage
       - name: Include release documentation
-        run: cp README.md UPDATE_0.6.md dist/
+        run: cp README.md UPDATE_0.7.md dist/
       - uses: actions/upload-artifact@v4
         with:
           name: Codercraft-linux
@@ -40,12 +48,30 @@ jobs:
         with:
           python-version: "3.12"
           architecture: x64
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: msys2/setup-msys2@v2
+        id: msys2
+        with:
+          msystem: MINGW64
+          update: true
+          install: mingw-w64-x86_64-gcc mingw-w64-x86_64-nasm
+      - name: Expose native Windows exercise tools
+        shell: pwsh
+        run: |
+          Add-Content -Path $env:GITHUB_PATH -Value "${{ steps.msys2.outputs.msys2-location }}\mingw64\bin"
+      - name: Require exercise runtimes
+        run: |
+          nasm -v
+          gcc -dumpmachine
+          node --version
       - name: Install build dependencies
         run: python -m pip install -r requirements-dev.txt
-      - name: Test portable packaging helpers
+      - name: Test portable packaging helpers and new courses
         env:
           QT_QPA_PLATFORM: offscreen
-        run: python -m pytest -q tests/test_windows_packaging.py
+        run: python -m pytest -q tests/test_windows_packaging.py tests/test_assembly.py tests/test_javascript.py
       - name: Build and verify Windows portable package
         run: python packaging/build_windows.py
       - uses: actions/upload-artifact@v4
@@ -75,5 +101,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" dist/* \
-            --verify-tag --title "Codercraft ${GITHUB_REF_NAME#v}" \
-            --notes-file UPDATE_0.6.md
+            --verify-tag --title "Codercraft 0.7.0 — JavaScript & Assembly" \
+            --notes-file UPDATE_0.7.md

@@ -8,6 +8,7 @@ from core.markup_checks import check_css, check_html
 from core.models import CheckResult, Lesson
 from core.runners import runner_for
 from core.source_checks import check_source
+from core.source_export import validate_bundle
 from strings import tr
 
 
@@ -51,6 +52,17 @@ def check(language: str, lesson: Lesson, source: str, cancel: threading.Event | 
                 return CheckResult("cancelled", tr("cancelled"))
             directory = Path(temporary) / str(index)
             directory.mkdir()
+            if language == "javascript":
+                # Exported CommonJS projects use the same local companions during
+                # checks. Validate paths before writing anything outside the editor.
+                try:
+                    validate_bundle(lesson.exercise)
+                except ValueError as error:
+                    return CheckResult("error", str(error))
+                for name, content in lesson.exercise.get("companion_files", {}).items():
+                    path = directory / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text(content, encoding="utf-8")
             result = runner_for(language).run(
                 source, directory, test.get("stdin", ""), test.get("assertions", ""), cancel)
             if result.status != "ok":

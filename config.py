@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 
 APP_NAME = "Codercraft"
-VERSION = "0.6.0"
+VERSION = "0.7.0"
 ROOT = Path(__file__).resolve().parent
 LESSONS = ROOT / "data" / "lessons"
 ASSETS = ROOT / "assets"

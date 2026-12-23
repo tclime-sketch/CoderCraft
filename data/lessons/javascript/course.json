@@ -1,0 +1,999 @@
+{
+  "id": "javascript",
+  "title": "JavaScript",
+  "language": "javascript",
+  "symbol": "JS",
+  "order": 8,
+  "description": "Learn JavaScript locally, from console messages to async functions and a persistent task app.",
+  "outcome": "Build Moon Tasks, an exportable Node.js command-line organizer with JSON storage.",
+  "levels": [
+    {
+      "id": "first-lines",
+      "title": "Your first JavaScript",
+      "description": "Messages, named values, arithmetic, and text.",
+      "lessons": [
+        {
+          "id": "hello",
+          "title": "Your first console message",
+          "minutes": 6,
+          "theory": "JavaScript gives instructions to a computer. In this course, Node.js runs your code locally; a browser is not involved. Install Node.js 20+ separately if the Run button reports it missing. No npm packages or network access are needed for these lessons.\n\nconsole.log(value) prints a value followed by a newline. Text uses matching quotes. Statements run from top to bottom. Try predicting the two lines below before running them.\n\nOur exported programs use the .cjs extension (CommonJS). Run them with node filename.cjs. Browser-only objects such as document, window, and prompt do not exist here.",
+          "examples": [
+            {
+              "code": "console.log('Hello, tortoise!');",
+              "output": "Hello, tortoise!\n",
+              "annotation": "The quotes describe text; they are not printed."
+            },
+            {
+              "code": "console.log('Read');\nconsole.log('Build');",
+              "output": "Read\nBuild\n",
+              "annotation": "Two calls produce two lines, in order."
+            }
+          ],
+          "mistakes": "JavaScript is case-sensitive: use console.log, not Console.Log. Close both quotes and parentheses.",
+          "project": "",
+          "exercise": {
+            "task": "Use two console.log calls. Print Hello, moon! then I am learning JavaScript. on separate lines.",
+            "starter": "// Write two messages below.\n",
+            "solution": "console.log('Hello, moon!');\nconsole.log('I am learning JavaScript.');",
+            "tests": [
+              {
+                "stdin": "",
+                "stdout": "Hello, moon!\nI am learning JavaScript.\n"
+              }
+            ],
+            "hints": [
+              "Each console.log prints one line.",
+              "Put each message inside matching quotes.",
+              "Match capitalization, punctuation, and the order of the two messages."
+            ],
+            "why": "Your program prints two separate messages in the requested order.",
+            "rules": []
+          }
+        },
+        {
+          "id": "bindings",
+          "title": "Keep a value with const and let",
+          "minutes": 6,
+          "theory": "A binding is a name for a value. const name = 'Ada' creates a binding you cannot reassign. let steps = 1 creates one you can update. Prefer const until reassignment is needed.\n\nThe equals sign assigns; it is not an equality test. A declaration gives a name its first value; steps = steps + 1 reads the old value and assigns the result. console.log can display the result.\n\nconst does not freeze objects or arrays; it only prevents replacing the binding. We will explore objects later. Here, use a number and notice how it changes.",
+          "examples": [
+            {
+              "code": "const language = 'JavaScript';\nconsole.log(language);",
+              "output": "JavaScript\n",
+              "annotation": "The name language refers to one string."
+            },
+            {
+              "code": "let steps = 2;\nsteps = steps + 3;\nconsole.log(steps);",
+              "output": "5\n",
+              "annotation": "The right side is calculated before the new value is assigned."
+            }
+          ],
+          "mistakes": "Do not redeclare the same let name in the same scope. A quoted '5' is text, not the number 5.",
+          "project": "",
+          "exercise": {
+            "task": "Create a score starting at 7, increase it by 3, then print the final score (10).",
+            "starter": "let score = 7;\n// Increase score, then print it.\n",
+            "solution": "let score = 7;\nscore += 3;\nconsole.log(score);",
+            "tests": [
+              {
+                "stdin": "",
+                "stdout": "10\n"
+              }
+            ],
+            "hints": [
+              "Use let for a value you reassign.",
+              "score += 3 adds three to the old value.",
+              "Print score after changing it."
+            ],
+            "why": "The binding retains the updated numeric score.",
+            "rules": []
+          }
+        },
+        {
+          "id": "numbers",
+          "title": "Turn input text into a number",
+          "minutes": 6,
+          "theory": "A console exercise receives text on standard input. The supplied fs.readFileSync(0, 'utf8') reads all of it; 0 means the input stream. trim() removes surrounding whitespace. You do not need to memorize this input boilerplate yet.\n\nNumber(text) converts numeric text. Without conversion, '4' + 1 becomes '41'. With conversion, Number('4') + 1 becomes 5. Multiplication and subtraction also work on numbers. Math.floor(value) rounds downward; % gives the remainder.\n\nThe checker supplies the input automatically, so do not print an input prompt. Here the task guarantees a valid nonnegative whole number.",
+          "examples": [
+            {
+              "code": "const minutes = Number('12');\nconsole.log(Math.floor(minutes / 5));",
+              "output": "2\n",
+              "annotation": "Twelve minutes contain two complete five-minute sessions."
+            },
+            {
+              "code": "console.log(12 % 5);\nconsole.log(Number('4') + 1);",
+              "output": "2\n5\n",
+              "annotation": "Remainder and explicit conversion solve different parts of a calculation."
+            }
+          ],
+          "mistakes": "Printing a prompt adds output the checker did not request. Number('') is 0, not missing input.",
+          "project": "",
+          "exercise": {
+            "task": "Read a whole number of minutes (0–120). Print the number of complete five-minute sessions, then leftover minutes, each on its own line.",
+            "starter": "const fs = require('node:fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Convert input and calculate the two values.\n",
+            "solution": "const fs = require('node:fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\nconst minutes = Number(input);\nconsole.log(Math.floor(minutes / 5));\nconsole.log(minutes % 5);",
+            "tests": [
+              {
+                "stdin": "12\n",
+                "stdout": "2\n2\n"
+              },
+              {
+                "stdin": "0\n",
+                "stdout": "0\n0\n"
+              },
+              {
+                "stdin": "120\n",
+                "stdout": "24\n0\n"
+              }
+            ],
+            "hints": [
+              "Convert input with Number.",
+              "Use Math.floor(minutes / 5) and minutes % 5.",
+              "Print sessions first and the remainder second."
+            ],
+            "why": "Explicit conversion lets the same program calculate results for different inputs.",
+            "rules": []
+          }
+        },
+        {
+          "id": "strings",
+          "title": "Trim and combine text",
+          "minutes": 6,
+          "theory": "Strings hold text. trim() returns a new string without leading or trailing whitespace; it does not change the original. toUpperCase() also returns new text.\n\nA template literal uses backticks, not single quotes. Inside it, ${expression} inserts a value. For example, `Hello, ${name}!` combines fixed punctuation with a variable. The + operator can also concatenate strings.\n\nThis lesson's input is one name, possibly surrounded by spaces. The checker deliberately tries different names so a hard-coded greeting will not work.",
+          "examples": [
+            {
+              "code": "const name = '  Ada  '.trim();\nconsole.log(`Hello, ${name}!`);",
+              "output": "Hello, Ada!\n",
+              "annotation": "Only surrounding spaces are removed; the name is inserted between fixed words."
+            },
+            {
+              "code": "const word = 'moon';\nconsole.log(word.toUpperCase());\nconsole.log(word);",
+              "output": "MOON\nmoon\n",
+              "annotation": "The returned uppercase string does not overwrite the original binding."
+            }
+          ],
+          "mistakes": "Single-quoted strings do not interpolate ${name}. Use backticks or concatenate with +.",
+          "project": "",
+          "exercise": {
+            "task": "Read a name, trim surrounding whitespace, and print Welcome, NAME! with the actual name.",
+            "starter": "const fs = require('node:fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Build the greeting from input.\n",
+            "solution": "const fs = require('node:fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\nconsole.log(`Welcome, ${input}!`);",
+            "tests": [
+              {
+                "stdin": "  Ada  \n",
+                "stdout": "Welcome, Ada!\n"
+              },
+              {
+                "stdin": "Lin\n",
+                "stdout": "Welcome, Lin!\n"
+              }
+            ],
+            "hints": [
+              "The supplied input variable is already trimmed.",
+              "Use a template literal or string concatenation.",
+              "Keep the comma, one space, and final exclamation mark."
+            ],
+            "why": "The greeting uses the supplied name instead of a fixed example.",
+            "rules": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "decisions",
+      "title": "Choices and repetition",
+      "description": "Validate input and trace loops step by step.",
+      "lessons": [
+        {
+          "id": "choices",
+          "title": "Choose a branch",
+          "minutes": 6,
+          "theory": "if runs a block only when its condition is true. else supplies the alternative. A function receives a value through a parameter and sends its answer back with return.\n\nComparison operators such as >= produce booleans. Use === to compare without type coercion: 5 === '5' is false. Braces group the statements for a branch.\n\nThe starter exports a function through module.exports. The checker imports this object and calls the function with several inputs; leave that last line in place.",
+          "examples": [
+            {
+              "code": "const minutes = 4;\nif (minutes >= 5) console.log('Study');\nelse console.log('Rest');",
+              "output": "Rest\n",
+              "annotation": "The condition is false, so only the else branch runs."
+            },
+            {
+              "code": "console.log(5 === '5');\nconsole.log(5 >= 5);",
+              "output": "false\ntrue\n",
+              "annotation": "Strict equality checks type as well as value; >= includes the boundary."
+            }
+          ],
+          "mistakes": "An assignment (=) changes a value; strict equality (===) compares values.",
+          "project": "",
+          "exercise": {
+            "task": "Implement advice(minutes): return 'Study' for minutes >= 5 and 'Rest' otherwise. Keep module.exports so the checker can call advice directly. Do not print inside the function.",
+            "starter": "function advice(minutes) {\n  // Implement the behavior described above.\n}\nmodule.exports = { advice };\n",
+            "solution": "function advice(minutes) {\n  return minutes >= 5 ? 'Study' : 'Rest';\n}\nmodule.exports = { advice };\n",
+            "tests": [
+              {
+                "assertions": "assert.equal(learner.advice(4), 'Rest');\nassert.equal(learner.advice(5), 'Study');\nassert.equal(learner.advice(40), 'Study');",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Compare minutes with 5.",
+              "Use if/else or a conditional expression.",
+              "Return the word; do not console.log it."
+            ],
+            "why": "Both branches and the boundary behave correctly.",
+            "rules": []
+          }
+        },
+        {
+          "id": "validation",
+          "title": "Validate before using a value",
+          "minutes": 6,
+          "theory": "JavaScript numbers include NaN and Infinity. A value that looks numeric may be text. Number.isInteger(value) checks for an actual finite integer without converting strings.\n\nUse && when every condition must be true and || when either can be true. A score valid from 0 through 100 needs a type/integer check and both bounds. Check before doing later work, rather than silently accepting a bad input.\n\nTry the endpoints, a decimal, and a string in your head. A strong condition handles all of them instead of matching only one sample.",
+          "examples": [
+            {
+              "code": "console.log(Number.isInteger(3));\nconsole.log(Number.isInteger('3'));",
+              "output": "true\nfalse\n",
+              "annotation": "Integer validation is not the same thing as converting numeric text."
+            },
+            {
+              "code": "const n = 8;\nconsole.log(n >= 0 && n <= 10);",
+              "output": "true\n",
+              "annotation": "Both bounds must hold at the same time."
+            }
+          ],
+          "mistakes": "Do not use value >= 0 || value <= 100: that accepts almost every number.",
+          "project": "",
+          "exercise": {
+            "task": "Implement validScore(value): true only for integer numbers from 0 through 100 inclusive. Keep module.exports so the checker can call validScore directly. Do not print inside the function.",
+            "starter": "function validScore(value) {\n  // Implement the behavior described above.\n}\nmodule.exports = { validScore };\n",
+            "solution": "function validScore(value) {\n  return Number.isInteger(value) && value >= 0 && value <= 100;\n}\nmodule.exports = { validScore };\n",
+            "tests": [
+              {
+                "assertions": "for (const n of [0, 50, 100]) assert.equal(learner.validScore(n), true);\nfor (const n of [-1, 101, 2.5, '5', null, NaN, Infinity]) assert.equal(learner.validScore(n), false);",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Start with Number.isInteger(value).",
+              "Join all three conditions with &&.",
+              "Include both endpoints using >= and <=."
+            ],
+            "why": "Validation rejects coercion and out-of-range values.",
+            "rules": []
+          }
+        },
+        {
+          "id": "for-loops",
+          "title": "Add a sequence one step at a time",
+          "minutes": 6,
+          "theory": "A for loop groups a starting value, a condition, and an update. for (let i = 1; i <= n; i++) visits 1 through n. The body runs once for each included value.\n\nPut an accumulator outside the loop: let total = 0. Add the current i inside it, then print total after the loop. If you reset total inside the body, you lose earlier additions.\n\nFor n = 3, trace total as 0 → 1 → 3 → 6. For n = 0, the condition is false immediately and the total stays 0. These boundary cases explain the result without guessing.",
+          "examples": [
+            {
+              "code": "for (let i = 1; i <= 3; i++) console.log(i);",
+              "output": "1\n2\n3\n",
+              "annotation": "The update increases i after each iteration."
+            },
+            {
+              "code": "let total = 0;\nfor (let i = 1; i <= 3; i++) total += i;\nconsole.log(total);",
+              "output": "6\n",
+              "annotation": "The accumulator remembers every earlier contribution."
+            }
+          ],
+          "mistakes": "Using i < n omits n. Printing inside the loop produces many lines instead of one total.",
+          "project": "",
+          "exercise": {
+            "task": "Read n (an integer from 0 to 80). Add all integers from 1 through n and print the total once.",
+            "starter": "const fs = require('node:fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\nconst n = Number(input);\nlet total = 0;\n// Accumulate, then print.\n",
+            "solution": "const fs = require('node:fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\nconst n = Number(input);\nlet total = 0;\nfor (let i = 1; i <= n; i++) total += i;\nconsole.log(total);",
+            "tests": [
+              {
+                "stdin": "4\n",
+                "stdout": "10\n"
+              },
+              {
+                "stdin": "0\n",
+                "stdout": "0\n"
+              },
+              {
+                "stdin": "80\n",
+                "stdout": "3240\n"
+              }
+            ],
+            "hints": [
+              "Start total at zero before the loop.",
+              "Visit every i from 1 through n, inclusive.",
+              "Add i each iteration, and print after the loop."
+            ],
+            "why": "Each integer contributes exactly once, including correct behavior for an empty range.",
+            "rules": []
+          }
+        },
+        {
+          "id": "while-loops",
+          "title": "Repeat until a condition changes",
+          "minutes": 6,
+          "theory": "A while loop tests its condition before each iteration. It is useful when you describe a stopping condition instead of an entire collection.\n\nA countdown changes its counter so it can stop. Trace remaining = 2: print 2, reduce to 1, print 1, reduce to 0, stop. The loop should not print 0 if its condition is remaining > 0.\n\nCodercraft stops long-running programs after ten seconds. A timeout is a clue to inspect the condition and update, not a judgment about your ability.",
+          "examples": [
+            {
+              "code": "let remaining = 2;\nwhile (remaining > 0) {\n  console.log(remaining);\n  remaining--;\n}",
+              "output": "2\n1\n",
+              "annotation": "The decrement moves the counter toward the stopping condition."
+            },
+            {
+              "code": "let remaining = 0;\nwhile (remaining > 0) console.log(remaining);\nconsole.log('Go!');",
+              "output": "Go!\n",
+              "annotation": "A loop may run zero times; the following statement still runs."
+            }
+          ],
+          "mistakes": "Forgetting remaining-- creates an infinite loop. Keep the final Go! outside the body.",
+          "project": "",
+          "exercise": {
+            "task": "Read n (0–5). Print a countdown from n to 1, one value per line, then print Go!.",
+            "starter": "const fs = require('node:fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\nlet remaining = Number(input);\n// Count down, then print Go!.\n",
+            "solution": "const fs = require('node:fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\nlet remaining = Number(input);\nwhile (remaining > 0) {\n  console.log(remaining);\n  remaining--;\n}\nconsole.log('Go!');",
+            "tests": [
+              {
+                "stdin": "3\n",
+                "stdout": "3\n2\n1\nGo!\n"
+              },
+              {
+                "stdin": "0\n",
+                "stdout": "Go!\n"
+              }
+            ],
+            "hints": [
+              "Repeat while remaining > 0.",
+              "Print the number before decreasing it.",
+              "After the loop, console.log('Go!')."
+            ],
+            "why": "The counter terminates and the final message is printed once.",
+            "rules": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "collections",
+      "title": "Functions and collections",
+      "description": "Reusable logic, arrays, objects, and transformations.",
+      "lessons": [
+        {
+          "id": "functions",
+          "title": "Return a useful result",
+          "minutes": 6,
+          "theory": "A function bundles one job behind a name. Parameters receive input; return sends a result to the caller. A function without return produces undefined, even if it prints something.\n\nKeep calculation separate from display. A sessions(minutes) function can return a count while a caller decides whether to print it. This makes the same logic reusable in a console app, a test, or a later web interface.\n\nThe checker calls exported functions directly. Seeing no sample stdout is normal: these checks verify returned values instead.",
+          "examples": [
+            {
+              "code": "function double(n) { return n * 2; }\nconsole.log(double(4));",
+              "output": "8\n",
+              "annotation": "The caller receives the returned number and prints it."
+            },
+            {
+              "code": "function greeting(name) { return `Hi, ${name}`; }\nconsole.log(greeting('Ada'));",
+              "output": "Hi, Ada\n",
+              "annotation": "The same function can work with another name."
+            }
+          ],
+          "mistakes": "return ends the current function. console.log is not a substitute for returning.",
+          "project": "",
+          "exercise": {
+            "task": "Implement sessions(minutes): return 0 for negative minutes, otherwise Math.floor(minutes / 5). Keep module.exports so the checker can call sessions directly. Do not print inside the function.",
+            "starter": "function sessions(minutes) {\n  // Implement the behavior described above.\n}\nmodule.exports = { sessions };\n",
+            "solution": "function sessions(minutes) {\n  return minutes < 0 ? 0 : Math.floor(minutes / 5);\n}\nmodule.exports = { sessions };\n",
+            "tests": [
+              {
+                "assertions": "assert.equal(learner.sessions(-4), 0);\nassert.equal(learner.sessions(0), 0);\nassert.equal(learner.sessions(12), 2);\nassert.equal(learner.sessions(25), 5);",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Handle the negative case first.",
+              "Divide by five and round downward.",
+              "Return the result without printing."
+            ],
+            "why": "The helper returns a reusable value for any valid input.",
+            "rules": []
+          }
+        },
+        {
+          "id": "arrays",
+          "title": "Walk through a list",
+          "minutes": 6,
+          "theory": "An array is an ordered list: ['read', 'code']. Indices start at 0, and length counts items. The last index is length - 1. Accessing a missing index produces undefined.\n\nfor (const value of values) visits each value without managing an index. Use it when you need the contents rather than their positions. An empty array has no iterations, so an accumulator stays at its initial value.\n\nAvoid changing an input array unless the task specifically asks for mutation.",
+          "examples": [
+            {
+              "code": "const topics = ['read', 'code'];\nconsole.log(topics[0]);\nconsole.log(topics.length);",
+              "output": "read\n2\n",
+              "annotation": "The first item is index zero; there are two items."
+            },
+            {
+              "code": "let total = 0;\nfor (const n of [2, 4, 6]) total += n;\nconsole.log(total);",
+              "output": "12\n",
+              "annotation": "for...of visits values directly."
+            }
+          ],
+          "mistakes": "for...in visits keys, not array values. Prefer for...of for this sum.",
+          "project": "",
+          "exercise": {
+            "task": "Implement totalMinutes(values): return the sum of an array of numbers, with 0 for an empty array. Keep module.exports so the checker can call totalMinutes directly. Do not print inside the function.",
+            "starter": "function totalMinutes(values) {\n  // Implement the behavior described above.\n}\nmodule.exports = { totalMinutes };\n",
+            "solution": "function totalMinutes(values) {\n  let total = 0;\n  for (const value of values) total += value;\n  return total;\n}\nmodule.exports = { totalMinutes };\n",
+            "tests": [
+              {
+                "assertions": "assert.equal(learner.totalMinutes([]), 0);\nassert.equal(learner.totalMinutes([2,4,6]), 12);\nconst a = [10,-3,1]; assert.equal(learner.totalMinutes(a), 8); assert.deepEqual(a, [10,-3,1]);",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Create an accumulator initialized to zero.",
+              "Add each numeric value, not its index.",
+              "Return the accumulator after the loop."
+            ],
+            "why": "The sum works for empty and nonempty lists without mutation.",
+            "rules": []
+          }
+        },
+        {
+          "id": "objects",
+          "title": "Give related data a shape",
+          "minutes": 6,
+          "theory": "An object groups named properties: { title: 'Read', done: false }. Use task.title to read the title, or task['title'] for a computed key.\n\nProperty names describe roles more clearly than unrelated array positions. A task's done property is a boolean, so an if statement can turn it into a status word.\n\nconst task prevents replacing the binding, but task.done = true still mutates the object. This lesson only reads properties, leaving the input unchanged.",
+          "examples": [
+            {
+              "code": "const task = {title: 'Read', done: false};\nconsole.log(task.title);",
+              "output": "Read\n",
+              "annotation": "A descriptive property name explains what the text represents."
+            },
+            {
+              "code": "const task = {title: 'Code', done: true};\nconsole.log(task.done ? 'done' : 'open');",
+              "output": "done\n",
+              "annotation": "The conditional chooses a label without modifying the task."
+            }
+          ],
+          "mistakes": "A property named done is different from the string 'done'. Do not overwrite the input to format it.",
+          "project": "",
+          "exercise": {
+            "task": "Implement describeTask(task): return 'TITLE [done]' if task.done is true, else 'TITLE [open]'. Keep module.exports so the checker can call describeTask directly. Do not print inside the function.",
+            "starter": "function describeTask(task) {\n  // Implement the behavior described above.\n}\nmodule.exports = { describeTask };\n",
+            "solution": "function describeTask(task) {\n  return `${task.title} [${task.done ? 'done' : 'open'}]`;\n}\nmodule.exports = { describeTask };\n",
+            "tests": [
+              {
+                "assertions": "const a = {title:'Read', done:false}; assert.equal(learner.describeTask(a), 'Read [open]');\nassert.deepEqual(a, {title:'Read',done:false});\nassert.equal(learner.describeTask({title:'Code',done:true}), 'Code [done]');",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Read task.title and task.done.",
+              "Choose one status word from the boolean.",
+              "Combine the title, one space, and a bracketed status."
+            ],
+            "why": "Objects keep the data readable while formatting stays separate.",
+            "rules": []
+          }
+        },
+        {
+          "id": "transformations",
+          "title": "Filter, then map",
+          "minutes": 6,
+          "theory": "filter keeps items whose callback returns true. map transforms each retained item into a new value. Neither method changes the original array by itself.\n\nAn arrow function such as task => task.title returns an expression. With braces, write an explicit return: task => { return task.title; }.\n\nFor a list of tasks, first filter for !task.done, then map to task.title. The order of retained tasks is preserved. An empty list produces another empty list.",
+          "examples": [
+            {
+              "code": "console.log([1,2,3,4].filter(n => n > 2).join(','));",
+              "output": "3,4\n",
+              "annotation": "Only items whose condition is true survive."
+            },
+            {
+              "code": "console.log(['read','code'].map(word => word.toUpperCase()).join(','));",
+              "output": "READ,CODE\n",
+              "annotation": "map returns a transformed array in the same order."
+            }
+          ],
+          "mistakes": "An arrow body with braces needs return. filter should keep tasks, not return their titles.",
+          "project": "",
+          "exercise": {
+            "task": "Implement openTitles(tasks): return a new array of titles for tasks whose done property is false. Keep module.exports so the checker can call openTitles directly. Do not print inside the function.",
+            "starter": "function openTitles(tasks) {\n  // Implement the behavior described above.\n}\nmodule.exports = { openTitles };\n",
+            "solution": "function openTitles(tasks) {\n  return tasks.filter(task => !task.done).map(task => task.title);\n}\nmodule.exports = { openTitles };\n",
+            "tests": [
+              {
+                "assertions": "const tasks = [{title:'A',done:false},{title:'B',done:true},{title:'C',done:false}];\nassert.deepEqual(learner.openTitles(tasks), ['A','C']);\nassert.deepEqual(learner.openTitles([]), []);\nassert.equal(tasks.length, 3); assert.equal(tasks[0].done, false);",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Keep tasks with !task.done.",
+              "Map each retained task to its title.",
+              "Return the resulting array, not joined text."
+            ],
+            "why": "Filtering and transformation each do one clear job.",
+            "rules": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "local-data",
+      "title": "Working with local data",
+      "description": "JSON, failures, files, and CommonJS modules.",
+      "lessons": [
+        {
+          "id": "json",
+          "title": "Convert between JSON and values",
+          "minutes": 6,
+          "theory": "JSON is text for data exchange. JSON.stringify(value) creates JSON text; JSON.parse(text) reads it back into JavaScript values. JSON has arrays, objects, strings, numbers, booleans, and null, but not functions.\n\nObject keys and strings in JSON require double quotes. Invalid JSON throws an exception; we will handle failures next. For now the input is guaranteed to be an array of task objects.\n\nKeep parsing separate from a later file operation. JSON.parse reads text, not a path.",
+          "examples": [
+            {
+              "code": "const text = JSON.stringify({title: 'Read', done: false});\nconsole.log(text);",
+              "output": "{\"title\":\"Read\",\"done\":false}\n",
+              "annotation": "stringify produces a textual representation."
+            },
+            {
+              "code": "const tasks = JSON.parse('[{\"title\":\"Code\",\"done\":true}]');\nconsole.log(tasks[0].title);",
+              "output": "Code\n",
+              "annotation": "After parsing, normal array and object operations apply."
+            }
+          ],
+          "mistakes": "JSON.parse is not eval. Do not execute data as code, and do not expect parse to read a file.",
+          "project": "",
+          "exercise": {
+            "task": "Implement readTitles(text): parse a JSON array of task objects and return their titles as an array. Keep module.exports so the checker can call readTitles directly. Do not print inside the function.",
+            "starter": "function readTitles(text) {\n  // Implement the behavior described above.\n}\nmodule.exports = { readTitles };\n",
+            "solution": "function readTitles(text) {\n  return JSON.parse(text).map(task => task.title);\n}\nmodule.exports = { readTitles };\n",
+            "tests": [
+              {
+                "assertions": "assert.deepEqual(learner.readTitles('[]'), []);\nassert.deepEqual(learner.readTitles('[{\"title\":\"A\"},{\"title\":\"B\"}]'), ['A','B']);",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Call JSON.parse on the text parameter.",
+              "Use map to select the title properties.",
+              "Return an array, not a JSON string."
+            ],
+            "why": "Parsing and transforming remain separate operations.",
+            "rules": []
+          }
+        },
+        {
+          "id": "exceptions",
+          "title": "Recover from bad input",
+          "minutes": 6,
+          "theory": "try runs code that may fail. catch receives an exception if something throws. JSON.parse throws for malformed data; accessing a property on null also throws.\n\nA catch block is not validation by itself. After parsing, use Array.isArray to check the expected shape. A valid JSON object is not automatically a valid task list.\n\nReturn a fresh empty array when this task cannot recover the expected list. Later project code will validate each item rather than silently trusting file contents.",
+          "examples": [
+            {
+              "code": "try { JSON.parse('{bad'); }\ncatch (error) { console.log('Invalid JSON'); }",
+              "output": "Invalid JSON\n",
+              "annotation": "Control moves to catch instead of continuing after the failed parse."
+            },
+            {
+              "code": "console.log(Array.isArray([]));\nconsole.log(Array.isArray({}));",
+              "output": "true\nfalse\n",
+              "annotation": "A shape check distinguishes arrays from other valid JSON values."
+            }
+          ],
+          "mistakes": "Do not catch and ignore every error in a real app. Use a documented fallback for this specific operation.",
+          "project": "",
+          "exercise": {
+            "task": "Implement safeList(text): return the parsed value if it is an array, else []; return [] for invalid JSON. Keep module.exports so the checker can call safeList directly. Do not print inside the function.",
+            "starter": "function safeList(text) {\n  // Implement the behavior described above.\n}\nmodule.exports = { safeList };\n",
+            "solution": "function safeList(text) {\n  try {\n    const value = JSON.parse(text);\n    return Array.isArray(value) ? value : [];\n  } catch (error) {\n    return [];\n  }\n}\nmodule.exports = { safeList };\n",
+            "tests": [
+              {
+                "assertions": "assert.deepEqual(learner.safeList('[1,2]'), [1,2]);\nfor (const text of ['oops','null','{}','42']) assert.deepEqual(learner.safeList(text), []);",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Wrap parsing in try/catch.",
+              "Check Array.isArray before accepting the value.",
+              "Return [] both for parse failures and wrong shapes."
+            ],
+            "why": "Bad text and unexpected shapes have explicit outcomes.",
+            "rules": []
+          }
+        },
+        {
+          "id": "files",
+          "title": "Read and write local files",
+          "minutes": 6,
+          "theory": "Node.js provides built-in modules through require. const fs = require('node:fs') loads file operations without downloading anything. writeFileSync(path, text, 'utf8') writes text; readFileSync(path, 'utf8') returns it.\n\nA relative path is resolved from the process's working directory, not the source file's folder. Always use the caller-supplied path. Writing may replace an existing file.\n\nThe checker runs each test in a temporary directory, but your code still has your user permissions. These directories and timeouts are safeguards, not a sandbox.",
+          "examples": [
+            {
+              "code": "const fs = require('node:fs');\nfs.writeFileSync('note.txt', 'moon', 'utf8');\nconsole.log(fs.readFileSync('note.txt', 'utf8'));",
+              "output": "moon\n",
+              "annotation": "The same path identifies the written and read file."
+            },
+            {
+              "code": "const path = require('node:path');\nconsole.log(path.basename('notes.json'));",
+              "output": "notes.json\n",
+              "annotation": "A built-in path helper works without any npm package."
+            }
+          ],
+          "mistakes": "Do not hard-code a path or write to a user's home directory. File operations can throw if permissions fail.",
+          "project": "",
+          "exercise": {
+            "task": "Implement saveNote(path, text): write text using UTF-8, then return the exact text read back from that path. Keep module.exports so the checker can call saveNote directly. Do not print inside the function.",
+            "starter": "function saveNote(path, text) {\n  // Implement the behavior described above.\n}\nmodule.exports = { saveNote };\n",
+            "solution": "function saveNote(path, text) {\n  const fs = require('node:fs');\n  fs.writeFileSync(path, text, 'utf8');\n  return fs.readFileSync(path, 'utf8');\n}\nmodule.exports = { saveNote };\n",
+            "tests": [
+              {
+                "assertions": "const fs = require('node:fs');\nassert.equal(learner.saveNote('one.txt','Olá, moon!\\n'), 'Olá, moon!\\n');\nassert.equal(fs.readFileSync('one.txt','utf8'), 'Olá, moon!\\n');\nassert.equal(learner.saveNote('two.txt','second'), 'second');\nassert.equal(learner.saveNote('one.txt','replacement'), 'replacement');",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Load the built-in node:fs module.",
+              "Write and read using the supplied path and 'utf8'.",
+              "Return the read text without trimming newlines."
+            ],
+            "why": "The helper handles caller-selected paths and preserves text exactly.",
+            "rules": []
+          }
+        },
+        {
+          "id": "modules",
+          "title": "Expose a small module contract",
+          "minutes": 6,
+          "theory": "A CommonJS module exports values through module.exports. require('./helper.cjs') loads another local module and returns its exports. Built-in modules use names like node:fs; no npm package is needed.\n\nrequire.main === module is true only when this file was launched directly. Place demonstration printing inside that guard so importing the file for tests stays quiet.\n\nKeep the module's public surface small. Export the functions another part of the app actually needs. Browser scripts and ECMAScript import/export have different loading rules; this course uses .cjs consistently.",
+          "examples": [
+            {
+              "code": "function double(n) { return n * 2; }\nmodule.exports = {double};\nif (require.main === module) console.log(double(3));",
+              "output": "6\n",
+              "annotation": "Running directly prints the demo; an import only receives the function."
+            },
+            {
+              "code": "const {basename} = require('node:path');\nconsole.log(basename('moon.cjs'));",
+              "output": "moon.cjs\n",
+              "annotation": "Destructuring selects one exported helper from a built-in module."
+            }
+          ],
+          "mistakes": "Assigning exports = {...} does not replace module.exports. Keep demos behind the main guard.",
+          "project": "",
+          "exercise": {
+            "task": "Implement repeatMessage(text, count): return text repeated count times; return '' if count <= 0. Keep module.exports so the checker can call repeatMessage directly. Do not print inside the function.",
+            "starter": "function repeatMessage(text, count) {\n  // Implement the behavior described above.\n}\nmodule.exports = { repeatMessage };\n",
+            "solution": "function repeatMessage(text, count) {\n  return count <= 0 ? '' : text.repeat(count);\n}\nmodule.exports = { repeatMessage };\n",
+            "tests": [
+              {
+                "assertions": "assert.equal(learner.repeatMessage('ha',3), 'hahaha');\nassert.equal(learner.repeatMessage('x',0), '');\nassert.equal(learner.repeatMessage('x',-2), '');",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Handle nonpositive counts before calling repeat.",
+              "text.repeat(count) creates a string.",
+              "Return the result and keep the module.exports line."
+            ],
+            "why": "The module provides a reusable helper without import-time output.",
+            "rules": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "reusable-code",
+      "title": "Callbacks and async work",
+      "description": "Functions as values, promises, await, and independent state.",
+      "lessons": [
+        {
+          "id": "callbacks",
+          "title": "Pass a behavior as a value",
+          "minutes": 6,
+          "theory": "Functions are values: you can pass one to another function. A callback is simply a function someone else calls. map receives a callback and calls it once per item.\n\nPassing transform is different from calling transform(). The first shares the behavior; the second runs it immediately and passes its result.\n\nCallbacks are not automatically asynchronous. In the example below, apply runs its callback before returning. Later lessons will use promises to represent results that arrive later.",
+          "examples": [
+            {
+              "code": "function apply(value, transform) { return transform(value); }\nconsole.log(apply(4, n => n * 3));",
+              "output": "12\n",
+              "annotation": "The callback receives the supplied value."
+            },
+            {
+              "code": "console.log(['read','code'].map(word => word.length).join(','));",
+              "output": "4,4\n",
+              "annotation": "map is a familiar consumer of a callback."
+            }
+          ],
+          "mistakes": "Do not call the callback twice to inspect its result: it may have side effects.",
+          "project": "",
+          "exercise": {
+            "task": "Implement transformAll(values, transform): return a new array by calling transform once per item in order. Keep module.exports so the checker can call transformAll directly. Do not print inside the function.",
+            "starter": "function transformAll(values, transform) {\n  // Implement the behavior described above.\n}\nmodule.exports = { transformAll };\n",
+            "solution": "function transformAll(values, transform) {\n  return values.map(transform);\n}\nmodule.exports = { transformAll };\n",
+            "tests": [
+              {
+                "assertions": "let calls = [];\nconst values = [3,1,2];\nassert.deepEqual(learner.transformAll(values, x => {calls.push(x); return x*2;}), [6,2,4]);\nassert.deepEqual(calls, values); assert.deepEqual(values, [3,1,2]);\nassert.deepEqual(learner.transformAll([], () => {throw Error('must not run');}), []);",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "map already visits items in order.",
+              "Pass the transform function as map's argument.",
+              "Return the new array and do not mutate values."
+            ],
+            "why": "The caller supplies behavior without changing the traversal logic.",
+            "rules": []
+          }
+        },
+        {
+          "id": "promises",
+          "title": "Represent a result that arrives later",
+          "minutes": 6,
+          "theory": "A Promise represents an eventual result: fulfilled with a value, or rejected with an error. then registers a function for fulfillment and returns a new promise for its result.\n\nPromise.resolve(value) creates a fulfilled promise, useful for learning the flow without network access or timers. then callbacks run after the current synchronous code finishes.\n\nReturn a promise from helpers so their callers can wait for it and handle rejection. Do not hide errors inside an unused background task.",
+          "examples": [
+            {
+              "code": "Promise.resolve(3).then(n => console.log(n * 2));\nconsole.log('First');",
+              "output": "First\n6\n",
+              "annotation": "Synchronous printing happens before the registered promise callback."
+            },
+            {
+              "code": "Promise.resolve('moon').then(word => word.toUpperCase()).then(console.log);",
+              "output": "MOON\n",
+              "annotation": "Each then passes its result to the next promise in the chain."
+            }
+          ],
+          "mistakes": "The eventual value is not available synchronously. Return the chain, not an outer variable.",
+          "project": "",
+          "exercise": {
+            "task": "Implement doubleLater(value): return a Promise that fulfills with value * 2. Keep module.exports so the checker can call doubleLater directly. Do not print inside the function.",
+            "starter": "function doubleLater(value) {\n  // Implement the behavior described above.\n}\nmodule.exports = { doubleLater };\n",
+            "solution": "function doubleLater(value) {\n  return Promise.resolve(value).then(n => n * 2);\n}\nmodule.exports = { doubleLater };\n",
+            "tests": [
+              {
+                "assertions": "const a = learner.doubleLater(6); assert.equal(typeof a.then, 'function');\nassert.equal(await a,12);\nassert.equal(await learner.doubleLater(-3),-6);",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Start with Promise.resolve(value).",
+              "Use then to transform the value.",
+              "Return the promise chain so the checker can observe it."
+            ],
+            "why": "The result is delivered through an observable promise.",
+            "rules": []
+          }
+        },
+        {
+          "id": "async-await",
+          "title": "Wait for local asynchronous work",
+          "minutes": 6,
+          "theory": "An async function always returns a promise. await waits for a promise inside it, pausing that function rather than blocking every operation in Node.js. A rejection becomes a thrown error at the await, so ordinary try/catch can handle it.\n\nnode:fs/promises offers asynchronous file operations. await fs.readFile(path, 'utf8') gives the text or throws. Await work that must complete before the next step.\n\nThe exercise uses a file already written by the checker. The supplied wrapper exports your async function; there is no top-level await in CommonJS.",
+          "examples": [
+            {
+              "code": "async function answer() { return await Promise.resolve(7); }\nanswer().then(console.log);",
+              "output": "7\n",
+              "annotation": "An async function returns a promise even when its final result is a number."
+            },
+            {
+              "code": "async function safe() {\n  try { await Promise.reject(new Error('missing')); }\n  catch (error) { return 'fallback'; }\n}\nsafe().then(console.log);",
+              "output": "fallback\n",
+              "annotation": "A rejected awaited promise follows the catch path."
+            }
+          ],
+          "mistakes": "Do not forget await when a later step needs the file text. Do not replace every error with success in real applications.",
+          "project": "",
+          "exercise": {
+            "task": "Implement async loadText(path): return UTF-8 file contents, or '' when reading fails. Keep module.exports so the checker can call loadText directly. Do not print inside the function.",
+            "starter": "async function loadText(path) {\n  // Implement the behavior described above.\n}\nmodule.exports = { loadText };\n",
+            "solution": "async function loadText(path) {\n  try {\n    return await require('node:fs/promises').readFile(path, 'utf8');\n  } catch (error) {\n    return '';\n  }\n}\nmodule.exports = { loadText };\n",
+            "tests": [
+              {
+                "assertions": "const fs = require('node:fs'); fs.writeFileSync('note.txt','Olá!\\n','utf8');\nassert.equal(await learner.loadText('note.txt'), 'Olá!\\n');\nassert.equal(await learner.loadText('missing.txt'), '');",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Use node:fs/promises.readFile(path, 'utf8').",
+              "Await inside try so rejection reaches catch.",
+              "Return the text on success and '' from catch."
+            ],
+            "why": "Asynchronous success and failure both have explicit results.",
+            "rules": []
+          }
+        },
+        {
+          "id": "classes",
+          "title": "Give each instance its own state",
+          "minutes": 6,
+          "theory": "A class is a blueprint for objects with related state and behavior. constructor sets up a new instance; this refers to the current instance inside its methods.\n\nnew Counter() creates an independent object. Store the count on this.value, not in a variable outside the class that every instance would share. A method can update the value and return it.\n\nA plain object or function is often enough; use a class when independent stateful instances make the model easier to understand. The project ahead will use simple task objects.",
+          "examples": [
+            {
+              "code": "class Counter { constructor() { this.value = 0; } }\nconsole.log(new Counter().value);",
+              "output": "0\n",
+              "annotation": "The constructor initializes each instance."
+            },
+            {
+              "code": "class Counter {\n  constructor() { this.value = 0; }\n  add() { return ++this.value; }\n}\nconst a = new Counter();\nconsole.log(a.add());\nconsole.log(new Counter().value);",
+              "output": "1\n0\n",
+              "annotation": "Updating one instance does not change another."
+            }
+          ],
+          "mistakes": "A shared outer variable is not independent state. Use new when constructing an instance.",
+          "project": "",
+          "exercise": {
+            "task": "Complete Counter: start value at 0; add() increases it by 1 and returns the new value. Export Counter.",
+            "starter": "class Counter {\n  constructor() { this.value = 0; }\n  add() { /* Update and return. */ }\n}\nmodule.exports = {Counter};",
+            "solution": "class Counter {\n  constructor() { this.value = 0; }\n  add() { return ++this.value; }\n}\nmodule.exports = {Counter};",
+            "tests": [
+              {
+                "assertions": "const a = new learner.Counter(); const b = new learner.Counter();\nassert.equal(a.value,0); assert.equal(a.add(),1); assert.equal(a.add(),2);\nassert.equal(b.value,0); assert.equal(b.add(),1); assert.equal(a.value,2);",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Read and update this.value inside add.",
+              "Increment before returning.",
+              "Each constructor call must initialize its own value."
+            ],
+            "why": "Independent instances keep separate counters.",
+            "rules": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "moon-tasks",
+      "title": "Build Moon Tasks",
+      "description": "Four checkpoints for a validated, persistent local organizer.",
+      "lessons": [
+        {
+          "id": "task-model",
+          "title": "Moon Tasks · add and complete",
+          "minutes": 8,
+          "theory": "The final project is a local task organizer, built in four checkpoints. Start with the data model: an array of objects shaped {id, title, done}. This module should not print or access files.\n\naddTask validates a trimmed title, chooses an ID one greater than the largest current ID, then pushes a new task. An invalid title returns null without changing the array.\n\ncompleteTask searches by ID and updates only that task. Returning a boolean tells the caller whether anything was found. Keeping output and persistence outside the model makes testing simple.",
+          "examples": [
+            {
+              "code": "const tasks = [{id:1,title:'Read',done:false}];\nconsole.log(tasks.find(task => task.id === 1).title);",
+              "output": "Read\n",
+              "annotation": "find retrieves one task by identity, not its array position."
+            },
+            {
+              "code": "const tasks = [{id:3},{id:8}];\nconsole.log(tasks.reduce((largest, task) => Math.max(largest,task.id),0) + 1);",
+              "output": "9\n",
+              "annotation": "IDs come from the largest current ID, not array length."
+            }
+          ],
+          "mistakes": "Validate before push. Calling trim on a title should not mutate other tasks.",
+          "project": "Moon Tasks · 1 / 4",
+          "exercise": {
+            "task": "Implement addTask(tasks, title): trim title, reject blank or over-80-character titles with null, otherwise append and return {id: max current ID + 1 (1 if empty), title: trimmed, done: false}. Implement completeTask(tasks, id): set a matching task's done to true and return true, else false. Titles are strings; IDs are numbers. Keep exports.",
+            "starter": "function addTask(tasks, title) { return null; }\nfunction completeTask(tasks, id) { return false; }\nmodule.exports = {addTask, completeTask};\n",
+            "solution": "function addTask(tasks, title) {\n  const clean = title.trim();\n  if (!clean || clean.length > 80) return null;\n  const id = tasks.reduce((largest, task) => Math.max(largest, task.id), 0) + 1;\n  const task = {id, title: clean, done: false};\n  tasks.push(task);\n  return task;\n}\nfunction completeTask(tasks, id) {\n  const task = tasks.find(item => item.id === id);\n  if (!task) return false;\n  task.done = true;\n  return true;\n}\nmodule.exports = {addTask, completeTask};\n",
+            "tests": [
+              {
+                "assertions": "const tasks = [];\nassert.equal(learner.addTask(tasks,'  '),null);\nassert.equal(learner.addTask(tasks,'x'.repeat(81)),null); assert.equal(tasks.length,0);\nassert.deepEqual(learner.addTask(tasks,' Read '),{id:1,title:'Read',done:false});\ntasks.push({id:9,title:'Code',done:false});\nassert.equal(learner.addTask(tasks,'Test').id,10);\nassert.equal(learner.completeTask(tasks,9),true); assert.equal(tasks[1].done,true);\nassert.equal(tasks[0].done,false); assert.equal(learner.completeTask(tasks,999),false);\nassert.equal(learner.completeTask(tasks,9),true);",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Validate the trimmed title before adding anything.",
+              "Find the largest ID with reduce, then add one.",
+              "Use find for completion; update only the found task and return a boolean."
+            ],
+            "why": "The model handles IDs and invalid additions without tying itself to a user interface.",
+            "rules": [],
+            "export_name": "model.cjs"
+          }
+        },
+        {
+          "id": "task-list",
+          "title": "Moon Tasks · format the list",
+          "minutes": 8,
+          "theory": "Formatting turns a task model into text without changing its state. Use [x] for completed tasks and [ ] for open tasks. The title follows the ID and marker.\n\nmap can build one line per task; join('\\n') combines lines without adding a final newline. An empty list needs its own friendly message rather than an empty screen.\n\nThe final command loop will decide when to print this result. This function returns text only.",
+          "examples": [
+            {
+              "code": "const task = {id:2,title:'Code',done:true};\nconsole.log(`${task.id}. [${task.done ? 'x' : ' '}] ${task.title}`);",
+              "output": "2. [x] Code\n",
+              "annotation": "The marker contains exactly one x or one space."
+            },
+            {
+              "code": "console.log(['one','two'].join('\\n'));",
+              "output": "one\ntwo\n",
+              "annotation": "join inserts a newline between items, while console.log adds the final printed newline."
+            }
+          ],
+          "mistakes": "Do not sort or mutate the input. Preserve order and spaces inside the status marker.",
+          "project": "Moon Tasks · 2 / 4",
+          "exercise": {
+            "task": "Implement formatTasks(tasks): return 'No tasks.' for an empty array; otherwise return one line per task as 'ID. [x] TITLE' or 'ID. [ ] TITLE', joined by newlines with no trailing newline. Keep exports.",
+            "starter": "function formatTasks(tasks) { return ''; }\nmodule.exports = {formatTasks};\n",
+            "solution": "function formatTasks(tasks) {\n  if (!tasks.length) return 'No tasks.';\n  return tasks.map(task => `${task.id}. [${task.done ? 'x' : ' '}] ${task.title}`).join('\\n');\n}\nmodule.exports = {formatTasks};\n",
+            "tests": [
+              {
+                "assertions": "assert.equal(learner.formatTasks([]),'No tasks.');\nconst tasks = [{id:2,title:'Code',done:true},{id:1,title:'Read',done:false}];\nassert.equal(learner.formatTasks(tasks),'2. [x] Code\\n1. [ ] Read');\nassert.equal(tasks[0].id,2); assert.equal(tasks[1].done,false);",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Handle the empty array first.",
+              "Map tasks to template-literal lines.",
+              "join('\\n') inserts separators without a trailing newline."
+            ],
+            "why": "The list formatter is reusable and leaves the task model untouched.",
+            "rules": [],
+            "export_name": "format.cjs"
+          }
+        },
+        {
+          "id": "task-storage",
+          "title": "Moon Tasks · validate before loading",
+          "minutes": 8,
+          "theory": "Files can contain malformed JSON or the wrong shape. Parsing is only the first step: check that the result is an array and that every task has a unique positive safe-integer ID, a nonblank title of at most 80 characters, and a boolean done value.\n\nA Set records IDs already seen. The supplied validTasks helper implements this contract. Use it before saving and after loading. Throw on failure so the caller can keep its old state.\n\nwriteFileSync replaces an existing file directly; this simple project is not crash-safe or a multi-writer database. Back up files you care about. The final CLI catches storage errors.",
+          "examples": [
+            {
+              "code": "const seen = new Set();\nseen.add(3);\nconsole.log(seen.has(3));\nconsole.log(seen.has(4));",
+              "output": "true\nfalse\n",
+              "annotation": "A Set makes repeated IDs easy to detect."
+            },
+            {
+              "code": "console.log(Number.isSafeInteger(3));\nconsole.log(typeof false);",
+              "output": "true\nboolean\n",
+              "annotation": "Type and range checks describe the data contract."
+            }
+          ],
+          "mistakes": "Validate before overwriting a file. Never silently accept a malformed list as real progress.",
+          "project": "Moon Tasks · 3 / 4",
+          "exercise": {
+            "task": "The validTasks helper is provided. Implement saveTasks(path, tasks): reject invalid tasks by throwing, otherwise write their JSON as UTF-8. Implement loadTasks(path): read and parse JSON, validate it, throw if invalid, otherwise return the array. Let filesystem errors propagate. Keep exports.",
+            "starter": "const fs = require('node:fs');\nfunction validTasks(value) {\n  if (!Array.isArray(value)) return false;\n  const ids = new Set();\n  return value.every(task => {\n    if (task === null || typeof task !== 'object' ||\n        !Number.isSafeInteger(task.id) || task.id < 1 || ids.has(task.id) ||\n        typeof task.title !== 'string' || !task.title.trim() ||\n        task.title.length > 80 || typeof task.done !== 'boolean') return false;\n    ids.add(task.id);\n    return true;\n  });\n}\nfunction saveTasks(path, tasks) { /* Validate, then write. */ }\nfunction loadTasks(path) { /* Read, parse, validate, return. */ }\nmodule.exports = {validTasks, saveTasks, loadTasks};\n",
+            "solution": "const fs = require('node:fs');\nfunction validTasks(value) {\n  if (!Array.isArray(value)) return false;\n  const ids = new Set();\n  return value.every(task => {\n    if (task === null || typeof task !== 'object' ||\n        !Number.isSafeInteger(task.id) || task.id < 1 || ids.has(task.id) ||\n        typeof task.title !== 'string' || !task.title.trim() ||\n        task.title.length > 80 || typeof task.done !== 'boolean') return false;\n    ids.add(task.id);\n    return true;\n  });\n}\nfunction saveTasks(path, tasks) {\n  if (!validTasks(tasks)) throw new Error('Invalid task list');\n  fs.writeFileSync(path, JSON.stringify(tasks), 'utf8');\n}\nfunction loadTasks(path) {\n  const value = JSON.parse(fs.readFileSync(path, 'utf8'));\n  if (!validTasks(value)) throw new Error('Invalid task list');\n  return value;\n}\nmodule.exports = {validTasks, saveTasks, loadTasks};\n",
+            "tests": [
+              {
+                "assertions": "const fs = require('node:fs'); const tasks = [{id:1,title:'Read',done:false}];\nlearner.saveTasks('tasks.json', tasks); assert.deepEqual(learner.loadTasks('tasks.json'), tasks);\nassert.throws(() => learner.saveTasks('tasks.json',[{id:0,title:'bad',done:false}]));\nassert.deepEqual(learner.loadTasks('tasks.json'),tasks);\nfor (const value of [null,{},[{id:1,title:'',done:false}],[{id:1,title:'A',done:false},{id:1,title:'B',done:true}]]) {\n fs.writeFileSync('bad.json',JSON.stringify(value)); assert.throws(() => learner.loadTasks('bad.json'));\n}\nfs.writeFileSync('bad.json','{bad'); assert.throws(() => learner.loadTasks('bad.json'));\nassert.throws(() => learner.loadTasks('missing.json'));",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Use validTasks before saving and after parsing.",
+              "Use JSON.stringify and JSON.parse with UTF-8 file operations.",
+              "Throw new Error('Invalid task list') for invalid data; do not catch and swallow failures here."
+            ],
+            "why": "Invalid data is rejected before the app replaces its current model.",
+            "rules": [],
+            "export_name": "storage.cjs"
+          }
+        },
+        {
+          "id": "task-cli",
+          "title": "Moon Tasks · your own command-line app",
+          "minutes": 8,
+          "theory": "The final checkpoint connects your model, formatting, and storage modules. Companion .cjs files contain the earlier reference helpers and are included when you export this project as a ZIP.\n\nThe run function processes supplied commands and returns output text. Only the guarded main block reads standard input and prints. SAVE and LOAD use the caller's path; the standalone app defaults to moon-tasks.json in its working directory. Supply a different path after the filename when launching.\n\nAssign tasks = loadTasks(path) only after loading succeeds. A failed LOAD must leave existing tasks alone. Exports contain your current editor text plus reference companions, not earlier draft customizations. Extract everything and run node moon_tasks.cjs < commands.txt (Command Prompt or a Unix shell). In PowerShell: Get-Content commands.txt | node .\\moon_tasks.cjs.",
+          "examples": [
+            {
+              "code": "for (const line of ['ADD Read','LIST','QUIT']) {\n  if (line === 'QUIT') break;\n  console.log(line);\n}",
+              "output": "ADD Read\nLIST\n",
+              "annotation": "QUIT stops processing; later commands must not run."
+            },
+            {
+              "code": "const input = 'ADD Read\\nLIST\\n';\nconsole.log(input.split(/\\r?\\n/).filter(line => line.trim()).length);",
+              "output": "2\n",
+              "annotation": "Split accepts both Windows and Unix line endings; blank lines can be ignored."
+            }
+          ],
+          "mistakes": "Do not parse DONE with parseInt alone: it accepts partial input such as 1oops. Only accept a whole sequence of digits. Keep failed loads from replacing current tasks.",
+          "project": "Moon Tasks · 4 / 4",
+          "exercise": {
+            "task": "Implement run(input, path). Begin with []. Process trimmed lines, skipping blanks: ADD TITLE calls addTask and emits 'Added ID' or 'Invalid title.'; DONE ID accepts digits only, calls completeTask and emits 'Completed.' or 'Task not found.'; LIST emits formatTasks; SAVE emits 'Saved.' or 'Could not save.'; LOAD replaces tasks only on success and emits 'Loaded.' or 'Could not load.'; QUIT stops. Other commands emit 'Unknown command.'. Return messages joined by '\\n', with no trailing newline. Keep imports, exports, and the guarded launch.",
+            "starter": "const fs = require('node:fs');\nconst {addTask, completeTask} = require('./model.cjs');\nconst {formatTasks} = require('./format.cjs');\nconst {saveTasks, loadTasks} = require('./storage.cjs');\nfunction run(input, path) {\n  // Process commands and return output text.\n  return '';\n}\n\nmodule.exports = {run};\nif (require.main === module) {\n  console.log(run(fs.readFileSync(0, 'utf8'), process.argv[2] || 'moon-tasks.json'));\n}\n",
+            "solution": "const fs = require('node:fs');\nconst {addTask, completeTask} = require('./model.cjs');\nconst {formatTasks} = require('./format.cjs');\nconst {saveTasks, loadTasks} = require('./storage.cjs');\nfunction run(input, path) {\n  let tasks = [];\n  const messages = [];\n  for (const raw of input.split(/\\r?\\n/)) {\n    const line = raw.trim();\n    if (!line) continue;\n    if (line.startsWith('ADD ')) {\n      const task = addTask(tasks, line.slice(4));\n      messages.push(task ? `Added ${task.id}` : 'Invalid title.');\n    } else if (line.startsWith('DONE ')) {\n      const text = line.slice(5);\n      const id = /^\\d+$/.test(text) ? Number(text) : NaN;\n      messages.push(completeTask(tasks, id) ? 'Completed.' : 'Task not found.');\n    } else if (line === 'LIST') {\n      messages.push(formatTasks(tasks));\n    } else if (line === 'SAVE') {\n      try { saveTasks(path, tasks); messages.push('Saved.'); }\n      catch (error) { messages.push('Could not save.'); }\n    } else if (line === 'LOAD') {\n      try { tasks = loadTasks(path); messages.push('Loaded.'); }\n      catch (error) { messages.push('Could not load.'); }\n    } else if (line === 'QUIT') {\n      break;\n    } else {\n      messages.push('Unknown command.');\n    }\n  }\n  return messages.join('\\n');\n}\n\nmodule.exports = {run};\nif (require.main === module) {\n  console.log(run(fs.readFileSync(0, 'utf8'), process.argv[2] || 'moon-tasks.json'));\n}\n",
+            "tests": [
+              {
+                "assertions": "assert.equal(learner.run('LIST\\nQUIT\\nADD No','one.json'),'No tasks.');\nassert.equal(learner.run('ADD Read\\nADD Code\\nDONE 1\\nLIST\\nSAVE\\nQUIT','one.json'),'Added 1\\nAdded 2\\nCompleted.\\n1. [x] Read\\n2. [ ] Code\\nSaved.');\nassert.equal(learner.run('LOAD\\nLIST','one.json'),'Loaded.\\n1. [x] Read\\n2. [ ] Code');\nassert.equal(learner.run('ADD Keep\\nLOAD\\nDONE 1oops\\nLIST\\nWHAT','missing.json'),'Added 1\\nCould not load.\\nTask not found.\\n1. [ ] Keep\\nUnknown command.');\nassert.equal(learner.run(' \\r\\nADD ' + 'x'.repeat(81) + '\\r\\nQUIT','other.json'), 'Invalid title.');",
+                "stdout": ""
+              }
+            ],
+            "hints": [
+              "Start with an empty task list and an output-message array; iterate over input lines.",
+              "Use the companion helpers and wrap SAVE/LOAD in try/catch. Validate DONE with /^\\d+$/.",
+              "Only replace tasks after a successful load; break on QUIT and join messages with '\\n'."
+            ],
+            "why": "Your exported app connects reusable, tested helpers into a persistent local command-line organizer.",
+            "rules": [],
+            "export_name": "moon_tasks.cjs",
+            "companion_files": {
+              "model.cjs": "function addTask(tasks, title) {\n  const clean = title.trim();\n  if (!clean || clean.length > 80) return null;\n  const id = tasks.reduce((largest, task) => Math.max(largest, task.id), 0) + 1;\n  const task = {id, title: clean, done: false};\n  tasks.push(task);\n  return task;\n}\nfunction completeTask(tasks, id) {\n  const task = tasks.find(item => item.id === id);\n  if (!task) return false;\n  task.done = true;\n  return true;\n}\nmodule.exports = {addTask, completeTask};\n",
+              "format.cjs": "function formatTasks(tasks) {\n  if (!tasks.length) return 'No tasks.';\n  return tasks.map(task => `${task.id}. [${task.done ? 'x' : ' '}] ${task.title}`).join('\\n');\n}\nmodule.exports = {formatTasks};\n",
+              "storage.cjs": "const fs = require('node:fs');\nfunction validTasks(value) {\n  if (!Array.isArray(value)) return false;\n  const ids = new Set();\n  return value.every(task => {\n    if (task === null || typeof task !== 'object' ||\n        !Number.isSafeInteger(task.id) || task.id < 1 || ids.has(task.id) ||\n        typeof task.title !== 'string' || !task.title.trim() ||\n        task.title.length > 80 || typeof task.done !== 'boolean') return false;\n    ids.add(task.id);\n    return true;\n  });\n}\nfunction saveTasks(path, tasks) {\n  if (!validTasks(tasks)) throw new Error('Invalid task list');\n  fs.writeFileSync(path, JSON.stringify(tasks), 'utf8');\n}\nfunction loadTasks(path) {\n  const value = JSON.parse(fs.readFileSync(path, 'utf8'));\n  if (!validTasks(value)) throw new Error('Invalid task list');\n  return value;\n}\nmodule.exports = {validTasks, saveTasks, loadTasks};\n",
+              "README.txt": "Moon Tasks (Node.js 20+)\nExtract every file together.\nRun: node moon_tasks.cjs [save-file-path]\nSupply commands on stdin, then end input (Ctrl+D on Unix; Ctrl+Z then Enter on Windows).\nCommands: ADD title, DONE id, LIST, SAVE, LOAD, QUIT.\nFor a saved command script: node moon_tasks.cjs < commands.txt (cmd.exe or Unix shell).\nPowerShell: Get-Content commands.txt | node .\\moon_tasks.cjs\nInput is buffered until end-of-input; this is not an interactive prompt.\nSAVE overwrites its target; keep backups of files you care about.\n"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

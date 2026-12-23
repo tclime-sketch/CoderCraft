@@ -1,5 +1,7 @@
 """Interface copy lives here; curriculum copy lives in JSON. Ready for a PT catalog."""
 STRINGS = {
+    "setup_assembly": "Install NASM and a 64-bit GCC toolchain (MinGW-w64 GCC on Windows), add both to PATH, then restart Codercraft. Check nasm -v and gcc -dumpmachine (x86_64 target). Exercises require an x86-64 Linux or Windows host. Linux uses elf64/SysV; Windows uses win64 calling conventions. The supplied ARG_A/ARG_B macros select argument registers. Programs run with your permissions, not in a sandbox.",
+    "setup_javascript": "Install Node.js 20 or later separately from nodejs.org, then restart Codercraft. Check with node --version. No npm packages are needed. Lessons use console programs and CommonJS (.cjs), not a browser: document, window, and prompt are not available. Node.js programs run with your permissions, not in a sandbox.",
     "lesson_steps": "1 · Understand the idea   →   2 · Explore the examples   →   3 · Try it yourself",
     "lesson_goal": "WHAT YOU WILL BUILD",
     "example_number": "EXAMPLE {number}",
@@ -18,7 +20,7 @@ STRINGS = {
     "courses": "Choose your orbit", "courses_sub": "One language at a time. Your progress stays with you.",
     "continue": "Continue learning  →", "start": "Begin your journey  →",
     "open_course": "Explore course  ↗", "not_delivered": "Next course delivery",
-    "not_delivered_detail": "This course pack is not installed. All seven standard courses are included in the complete edition. Add a valid local course pack, then restart the app.",
+    "not_delivered_detail": "This course pack is not installed. All nine standard courses are included in this edition. Add a valid local course pack, then restart the app.",
     "installed": "READY TO EXPLORE", "offline": "LOCAL FIRST · ALWAYS OFFLINE",
     "active": "YOUR CURRENT ORBIT", "xp": "TOTAL XP", "streak": "DAY STREAK",
     "completed": "LESSONS COMPLETE", "min": "{minutes} min",
@@ -106,7 +108,7 @@ STRINGS = {
     "trust_accept": "I understand",
     "close_title": "A program is still running",
     "close_body": "Stop the program and close Codercraft?",
-    "quit": "Stop and close", "build_label": "ALL SEVEN · 0.6",
+    "quit": "Stop and close", "build_label": "NINE COURSES · 0.7",
     "tip_title": "SLOW IS A PERFECTLY GOOD SPEED",
     "tip_body": "You don't need to understand everything tonight.\nOne small discovery is enough.",
     "ready": "A new moon. A fresh start.", "full": "Your orbit is complete.",

@@ -1,0 +1,970 @@
+{
+  "id": "assembly",
+  "title": "Assembly (x86-64)",
+  "language": "assembly",
+  "symbol": "ASM",
+  "order": 9,
+  "description": "Learn NASM x86-64 with explicit Linux/Windows ABI contracts and local native checks.",
+  "outcome": "Build Moon Budget, a native calculator exported with a C console caller for Linux and Windows.",
+  "levels": [
+    {
+      "id": "first-instructions",
+      "title": "Your first machine instructions",
+      "description": "Registers, arguments, and operand order.",
+      "lessons": [
+        {
+          "id": "return-value",
+          "title": "A register and a return",
+          "minutes": 8,
+          "theory": "Assembly describes instructions close to the processor. This course uses NASM syntax on x86-64 Linux or Windows. Install NASM and 64-bit GCC separately; MinGW-w64 supplies GCC on Windows.\n\nYou write a function, not an operating-system entry point. A small C caller prints the signed 64-bit result from RAX. mov rax, 7 puts the number 7 into that register; ret returns to the caller. global solve exposes the function name and section .text marks executable instructions.\n\nExamples run without input, so the caller supplies a = 0 and b = 0. Exercise checks call solve with several inputs. Lines beginning with ; are comments. The supplied ABI header is explained next.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, 7\n    ret\n",
+              "output": "7\n",
+              "annotation": "mov selects a result; ret hands it back to the C caller."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, 12\n    ret\n",
+              "output": "12\n",
+              "annotation": "Changing the immediate constant changes the returned value."
+            }
+          ],
+          "mistakes": "Leaving out ret runs into unrelated memory. Return through the caller rather than invoking an OS syscall.",
+          "project": "",
+          "exercise": {
+            "task": "Return the constant 42, ignoring a and b. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\n",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, 42\n    ret\n",
+            "tests": [
+              {
+                "assertions": "assert(solve(0, 0) == (42));\nassert(solve(8, 9) == (42));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "Write to RAX.",
+              "Use mov rax, 42.",
+              "Finish with ret."
+            ],
+            "why": "A complete function now hands a known result back to its caller."
+          }
+        },
+        {
+          "id": "arguments",
+          "title": "Meet the two calling conventions",
+          "minutes": 8,
+          "theory": "An ABI is the agreement between compiled functions: where arguments arrive, where results go, and which registers must be preserved. Linux SysV puts the first two integer arguments in RDI and RSI. Windows x64 puts them in RCX and RDX. Both return this course's integer result in RAX.\n\nThe visible %ifidn header tests NASM's output format. ARG_A and ARG_B expand to the correct registers for the chosen platform. These are assembler macros, not CPU instructions.\n\nDo not hard-code Linux register choices in a cross-platform function. The caller handles console I/O; your function only computes a result. We will use volatile scratch registers R10 and R11.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_A\n    ret\n",
+              "output": "0\n",
+              "annotation": "With no example input, ARG_A contains zero."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_B\n    add rax, 3\n    ret\n",
+              "output": "3\n",
+              "annotation": "The same source assembles for either ABI."
+            }
+          ],
+          "mistakes": "RCX is not the first argument on Linux; RDI is not the first on Windows. Do not mix 32-bit and 64-bit names.",
+          "project": "",
+          "exercise": {
+            "task": "Return b unchanged. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\n",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_B\n    ret\n",
+            "tests": [
+              {
+                "assertions": "assert(solve(5, 9) == (9));\nassert(solve(-2, -7) == (-7));\nassert(solve(4, 0) == (0));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "ARG_B names the second input register.",
+              "Copy it into RAX.",
+              "Return without changing the value."
+            ],
+            "why": "The same function now reads its argument correctly on both platforms."
+          }
+        },
+        {
+          "id": "add",
+          "title": "Add without losing an input",
+          "minutes": 8,
+          "theory": "NASM's usual operand order is destination, source. add rax, ARG_B changes RAX into its old value plus ARG_B. It does not create a new destination automatically.\n\nFirst copy a into RAX, then add b. Trace a = 3 and b = 4: RAX becomes 3, then 7. The argument registers remain available for other work.\n\nA 64-bit register has a fixed width. This course uses small signed inputs, and tasks specify bounds when an operation could overflow. Do not assume arbitrary-precision arithmetic.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, 3\n    add rax, 4\n    ret\n",
+              "output": "7\n",
+              "annotation": "add updates its destination in place."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, -2\n    add rax, 5\n    ret\n",
+              "output": "3\n",
+              "annotation": "Signed values can be added in the same register."
+            }
+          ],
+          "mistakes": "add rax, ARG_B uses the old RAX; initialize RAX before adding.",
+          "project": "",
+          "exercise": {
+            "task": "Return a + b. Inputs are between -1000 and 1000. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\n",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_A\n    add rax, ARG_B\n    ret\n",
+            "tests": [
+              {
+                "assertions": "assert(solve(3, 4) == (7));\nassert(solve(-8, 3) == (-5));\nassert(solve(0, 0) == (0));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "Copy a into RAX.",
+              "Add b to RAX.",
+              "Do not print; ret returns the sum."
+            ],
+            "why": "The result depends on both supplied inputs, not a printed sample."
+          }
+        },
+        {
+          "id": "subtract",
+          "title": "Subtract and negate",
+          "minutes": 8,
+          "theory": "sub destination, source replaces destination with destination minus source. Order matters: a - b is generally not b - a. neg rax changes the sign of a value in RAX.\n\nWrite a quick trace before coding: a = 10, b = 3 should give 7 for a - b. For a = 3, b = 10 the answer is -7. These two cases expose a reversed subtraction.\n\nUse the full 64-bit register names in this course. Writing EAX clears the upper half of RAX, which is different from sign-extending a negative 32-bit result.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, 10\n    sub rax, 3\n    ret\n",
+              "output": "7\n",
+              "annotation": "The left operand is the value being reduced."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, 4\n    neg rax\n    ret\n",
+              "output": "-4\n",
+              "annotation": "neg replaces a number with its opposite."
+            }
+          ],
+          "mistakes": "Swapping operands reverses the sign. Keep calculations within the stated small input range.",
+          "project": "",
+          "exercise": {
+            "task": "Return b - a for inputs between -1000 and 1000. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\n",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_B\n    sub rax, ARG_A\n    ret\n",
+            "tests": [
+              {
+                "assertions": "assert(solve(3, 10) == (7));\nassert(solve(10, 3) == (-7));\nassert(solve(-5, 2) == (7));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "Start from b.",
+              "Subtract a.",
+              "Use 64-bit RAX and finish with ret."
+            ],
+            "why": "Operand order now matches the requested subtraction."
+          }
+        }
+      ]
+    },
+    {
+      "id": "arithmetic",
+      "title": "Signed arithmetic",
+      "description": "Multiplication, division, remainders, and scaled expressions.",
+      "lessons": [
+        {
+          "id": "multiply",
+          "title": "Multiply signed values",
+          "minutes": 8,
+          "theory": "The two-operand imul form multiplies its destination by its source, retaining the low 64 bits. For the small values in this course, the signed result fits and is exact.\n\nmov rax, a followed by imul rax, b computes a * b. A negative times a positive is negative; two negatives produce a positive. Test signs, not just one positive example.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, 6\n    imul rax, 7\n    ret\n",
+              "output": "42\n",
+              "annotation": "A two-operand multiply updates RAX."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, -3\n    imul rax, 4\n    ret\n",
+              "output": "-12\n",
+              "annotation": "imul supports signed arithmetic."
+            }
+          ],
+          "mistakes": "This lesson uses two-operand imul, not the one-operand form that also writes RDX.",
+          "project": "",
+          "exercise": {
+            "task": "Return a * b. Inputs are between -1000 and 1000. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\n",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_A\n    imul rax, ARG_B\n    ret\n",
+            "tests": [
+              {
+                "assertions": "assert(solve(6, 7) == (42));\nassert(solve(-3, 4) == (-12));\nassert(solve(-2, -5) == (10));\nassert(solve(0, 8) == (0));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "Copy a to RAX.",
+              "Multiply RAX by b with imul.",
+              "Return the signed result."
+            ],
+            "why": "Multiplication handles positive, negative, and zero inputs."
+          }
+        },
+        {
+          "id": "division",
+          "title": "Prepare a signed division",
+          "minutes": 8,
+          "theory": "Signed idiv divides the combined RDX:RAX dividend by its operand. cqo sign-extends RAX into RDX:RAX. The quotient returns in RAX and the remainder in RDX. Integer division truncates toward zero.\n\nOn Windows, ARG_B expands to RDX. cqo overwrites RDX, so save b in R10 before running cqo. That register is a volatile scratch register on both supported ABIs.\n\nNever divide by zero. The task defines an explicit fallback for that case; other inputs are small enough to avoid the minimum-integer divided by -1 overflow case.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r10, 3\n    mov rax, 10\n    cqo\n    idiv r10\n    ret\n",
+              "output": "3\n",
+              "annotation": "A divisor in R10 survives cqo."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r10, 3\n    mov rax, -10\n    cqo\n    idiv r10\n    ret\n",
+              "output": "-3\n",
+              "annotation": "The signed quotient truncates toward zero."
+            }
+          ],
+          "mistakes": "Do not clear RDX for a negative dividend. Do not use ARG_B after cqo without saving it first.",
+          "project": "",
+          "exercise": {
+            "task": "Return a / b, truncated toward zero; return 0 when b is 0. Inputs are between -1000 and 1000. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\n",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r10, ARG_B\n    mov rax, ARG_A\n    test r10, r10\n    jz .zero\n    cqo\n    idiv r10\n    ret\n.zero:\n    xor rax, rax\n    ret\n",
+            "tests": [
+              {
+                "assertions": "assert(solve(10, 3) == (3));\nassert(solve(-10, 3) == (-3));\nassert(solve(10, -3) == (-3));\nassert(solve(4, 0) == (0));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "Save b into R10 before cqo.",
+              "Test for zero before dividing.",
+              "Load a into RAX, cqo, then idiv r10."
+            ],
+            "why": "The ABI-specific input registers no longer interfere with signed division."
+          }
+        },
+        {
+          "id": "remainder",
+          "title": "Find what is left over",
+          "minutes": 8,
+          "theory": "idiv produces two results: the quotient in RAX and the remainder in RDX. To return the remainder from solve, copy RDX into RAX before ret.\n\nFor 12 divided by 5, quotient = 2 and remainder = 2. For -12 divided by 5, the remainder is -2, following the dividend's sign. This differs from always-positive modulo in some languages.\n\nAs in the previous lesson, save the divisor before cqo and guard against zero.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r10, 5\n    mov rax, 12\n    cqo\n    idiv r10\n    mov rax, rdx\n    ret\n",
+              "output": "2\n",
+              "annotation": "The remainder must be moved into the ABI return register."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r10, 5\n    mov rax, -12\n    cqo\n    idiv r10\n    mov rax, rdx\n    ret\n",
+              "output": "-2\n",
+              "annotation": "Signed remainder follows the dividend."
+            }
+          ],
+          "mistakes": "Returning immediately after idiv returns the quotient, not the remainder.",
+          "project": "",
+          "exercise": {
+            "task": "Return the signed remainder of a / b; return 0 for b = 0. Inputs are between -1000 and 1000. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\n",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r10, ARG_B\n    mov rax, ARG_A\n    test r10, r10\n    jz .zero\n    cqo\n    idiv r10\n    mov rax, rdx\n    ret\n.zero:\n    xor rax, rax\n    ret\n",
+            "tests": [
+              {
+                "assertions": "assert(solve(12, 5) == (2));\nassert(solve(-12, 5) == (-2));\nassert(solve(10, 5) == (0));\nassert(solve(3, 0) == (0));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "Use the same guarded division setup.",
+              "idiv leaves the remainder in RDX.",
+              "Copy RDX to RAX before ret."
+            ],
+            "why": "The helper returns the remainder rather than the quotient."
+          }
+        },
+        {
+          "id": "lea",
+          "title": "Calculate a scaled expression",
+          "minutes": 8,
+          "theory": "lea loads an effective address expression without reading memory. In arithmetic contexts, lea rax, [r10 + r10*2] computes three times R10. The brackets describe a calculation here, not a load from that address.\n\nAddress expressions support scale factors 1, 2, 4, and 8. They do not support arbitrary multiplication or subtraction of a register; use ordinary instructions for other operations.\n\nThis use of lea is an optimization/toolbox lesson, not a reason to make clear code obscure.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r10, 5\n    lea rax, [r10 + r10*2]\n    ret\n",
+              "output": "15\n",
+              "annotation": "LEA calculates the expression; it does not dereference address 15."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r10, 4\n    lea rax, [r10*8 + 1]\n    ret\n",
+              "output": "33\n",
+              "annotation": "A valid scale and constant offset fit in one address expression."
+            }
+          ],
+          "mistakes": "mov rax, [r10] reads memory; lea rax, [r10] only copies the computed address.",
+          "project": "",
+          "exercise": {
+            "task": "Return 3*a + b for inputs between -100 and 100. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\n",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r10, ARG_A\n    lea rax, [r10 + r10*2]\n    add rax, ARG_B\n    ret\n",
+            "tests": [
+              {
+                "assertions": "assert(solve(4, 2) == (14));\nassert(solve(-3, 5) == (-4));\nassert(solve(0, 7) == (7));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "Copy a into a scratch register.",
+              "Calculate three times it with LEA or IMUL.",
+              "Add b and return."
+            ],
+            "why": "A scaled expression computes a result without accessing memory."
+          }
+        }
+      ]
+    },
+    {
+      "id": "decisions",
+      "title": "Flags and decisions",
+      "description": "Signed comparisons, branches, and bounded results.",
+      "lessons": [
+        {
+          "id": "maximum",
+          "title": "Compare signed values",
+          "minutes": 8,
+          "theory": "cmp a, b sets condition flags as if subtracting b from a, without storing the subtraction. Conditional jumps inspect those flags. For signed inputs, jge means greater than or equal; unsigned comparisons use different jumps.\n\nA local label begins with a dot. Keep labels inside this function and always ensure every path reaches ret. The flags describe the most recent flag-writing instruction, so jump directly after cmp.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, 3\n    cmp rax, 5\n    jge .done\n    mov rax, 5\n.done:\n    ret\n",
+              "output": "5\n",
+              "annotation": "The false comparison selects the larger value."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, -2\n    cmp rax, -5\n    jge .done\n    mov rax, -5\n.done:\n    ret\n",
+              "output": "-2\n",
+              "annotation": "Signed comparisons order negative values correctly."
+            }
+          ],
+          "mistakes": "Unsigned ja/jb do not implement signed maximum for negative inputs.",
+          "project": "",
+          "exercise": {
+            "task": "Return the larger of a and b. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\n",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_A\n    cmp rax, ARG_B\n    jge .done\n    mov rax, ARG_B\n.done:\n    ret\n",
+            "tests": [
+              {
+                "assertions": "assert(solve(3, 8) == (8));\nassert(solve(-2, -7) == (-2));\nassert(solve(5, 5) == (5));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "Initialize the answer with a.",
+              "Compare a with b using signed condition flags.",
+              "Replace it with b only when b is larger."
+            ],
+            "why": "The branch handles equality and negative values."
+          }
+        },
+        {
+          "id": "absolute",
+          "title": "Branch around a negation",
+          "minutes": 8,
+          "theory": "test rax, rax updates flags based on the bits already in RAX without changing the value. For a small signed input, jge after this test means nonnegative. Negate only a negative value.\n\nAn absolute-value function needs a bound: the most negative signed 64-bit value has no positive counterpart in a signed 64-bit register. This task avoids that value explicitly.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, -9\n    test rax, rax\n    jge .done\n    neg rax\n.done:\n    ret\n",
+              "output": "9\n",
+              "annotation": "Only the negative path needs NEG."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    xor rax, rax\n    test rax, rax\n    jge .done\n    neg rax\n.done:\n    ret\n",
+              "output": "0\n",
+              "annotation": "Zero already has the desired result."
+            }
+          ],
+          "mistakes": "Do not negate positive values. Do not assume signed minimum has a representable absolute value.",
+          "project": "",
+          "exercise": {
+            "task": "Return the absolute value of a; b is unused. a is between -1000 and 1000. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\n",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_A\n    test rax, rax\n    jge .done\n    neg rax\n.done:\n    ret\n",
+            "tests": [
+              {
+                "assertions": "assert(solve(-8, 0) == (8));\nassert(solve(5, 0) == (5));\nassert(solve(0, 0) == (0));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "Copy a to RAX.",
+              "Skip neg when it is already nonnegative.",
+              "Return through the shared .done label."
+            ],
+            "why": "Both signs reach the same nonnegative result."
+          }
+        },
+        {
+          "id": "clamp",
+          "title": "Bound a score",
+          "minutes": 8,
+          "theory": "Clamping restricts a value to an interval: below the minimum becomes the minimum; above the maximum becomes the maximum; everything inside stays unchanged.\n\nFor a 0–100 score, there are three paths. Test -1, 0, 40, 100, and 101 to cover the boundaries. A jump condition should include equality only where the desired behavior requires it.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, 120\n    cmp rax, 100\n    jle .done\n    mov rax, 100\n.done:\n    ret\n",
+              "output": "100\n",
+              "annotation": "An upper clamp leaves valid smaller values alone."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, -3\n    test rax, rax\n    jge .done\n    xor rax, rax\n.done:\n    ret\n",
+              "output": "0\n",
+              "annotation": "A lower clamp selects zero for a negative value."
+            }
+          ],
+          "mistakes": "Use signed comparisons on a signed score. Do not turn every valid score into 100.",
+          "project": "",
+          "exercise": {
+            "task": "Return a clamped to 0–100 inclusive; b is unused. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\n",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_A\n    test rax, rax\n    jl .zero\n    cmp rax, 100\n    jle .done\n    mov rax, 100\n.done:\n    ret\n.zero:\n    xor rax, rax\n    ret\n",
+            "tests": [
+              {
+                "assertions": "assert(solve(-1, 0) == (0));\nassert(solve(0, 0) == (0));\nassert(solve(43, 0) == (43));\nassert(solve(100, 0) == (100));\nassert(solve(101, 0) == (100));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "Handle negative values first.",
+              "Then check whether the value is over 100.",
+              "Return the original value when both checks allow it."
+            ],
+            "why": "All three intervals produce the documented result."
+          }
+        },
+        {
+          "id": "conditional-move",
+          "title": "Select without another branch",
+          "minutes": 8,
+          "theory": "cmovg copies its source into its destination only if signed comparison flags indicate greater. Unlike a jump, execution continues at the next instruction either way.\n\nInitialize the destination with one candidate, compare, then conditionally copy the other. The flags still come from cmp; do not overwrite them with arithmetic before cmov.\n\nConditional moves are one tool, not automatically faster in every context. Favor a clear contract.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, 3\n    mov r10, 7\n    cmp rax, r10\n    cmovg rax, r10\n    ret\n",
+              "output": "3\n",
+              "annotation": "The move happens only if the initial RAX is greater."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, -1\n    mov r10, -5\n    cmp rax, r10\n    cmovg rax, r10\n    ret\n",
+              "output": "-5\n",
+              "annotation": "CMOVG uses signed order."
+            }
+          ],
+          "mistakes": "cmov cannot take an immediate constant source. Put a constant in a register first.",
+          "project": "",
+          "exercise": {
+            "task": "Return the smaller of a and b. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\n",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_A\n    cmp rax, ARG_B\n    cmovg rax, ARG_B\n    ret\n",
+            "tests": [
+              {
+                "assertions": "assert(solve(3, 7) == (3));\nassert(solve(-1, -5) == (-5));\nassert(solve(4, 4) == (4));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "Start with a.",
+              "Compare against b.",
+              "Use CMOVG or a signed branch to select b when a is greater."
+            ],
+            "why": "A conditional result is selected without changing the function contract."
+          }
+        }
+      ]
+    },
+    {
+      "id": "loops-memory",
+      "title": "Repetition and memory",
+      "description": "Accumulators, qwords, and checked table indices.",
+      "lessons": [
+        {
+          "id": "counted-loop",
+          "title": "Accumulate a series",
+          "minutes": 8,
+          "theory": "A loop needs a counter, a stopping test, and an update. For the sum 1 through n, begin total at zero and counter at 1. Add the counter, increase it, and repeat while it is at most n.\n\nTreat n = 0 explicitly: no positive terms are added. This task defines the same result for negative n. Avoid loop instructions that silently use RCX when RCX may still hold Windows input.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    xor rax, rax\n    mov r10, 1\n.again:\n    add rax, r10\n    inc r10\n    cmp r10, 3\n    jle .again\n    ret\n",
+              "output": "6\n",
+              "annotation": "The loop visits 1, 2, and 3."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    xor rax, rax\n    ret\n",
+              "output": "0\n",
+              "annotation": "An empty sum has result zero."
+            }
+          ],
+          "mistakes": "A do-first loop without a guard incorrectly adds a term for n = 0.",
+          "project": "",
+          "exercise": {
+            "task": "Return 1 + ... + a for a between -5 and 80; return 0 for a <= 0. b is unused. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\n",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    xor rax, rax\n    mov r11, ARG_A\n    test r11, r11\n    jle .done\n    mov r10, 1\n.again:\n    add rax, r10\n    inc r10\n    cmp r10, r11\n    jle .again\n.done:\n    ret\n",
+            "tests": [
+              {
+                "assertions": "assert(solve(0, 0) == (0));\nassert(solve(-3, 0) == (0));\nassert(solve(4, 0) == (10));\nassert(solve(80, 0) == (3240));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "Keep n in R11 and total in RAX.",
+              "Skip the body when n <= 0.",
+              "Increment a counter and loop only while it is <= n."
+            ],
+            "why": "The loop terminates with the correct accumulated sum."
+          }
+        },
+        {
+          "id": "factorial",
+          "title": "Multiply in a loop",
+          "minutes": 8,
+          "theory": "Factorial multiplies the positive integers up to n. Unlike a sum, its accumulator starts at 1. The empty product for n = 0 is 1, which makes the boundary natural.\n\nThis exercise limits n to 0–10 so the signed result fits comfortably. Larger factorials quickly overflow fixed-width registers. Read the bound before choosing your arithmetic model.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, 1\n    mov r10, 1\n.again:\n    imul rax, r10\n    inc r10\n    cmp r10, 4\n    jle .again\n    ret\n",
+              "output": "24\n",
+              "annotation": "The accumulator multiplies 1, 2, 3, and 4."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, 1\n    ret\n",
+              "output": "1\n",
+              "annotation": "The product of zero factors is one."
+            }
+          ],
+          "mistakes": "Starting at zero makes every product zero. Keep the loop bound within the stated range.",
+          "project": "",
+          "exercise": {
+            "task": "Return factorial(a) for a from 0 to 10; b is unused. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\n",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r11, ARG_A\n    mov rax, 1\n    mov r10, 1\n.again:\n    cmp r10, r11\n    jg .done\n    imul rax, r10\n    inc r10\n    jmp .again\n.done:\n    ret\n",
+            "tests": [
+              {
+                "assertions": "assert(solve(0, 0) == (1));\nassert(solve(1, 0) == (1));\nassert(solve(5, 0) == (120));\nassert(solve(10, 0) == (3628800));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "Initialize RAX to one.",
+              "Multiply by counters from 1 through a.",
+              "Check the bound before each multiplication."
+            ],
+            "why": "A multiplicative accumulator handles the empty case correctly."
+          }
+        },
+        {
+          "id": "static-memory",
+          "title": "Read a qword from data",
+          "minutes": 8,
+          "theory": "section .rodata holds read-only data on Linux; section .rdata is the corresponding Windows section. The supplied format conditional chooses one. dq defines 8-byte values.\n\nmov rax, [rel table] loads a qword from memory. lea r10, [rel table] calculates its address instead. RIP-relative addressing keeps a static data reference usable when the program is relocated.\n\nOnly access the labels defined in the program, not guessed addresses.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, [rel value]\n    ret\n%ifidn __OUTPUT_FORMAT__,win64\nsection .rdata\n%else\nsection .rodata\n%endif\nvalue: dq 17",
+              "output": "17\n",
+              "annotation": "The brackets request a memory read."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    lea r10, [rel value]\n    mov rax, [r10]\n    ret\n%ifidn __OUTPUT_FORMAT__,win64\nsection .rdata\n%else\nsection .rodata\n%endif\nvalue: dq -4",
+              "output": "-4\n",
+              "annotation": "LEA forms an address; MOV then reads the value."
+            }
+          ],
+          "mistakes": "Reading a guessed or invalid address can crash the process. Do not return an address instead of its contents.",
+          "project": "",
+          "exercise": {
+            "task": "Read the supplied qword base_value and return it plus a. b is unused. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\n%ifidn __OUTPUT_FORMAT__,win64\nsection .rdata\n%else\nsection .rodata\n%endif\nbase_value: dq 25",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, [rel base_value]\n    add rax, ARG_A\n    ret\n%ifidn __OUTPUT_FORMAT__,win64\nsection .rdata\n%else\nsection .rodata\n%endif\nbase_value: dq 25",
+            "tests": [
+              {
+                "assertions": "assert(solve(0, 0) == (25));\nassert(solve(7, 0) == (32));\nassert(solve(-5, 0) == (20));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "The supplied data label is base_value.",
+              "Load its contents using [rel base_value].",
+              "Add a to the loaded value."
+            ],
+            "why": "A defined static memory value participates in the calculation."
+          }
+        },
+        {
+          "id": "table-index",
+          "title": "Check an index before loading",
+          "minutes": 8,
+          "theory": "A qword occupies eight bytes. After loading a table address into R10, [r10 + index*8] selects one element. Always check the index before the load, not afterward.\n\nThis table has four elements, with valid indices 0 through 3. Negative values and 4 or above must take the fallback path. The checker tests both ends and invalid indices.\n\nAssembly has no automatic array bounds check. You implement the contract explicitly.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    lea r10, [rel table]\n    mov rax, [r10 + 8]\n    ret\n%ifidn __OUTPUT_FORMAT__,win64\nsection .rdata\n%else\nsection .rodata\n%endif\ntable: dq 10, 20, 30, 40",
+              "output": "20\n",
+              "annotation": "An offset of eight bytes selects the second qword."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, -1\n    ret\n",
+              "output": "-1\n",
+              "annotation": "A sentinel represents an invalid index without a memory access."
+            }
+          ],
+          "mistakes": "The last valid index is 3, not 4. Check negative values before using a scaled address.",
+          "project": "",
+          "exercise": {
+            "task": "Return table[a] for a = 0..3, else -1. The supplied table is [10, 20, 30, 40]; b is unused. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\n%ifidn __OUTPUT_FORMAT__,win64\nsection .rdata\n%else\nsection .rodata\n%endif\ntable: dq 10, 20, 30, 40",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r11, ARG_A\n    mov rax, -1\n    test r11, r11\n    jl .done\n    cmp r11, 3\n    jg .done\n    lea r10, [rel table]\n    mov rax, [r10 + r11*8]\n.done:\n    ret\n%ifidn __OUTPUT_FORMAT__,win64\nsection .rdata\n%else\nsection .rodata\n%endif\ntable: dq 10, 20, 30, 40",
+            "tests": [
+              {
+                "assertions": "assert(solve(0, 0) == (10));\nassert(solve(3, 0) == (40));\nassert(solve(-1, 0) == (-1));\nassert(solve(4, 0) == (-1));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "Reject a < 0 and a > 3 before loading.",
+              "Get the table address with LEA.",
+              "Use an eight-byte scale for qwords."
+            ],
+            "why": "Both valid and invalid indices have defined behavior."
+          }
+        }
+      ]
+    },
+    {
+      "id": "machine-contracts",
+      "title": "Bits and calling contracts",
+      "description": "Masks, shifts, helpers, and preserved registers.",
+      "lessons": [
+        {
+          "id": "bit-mask",
+          "title": "Select bits with AND",
+          "minutes": 8,
+          "theory": "and combines bits: a result bit is 1 only when both inputs have that bit set. A mask selects which bits to keep. For example, and rax, 15 keeps only the low four bits.\n\nThis is ordinary bit manipulation, not encryption. A permissions field or small hardware flag can be inspected without treating the whole number as one indivisible value.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, 29\n    and rax, 15\n    ret\n",
+              "output": "13\n",
+              "annotation": "29 = 16 + 13, so its low four bits hold 13."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, 8\n    and rax, 1\n    ret\n",
+              "output": "0\n",
+              "annotation": "Mask 1 selects only the lowest bit."
+            }
+          ],
+          "mistakes": "AND is not signed arithmetic division. Check the bit positions you intend to retain.",
+          "project": "",
+          "exercise": {
+            "task": "Return a with only its low four bits kept (a AND 15). b is unused; a is nonnegative. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\n",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_A\n    and rax, 15\n    ret\n",
+            "tests": [
+              {
+                "assertions": "assert(solve(29, 0) == (13));\nassert(solve(16, 0) == (0));\nassert(solve(15, 0) == (15));\nassert(solve(0, 0) == (0));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "Copy a to RAX.",
+              "Use AND with mask 15.",
+              "Return the masked value."
+            ],
+            "why": "A mask retains exactly the requested bit field."
+          }
+        },
+        {
+          "id": "shifts",
+          "title": "Scale a bounded integer by shifting",
+          "minutes": 8,
+          "theory": "shl shifts bits left, inserting zeros at the low end. For small nonnegative values without overflow, shifting left by two is multiplication by four. shr shifts right with zeros; sar preserves the sign bit for signed values.\n\nCPU variable shifts use CL, which overlaps Windows' first argument register RCX. This lesson uses an immediate shift count instead, avoiding an unnecessary ABI hazard.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, 6\n    shl rax, 2\n    ret\n",
+              "output": "24\n",
+              "annotation": "Two left shifts multiply this bounded value by four."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, 20\n    shr rax, 2\n    ret\n",
+              "output": "5\n",
+              "annotation": "A logical right shift divides a nonnegative value by four."
+            }
+          ],
+          "mistakes": "A shift can discard high bits. Signed right-shift rounding is not identical to IDIV for every negative input.",
+          "project": "",
+          "exercise": {
+            "task": "Return 4*a + b for a and b between 0 and 100. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\n",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_A\n    shl rax, 2\n    add rax, ARG_B\n    ret\n",
+            "tests": [
+              {
+                "assertions": "assert(solve(6, 1) == (25));\nassert(solve(0, 7) == (7));\nassert(solve(100, 3) == (403));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "Copy a before changing it.",
+              "Shift left by two.",
+              "Add b after the shift."
+            ],
+            "why": "A bounded shift expresses scaling without changing the ABI inputs."
+          }
+        },
+        {
+          "id": "local-call",
+          "title": "Call a local helper",
+          "minutes": 8,
+          "theory": "call pushes a return address and transfers control to a helper. ret pops that address and continues after the call. A helper has a contract just like solve.\n\nBefore another call, the stack must be 16-byte aligned; the Windows ABI also reserves 32 bytes of shadow space. For this simple entry state, sub rsp, 40 satisfies both, and add rsp, 40 restores it.\n\nOur supplied twice helper takes a number in R10 and returns twice it in RAX. Do not keep values you still need in registers a callee is allowed to overwrite. This helper is local and does not unwind.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    sub rsp, 40\n    mov r10, 3\n    call twice\n    add rsp, 40\n    ret\ntwice:\n    lea rax, [r10*2]\n    ret",
+              "output": "6\n",
+              "annotation": "The frame is restored before returning to C."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r10, 5\n    lea rax, [r10*2]\n    ret\n",
+              "output": "10\n",
+              "annotation": "The helper's computation can also be understood on its own."
+            }
+          ],
+          "mistakes": "An unmatched stack adjustment breaks RET. Shadow space is not optional for Windows ABI calls.",
+          "project": "",
+          "exercise": {
+            "task": "Using the supplied twice helper, return 2*a. b is unused; a is between -100 and 100. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\ntwice:\n    lea rax, [r10*2]\n    ret",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    sub rsp, 40\n    mov r10, ARG_A\n    call twice\n    add rsp, 40\n    ret\ntwice:\n    lea rax, [r10*2]\n    ret",
+            "tests": [
+              {
+                "assertions": "assert(solve(4, 0) == (8));\nassert(solve(-3, 0) == (-6));\nassert(solve(0, 0) == (0));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "Reserve 40 bytes before the call.",
+              "Move a to R10, then call twice.",
+              "Restore RSP by the same amount before ret."
+            ],
+            "why": "A correctly balanced local call returns to the original caller."
+          }
+        },
+        {
+          "id": "preserved-register",
+          "title": "Preserve a nonvolatile register",
+          "minutes": 8,
+          "theory": "Some registers belong to the caller across a call. RBX is nonvolatile on both supported ABIs. If solve changes RBX, it must save the old value and restore it before returning.\n\npush rbx subtracts eight bytes from RSP and saves RBX there; pop rbx restores it and balances the stack. Keep push/pop pairs in reverse order when saving multiple values.\n\nUsing volatile R10/R11 is often simpler for small leaf functions. This lesson shows the discipline required when choosing a preserved register instead.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    push rbx\n    mov rbx, 9\n    mov rax, rbx\n    pop rbx\n    ret\n",
+              "output": "9\n",
+              "annotation": "The result is copied out before the original RBX is restored."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    push rbx\n    mov rbx, 4\n    add rbx, 2\n    mov rax, rbx\n    pop rbx\n    ret\n",
+              "output": "6\n",
+              "annotation": "A saved register can hold an intermediate value without violating its contract."
+            }
+          ],
+          "mistakes": "Returning with a changed RBX violates the caller's assumptions even if one printed sample looks right.",
+          "project": "",
+          "exercise": {
+            "task": "Return a + b + 1. If using RBX, preserve it with push/pop. Inputs are between -100 and 100. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\n",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    push rbx\n    mov rbx, ARG_A\n    add rbx, ARG_B\n    inc rbx\n    mov rax, rbx\n    pop rbx\n    ret\n",
+            "tests": [
+              {
+                "assertions": "assert(solve(2, 3) == (6));\nassert(solve(-4, 1) == (-2));\nassert(solve(0, 0) == (1));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "Save RBX before changing it.",
+              "Compute the sum plus one, then copy to RAX.",
+              "Restore RBX and the stack before ret."
+            ],
+            "why": "The function produces a result while respecting caller-owned state."
+          }
+        }
+      ]
+    },
+    {
+      "id": "moon-budget",
+      "title": "Build Moon Budget",
+      "description": "Four checkpoints for an exportable native console calculator.",
+      "lessons": [
+        {
+          "id": "budget-normalize",
+          "title": "Moon Budget · normalize the balance",
+          "minutes": 8,
+          "theory": "Moon Budget is a native console calculator built in four checkpoints. The final function receives a balance and a spending request, returning the remaining balance or a defined error sentinel.\n\nFirst normalize a balance to 0–1000. This establishes a clear invariant for later arithmetic. A balance below zero becomes zero, and one above the cap becomes 1000.\n\nThe C caller is just an I/O bridge; your Assembly owns the calculation.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, 1200\n    cmp rax, 1000\n    jle .done\n    mov rax, 1000\n.done:\n    ret\n",
+              "output": "1000\n",
+              "annotation": "Upper normalization applies a fixed cap."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    xor rax, rax\n    ret\n",
+              "output": "0\n",
+              "annotation": "The lower normalized endpoint is zero."
+            }
+          ],
+          "mistakes": "Do not change values already in range. Bound checks should precede later spending arithmetic.",
+          "project": "Moon Budget · 1 / 4",
+          "exercise": {
+            "task": "Return a clamped to 0–1000. b is unused. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\n",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_A\n    test rax, rax\n    jl .zero\n    cmp rax, 1000\n    jle .done\n    mov rax, 1000\n.done:\n    ret\n.zero:\n    xor rax, rax\n    ret\n",
+            "tests": [
+              {
+                "assertions": "assert(solve(-5, 0) == (0));\nassert(solve(50, 0) == (50));\nassert(solve(1000, 0) == (1000));\nassert(solve(1200, 0) == (1000));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "Reuse the clamp pattern.",
+              "Use 1000 as the upper endpoint.",
+              "Preserve every in-range input exactly."
+            ],
+            "why": "The project now starts from a valid bounded balance."
+          }
+        },
+        {
+          "id": "budget-spend",
+          "title": "Moon Budget · reject an overdraft",
+          "minutes": 8,
+          "theory": "A spending calculation has two failure cases: a negative request and a request larger than the balance. For this checkpoint, a is already a valid balance from 0–1000.\n\nReturn -1 for either failure. Otherwise a - b is safe and nonnegative. Checking before subtracting keeps the normal path simple and avoids treating a negative result as a valid balance.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, 50\n    sub rax, 20\n    ret\n",
+              "output": "30\n",
+              "annotation": "A valid request leaves a nonnegative balance."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, -1\n    ret\n",
+              "output": "-1\n",
+              "annotation": "The sentinel reports a rejected transaction."
+            }
+          ],
+          "mistakes": "Reject negative spending instead of interpreting it as an accidental deposit.",
+          "project": "Moon Budget · 2 / 4",
+          "exercise": {
+            "task": "With a guaranteed in 0–1000, return a-b if 0 <= b <= a; otherwise return -1. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\n",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, -1\n    test ARG_B, ARG_B\n    jl .done\n    cmp ARG_B, ARG_A\n    jg .done\n    mov rax, ARG_A\n    sub rax, ARG_B\n.done:\n    ret\n",
+            "tests": [
+              {
+                "assertions": "assert(solve(50, 20) == (30));\nassert(solve(50, 50) == (0));\nassert(solve(10, 11) == (-1));\nassert(solve(40, -1) == (-1));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "Reject b < 0.",
+              "Reject b > a.",
+              "Only subtract on the valid path."
+            ],
+            "why": "An overdraft and a negative request cannot become normal balances."
+          }
+        },
+        {
+          "id": "budget-fee",
+          "title": "Moon Budget · include a transaction fee",
+          "minutes": 8,
+          "theory": "A one-unit fee changes the spending contract. A request is affordable only if b + 1 <= a. A zero spending request still pays that fee in this lesson.\n\nKeep the original request in a scratch register and add the fee there. Inputs are bounded, so this addition cannot overflow. Never add to ARG_B and then expect its original value elsewhere.\n\nAt the boundary a = 1, b = 0, the transaction succeeds with balance zero. For a = 0, b = 0 it fails.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, 50\n    sub rax, 20\n    dec rax\n    ret\n",
+              "output": "29\n",
+              "annotation": "The remaining balance includes the one-unit fee."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, 1\n    sub rax, 0\n    dec rax\n    ret\n",
+              "output": "0\n",
+              "annotation": "Exactly enough for the fee is a valid boundary."
+            }
+          ],
+          "mistakes": "Comparing b against a without including the fee accepts an unaffordable boundary transaction.",
+          "project": "Moon Budget · 3 / 4",
+          "exercise": {
+            "task": "a is in 0–1000 and b in -10–1000. Return a-b-1 when b >= 0 and b+1 <= a; otherwise return -1. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\n",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, -1\n    mov r10, ARG_B\n    test r10, r10\n    jl .done\n    inc r10\n    cmp r10, ARG_A\n    jg .done\n    mov rax, ARG_A\n    sub rax, r10\n.done:\n    ret\n",
+            "tests": [
+              {
+                "assertions": "assert(solve(50, 20) == (29));\nassert(solve(1, 0) == (0));\nassert(solve(0, 0) == (-1));\nassert(solve(10, 10) == (-1));\nassert(solve(20, -1) == (-1));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "Save b and reject negative requests.",
+              "Add one for the fee before comparing.",
+              "Subtract the full charge only if it is affordable."
+            ],
+            "why": "The affordability test and returned balance agree on the fee."
+          }
+        },
+        {
+          "id": "budget-app",
+          "title": "Moon Budget · export your native calculator",
+          "minutes": 8,
+          "theory": "The final checkpoint combines normalization and fee-aware spending. First clamp a to 0–1000. Then reject b < 0 or a charge of b + 1 above that normalized balance. Otherwise return the remainder.\n\nExport source creates a ZIP with your current main.asm, the C caller, and platform-specific build instructions. Linux assembles ELF64 and links with GCC; Windows assembles Win64 COFF and links with MinGW-w64 GCC. No Linux syscall numbers are reused on Windows.\n\nThe console app reads two integers, a balance and a spending request, then prints the result. The temporary-folder and timeout safeguards are not a security sandbox. This project is a calculator, not a financial ledger; it does not store money or persist data.",
+          "examples": [
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, 1000\n    sub rax, 20\n    dec rax\n    ret\n",
+              "output": "979\n",
+              "annotation": "A capped balance can still pay a valid request and fee."
+            },
+            {
+              "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, -1\n    ret\n",
+              "output": "-1\n",
+              "annotation": "An unaffordable charge has an explicit error result."
+            }
+          ],
+          "mistakes": "Compare against the normalized balance, not the original a. Restore any saved registers and stack space.",
+          "project": "Moon Budget · 4 / 4",
+          "exercise": {
+            "task": "For a and b in -10000..10000: clamp a to 0–1000; reject b < 0 or b+1 greater than that balance with -1. Otherwise return normalizedBalance-b-1. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+            "starter": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    ; Replace this placeholder with your instructions.\n    mov rax, -999\n    ret\n",
+            "solution": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r10, ARG_A\n    test r10, r10\n    jge .upper\n    xor r10, r10\n.upper:\n    cmp r10, 1000\n    jle .spend\n    mov r10, 1000\n.spend:\n    mov rax, -1\n    mov r11, ARG_B\n    test r11, r11\n    jl .done\n    inc r11\n    cmp r11, r10\n    jg .done\n    mov rax, r10\n    sub rax, r11\n.done:\n    ret\n",
+            "tests": [
+              {
+                "assertions": "assert(solve(1200, 20) == (979));\nassert(solve(50, 20) == (29));\nassert(solve(-5, 0) == (-1));\nassert(solve(0, 0) == (-1));\nassert(solve(1, 0) == (0));\nassert(solve(50, -2) == (-1));\nassert(solve(1000, 999) == (0));",
+                "stdout": ""
+              }
+            ],
+            "rules": [],
+            "hints": [
+              "Normalize a into R10 before handling b.",
+              "Put b+1 into R11 after rejecting negative b.",
+              "Return -1 for an unaffordable charge, otherwise subtract it from R10."
+            ],
+            "why": "Your exported machine-code helper works through a real console caller on both supported ABIs.",
+            "export_name": "main.asm",
+            "companion_files": {
+              "caller.c": "#include <assert.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdio.h>\nextern int64_t solve(int64_t a, int64_t b);\nint main(void) {\n    int64_t a = 0, b = 0;\n    int count = scanf(\"%\" SCNd64 \" %\" SCNd64, &a, &b);\n    if (count != 2 && count != EOF) {\n        fputs(\"Expected two signed integers.\\n\", stderr);\n        return 2;\n    }\n    printf(\"%\" PRId64 \"\\n\", solve(a, b));\n    return 0;\n}\n",
+              "README.txt": "Moon Budget — NASM x86-64 + 64-bit GCC\nExtract every file together. No administrator access needed for the app.\n\nLinux x86-64:\n  nasm -f elf64 main.asm -o main.o\n  gcc -m64 -no-pie -Wl,-z,noexecstack caller.c main.o -o moon_budget\n  echo '50 20' | ./moon_budget\n\nWindows x64 (MinGW-w64 GCC, NASM, both on PATH):\n  nasm -f win64 main.asm -o main.obj\n  gcc -m64 caller.c main.obj -o moon_budget.exe\n  echo 50 20 | .\\moon_budget.exe\n\nResult: 29 (50 balance minus 20 spending minus one fee).\nInputs are bounded to -10000..10000; this is a calculator, not a ledger.\nARG_A/ARG_B select SysV or Win64 argument registers. RAX returns the signed result.\nNo OS syscalls are required. Programs run with your user permissions.\n"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -8,7 +8,7 @@ from core.models import Course, Lesson, Level
 from strings import tr
 from core.source_export import validate_bundle
 
-LANGUAGES = {"python", "c", "cpp", "csharp", "rust", "html", "css"}
+LANGUAGES = {"python", "c", "cpp", "csharp", "rust", "html", "css", "javascript", "assembly"}
 RULES = {"ast", "regex", "html", "css"}
 
 

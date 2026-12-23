@@ -33,7 +33,7 @@ def source_archive():
     folders = ("core", "ui", "data", "assets", "tests", "packaging", ".github")
     files = [ROOT / name for name in (
         "main.py", "config.py", "strings.py", "requirements.txt", "requirements-dev.txt",
-        "README.md", "UPDATE_0.3.md", "UPDATE_0.4.md", "UPDATE_0.5.md", "UPDATE_0.6.md",
+        "README.md", "UPDATE_0.3.md", "UPDATE_0.4.md", "UPDATE_0.5.md", "UPDATE_0.6.md", "UPDATE_0.7.md",
         "THIRD_PARTY_NOTICES.md", ".gitignore")]
     for folder in folders:
         files.extend(p for p in (ROOT / folder).rglob("*")
@@ -71,11 +71,11 @@ def update_archives():
 
 def curriculum_archive():
     """Portable data catalogs; updated engine comes from the full source/image."""
-    output = ROOT / "dist" / f"Codercraft-{VERSION}-seven-course-curricula.zip"
+    output = ROOT / "dist" / f"Codercraft-{VERSION}-nine-course-curricula.zip"
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in sorted((ROOT / "data/lessons").rglob("*.json")):
             archive.write(path, "Codercraft/" + str(path.relative_to(ROOT)))
-        archive.write(ROOT/"UPDATE_0.6.md", "Codercraft/UPDATE_0.6.md")
+        archive.write(ROOT/"UPDATE_0.7.md", "Codercraft/UPDATE_0.7.md")
 
 
 def download(url, destination, digest):
@@ -109,7 +109,7 @@ def build():
     for folder in ("core", "ui", "data", "assets"):
         shutil.copytree(ROOT / folder, app / folder, dirs_exist_ok=True,
                         ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
-    for name in ("main.py", "config.py", "strings.py", "README.md", "UPDATE_0.3.md", "UPDATE_0.4.md", "UPDATE_0.5.md", "UPDATE_0.6.md", "THIRD_PARTY_NOTICES.md"):
+    for name in ("main.py", "config.py", "strings.py", "README.md", "UPDATE_0.3.md", "UPDATE_0.4.md", "UPDATE_0.5.md", "UPDATE_0.6.md", "UPDATE_0.7.md", "THIRD_PARTY_NOTICES.md"):
         shutil.copy2(ROOT / name, app / name)
     for name in ("AppRun", "codercraft.desktop"):
         shutil.copy2(ROOT / "packaging" / name, APPDIR / name)

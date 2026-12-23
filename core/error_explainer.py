@@ -4,7 +4,8 @@ from strings import tr
 def explain(stderr: str, returncode: int = 1) -> str:
     checks = [
         ("IndentationError", "indent_error"), ("TabError", "indent_error"),
-        ("NameError", "name_error"), ("SyntaxError", "syntax_error"),
+        ("NameError", "name_error"), ("ReferenceError", "name_error"),
+        ("SyntaxError", "syntax_error"),
         ("TypeError", "type_error"), ("ValueError", "value_error"),
         ("IndexError", "index_error"), ("KeyError", "key_error"),
         ("ZeroDivisionError", "zero_error"), ("AssertionError", "assert_error"),

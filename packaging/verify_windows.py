@@ -18,6 +18,7 @@ def verify(package):
         code = """
 import sys
 sys.path.insert(0, sys.argv[1])
+import shutil
 import tkinter
 preview = tkinter.Tk()
 preview.withdraw()
@@ -26,13 +27,20 @@ preview.destroy()
 from pathlib import Path
 from core.lesson_loader import discover
 from core.checker import check, run_example
+from core.runners.assembly import assembly_available
 from config import PRESTIGE_COURSES
 courses, errors = discover()
 assert not errors, errors
-assert {c.id for c in courses if c.installed} == set(PRESTIGE_COURSES)
-assert sum(len(c.lessons) for c in courses) == 193
+assert {c.id for c in courses if c.installed} == set(PRESTIGE_COURSES) | {'javascript', 'assembly'}
+assert sum(len(c.lessons) for c in courses) == 241
 for course in courses:
-    if course.language not in {'python', 'html', 'css'}:
+    if course.language == 'assembly' and not assembly_available():
+        print('Assembly content validated; execution skipped because optional NASM/GCC is absent.')
+        continue
+    if course.language == 'javascript' and not shutil.which('node'):
+        print('JavaScript content validated; execution skipped because optional Node.js is absent.')
+        continue
+    if course.language not in {'python', 'html', 'css', 'javascript', 'assembly'}:
         continue  # Native exercise compilers remain optional, not bundled.
     for lesson in course.lessons:
         result = check(course.language, lesson, lesson.exercise['solution'])
@@ -41,7 +49,7 @@ for course in courses:
             result = run_example(course.language, example['code'])
             assert result.status == 'example' and result.stdout.replace('\\r\\n', '\\n') == example['output'], (
                 course.id, lesson.id, result)
-print('Portable interpreter: Python/Tk, all 193 lessons, Python/web checks passed.')
+print('Portable interpreter: Python/Tk, all 241 lessons, available runtime checks passed.')
 """
         subprocess.run([str(python), "-c", code, str(root / "app")],
                        env=environment, check=True, timeout=600)

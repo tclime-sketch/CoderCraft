@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+ <title>Assembly x86-64 course badge</title>
+ <rect x="10" y="10" width="44" height="44" rx="8" fill="#6c518a"/>
+ <g stroke="#e8dfea" stroke-width="3" stroke-linecap="round">
+  <path d="M20 3v7m12-7v7m12-7v7M20 54v7m12-7v7m12-7v7M3 20h7m-7 12h7m-7 12h7M54 20h7m-7 12h7m-7 12h7"/>
+  <path d="m25 24-8 8 8 8m14-16 8 8-8 8" fill="none"/>
+ </g>
+ <path d="m35 21-6 22" stroke="#f4ce79" stroke-width="3"/>
+</svg>

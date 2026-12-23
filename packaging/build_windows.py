@@ -44,7 +44,7 @@ def build():
                             ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
         for name in ("main.py", "config.py", "strings.py"):
             shutil.copy2(ROOT / name, app / name)
-        for name in ("README.md", "UPDATE_0.6.md", "THIRD_PARTY_NOTICES.md"):
+        for name in ("README.md", "UPDATE_0.7.md", "THIRD_PARTY_NOTICES.md"):
             shutil.copy2(ROOT / name, package / name)
         framework = Path(os.environ["WINDIR"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
         if not framework.is_file():

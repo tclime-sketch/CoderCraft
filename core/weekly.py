@@ -14,7 +14,7 @@ from core.lesson_loader import LessonError, read_json
 from core.prestige import week_key
 from strings import tr
 
-GENERATORS = {"range_sum", "study_planner", "unique_words", "threshold_count",
+GENERATORS = {"range_sum", "study_planner", "unique_words", "threshold_count", "assembly_sum",
               "html_outline", "css_spacing"}
 
 
@@ -39,6 +39,11 @@ def _templates(course):
 
 
 def _tests(generator, rng):
+    if generator == "assembly_sum":
+        numbers = [0] + rng.sample(range(1, 81), 3)
+        return [{"assertions": "\n".join(
+            f"assert(solve({number}, 0) == {number * (number + 1) // 2});"
+            for number in numbers), "stdout": ""}]
     if generator in {"html_outline", "css_spacing"}:
         # Markup is checked structurally, never executed for an output oracle.
         return [{"stdout": ""}]

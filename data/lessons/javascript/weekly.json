@@ -1,0 +1,8 @@
+{
+  "templates": [
+    {
+      "lesson": "for-loops",
+      "generator": "range_sum"
+    }
+  ]
+}

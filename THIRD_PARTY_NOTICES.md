@@ -47,7 +47,8 @@ suite. Their package metadata and licenses remain in this initial AppImage.
 
 ## Language logos
 
-The bundled language logos in `assets/languages/` come from Devicon v2.17.0
+The bundled language logos in `assets/languages/` (except the original Assembly
+chip badge) come from Devicon v2.17.0
 (https://github.com/devicons/devicon), distributed under the MIT license.
 The complete license is included in `assets/languages/LICENSE`. Language names
 and logos belong to their respective owners; no endorsement is implied.

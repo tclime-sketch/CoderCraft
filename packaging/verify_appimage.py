@@ -28,11 +28,17 @@ sys.path.insert(0, sys.argv[1])
 from core.lesson_loader import discover
 from core.checker import check, run_example
 from core.toolchains import compiler, mono_tools
+from core.runners.assembly import assembly_available
 from config import PRESTIGE_COURSES
 courses, errors = discover()
 assert not errors, errors
-assert {course.id for course in courses if course.installed} == set(PRESTIGE_COURSES)
+assert {course.id for course in courses if course.installed} == set(PRESTIGE_COURSES) | {'javascript', 'assembly'}
+assert sum(len(course.lessons) for course in courses) == 241
 def available(language):
+    if language == 'assembly':
+        return assembly_available()
+    if language == 'javascript':
+        return bool(shutil.which('node'))
     if language in {'c','cpp','rust'}:
         return bool(compiler(language))
     if language == 'csharp':
