@@ -3,3 +3,5 @@
 PySide6-Essentials==6.10.2
 tinycss2==1.5.1
 webencodings==0.6.1
+# Small native playback library for the bundled, original ambient music.
+miniaudio==1.73

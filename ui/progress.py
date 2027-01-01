@@ -1,7 +1,7 @@
 from PySide6.QtWidgets import QWidget, QHBoxLayout
 from config import MUTED, ACCENT
 from strings import tr
-from ui.theme import label, eyebrow, column, scroll_page, button, meter
+from ui.theme import label, eyebrow, column, scroll_page, button, meter, page_heading
 from ui.widgets.card import Card
 from ui.widgets.moon import Moon
 from ui.widgets.constellation import Constellation, RankCard
@@ -13,7 +13,17 @@ class Progress(QWidget):
         outer = column(self)
         scroll, _, box = scroll_page()
         outer.addWidget(scroll)
-        box.addWidget(label(tr("progress_heading"), 32, weight=500, wrap=True))
+        page_heading(box, tr("progress_heading"), tr("progress_sub"))
+        overview = QHBoxLayout()
+        complete = sum(len(controller.store.completed(c.id) & {l.id for l in c.lessons})
+                       for c in controller.courses)
+        for value, title in ((complete, tr("stat_lessons")), (controller.store.xp, tr("xp")),
+                             (controller.store.streak(), tr("stat_streak"))):
+            tile = Card(padding=18)
+            tile.box.addWidget(eyebrow(title))
+            tile.box.addWidget(label(str(value), 28, weight=600))
+            overview.addWidget(tile, 1)
+        box.addLayout(overview)
         summary = Card(hero=True)
         summary.box.addWidget(eyebrow(tr("constellation")))
         summary.box.addWidget(label(tr("constellation_stars", done=len(controller.store.stars)), 26, weight=500))
@@ -46,6 +56,7 @@ class Progress(QWidget):
             row.addWidget(label(tr("course_progress", done=done, total=len(course.lessons)), 14, MUTED))
             row.addWidget(button(tr("open_course"), lambda checked=False, cid=course.id: controller.select_course(cid)))
             card.box.addLayout(row)
+            card.box.addWidget(meter(done, len(course.lessons)))
             times = [(lesson, controller.store.best_time(course.id, lesson.id)) for lesson in course.lessons]
             times = [(lesson, value) for lesson, value in times if value is not None]
             if times:

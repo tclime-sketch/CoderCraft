@@ -1,8 +1,8 @@
 """QSyntaxHighlighter for the installed languages, including multiline state."""
 import keyword
 import re
-from config import SYNTAX
 from PySide6.QtGui import QSyntaxHighlighter, QTextCharFormat, QColor, QFont
+from ui.appearance import syntax_colors
 
 KEYWORDS = {
     "python": set(keyword.kwlist) | {"self", "True", "False", "None"},
@@ -27,8 +27,12 @@ class Highlighter(QSyntaxHighlighter):
     def __init__(self, document, language):
         super().__init__(document)
         self.language = language
+        self.refresh_theme()
+
+    def refresh_theme(self):
         self.styles = {name: fmt(color, bold=name == "keyword", italic=name == "comment")
-                       for name, color in SYNTAX.items()}
+                       for name, color in syntax_colors().items()}
+        self.rehighlight()
 
     def highlightBlock(self, text):
         language = self.language

@@ -6,6 +6,7 @@ from PySide6.QtWidgets import QWidget, QApplication
 from strings import tr
 from config import ACCENT, SURFACE_HIGH, MOON_LIGHT, MOON_MID, MOON_DARK
 from ui.theme import alpha
+from ui.appearance import color
 
 
 class Moon(QWidget):
@@ -64,7 +65,7 @@ class Moon(QWidget):
         p.setBrush(glow)
         p.drawEllipse(QRectF(0, 0, self.width(), self.height()))
         circle = QRectF(cx - radius, cy - radius, 2 * radius, 2 * radius)
-        p.setBrush(QColor(SURFACE_HIGH))
+        p.setBrush(QColor(color(SURFACE_HIGH)))
         p.setPen(QPen(alpha(ACCENT, 36), 0.8))
         p.drawEllipse(circle)
         # Integrate horizontal slices of a projected lit hemisphere. At phase .5
@@ -84,9 +85,9 @@ class Moon(QWidget):
             path.lineTo(cx + radius * x, cy + radius * y)
         path.closeSubpath()
         light = QRadialGradient(cx + radius * 0.2, cy - radius * 0.35, radius * 1.8)
-        light.setColorAt(0, QColor(MOON_LIGHT))
-        light.setColorAt(0.7, QColor(MOON_MID))
-        light.setColorAt(1, QColor(MOON_DARK))
+        light.setColorAt(0, QColor(color(MOON_LIGHT)))
+        light.setColorAt(0.7, QColor(color(MOON_MID)))
+        light.setColorAt(1, QColor(color(MOON_DARK)))
         p.setPen(Qt.PenStyle.NoPen)
         p.fillPath(path, light)
         p.save()

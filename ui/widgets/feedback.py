@@ -5,6 +5,7 @@ from ui.theme import label, eyebrow
 from ui.widgets.card import Card
 from ui.theme import MONO
 from PySide6.QtGui import QFont
+from ui.appearance import set_style
 
 
 class Feedback(Card):
@@ -16,6 +17,7 @@ class Feedback(Card):
         self.box.addWidget(self.detail)
         self.output = QPlainTextEdit()
         self.output.setReadOnly(True)
+        self.output.setAccessibleName(tr("output"))
         self.output.setFont(QFont(MONO, 10))
         self.output.setMaximumHeight(165)
         self.output.hide()
@@ -23,10 +25,13 @@ class Feedback(Card):
         self.detail.hide()
 
     def show_result(self, result):
+        self.pulse()
         titles = {"success": "success", "mismatch": "mismatch", "structure": "structure",
                   "missing": "toolchain_missing"}
         self.title.setText(tr(titles[result.status]) if result.status in titles else result.message)
-        self.title.setStyleSheet(f"color: {ACCENT}; background: transparent;")
+        color = "#a9d8bd" if result.status == "success" else "#edc58e" if result.status in {
+            "mismatch", "structure", "missing"} else ACCENT
+        set_style(self.title, f"color: {color}; background: transparent;")
         detail = "\n\n".join([result.message if result.status in titles else ""] + result.guidance).strip()
         self.detail.setText(detail)
         self.detail.setVisible(bool(detail))

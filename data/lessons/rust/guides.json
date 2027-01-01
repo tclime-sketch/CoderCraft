@@ -1,0 +1,2094 @@
+{
+  "version": 1,
+  "language": "rust",
+  "lessons": {
+    "hello": {
+      "content_key": "46cbb76af1666939a36a40c0eab085832f36eb80eb3d0821264728505a34bafd",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Hello from Rust”?",
+          "answer": "Keep the starter's main function.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Display Hello, moon! then I am learning Rust. on separate lines using println!.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Rust source is compiled with rustc. fn main() is the entry point; braces group its instructions. println! is a macro, marked by !, that writes a line. Text goes between double quotes.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use println!(\"text\"); for each line.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output 'Hello, moon!\\nI am learning Rust.\\n'.\n\nRequired structure:\n• println! output\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "fn main(){println!(\"Hello, moon!\");println!(\"I am learning Rust.\");}"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Match punctuation and capitalization exactly.\n\nThe compiled program writes two typed, newline-terminated messages in order.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "println! needs its exclamation mark. Rust macros and ordinary function calls aren't identical syntax.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nMatch punctuation and capitalization exactly.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The compiled program writes two typed, newline-terminated messages in order.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "fn main(){println!(\"Hello, moon!\");println!(\"I am learning Rust.\");}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Keep the starter's main function.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.\n\nRequired structure: println! output",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use println!(\"text\"); for each line.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is 'Hello, moon!\\nI am learning Rust.\\n'.\n\nprintln! needs its exclamation mark. Rust macros and ordinary function calls aren't identical syntax.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Match punctuation and capitalization exactly.\n\nThe compiled program writes two typed, newline-terminated messages in order.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "bindings": {
+      "content_key": "22a27b58fc4a5ce326171ddf1b2ba6a816497ec2b39049642f5d887336129c57",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “A name that stays put”?",
+          "answer": "The value changes, so use mut.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Create let mut xp = 25, add 50, then display XP: 75. Use a binding, not a hardcoded final message.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "let creates an immutable binding by default. Use let mut when a value genuinely needs to change. The compiler can infer many types from an initializer; an annotation such as : i32 makes one explicit.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use xp += 50 after initialization.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output 'XP: 75\\n'.\n\nRequired structure:\n• a mutable XP binding\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "fn main(){let mut xp=25;xp+=50;println!(\"XP: {}\",xp);}"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Insert xp into println! with {}.\n\nThe mutable binding makes the intended state change explicit.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "An ordinary let binding can't be assigned again. Add mut only when mutation is part of the design.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nInsert xp into println! with {}.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The mutable binding makes the intended state change explicit.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "fn main(){let mut xp=25;xp+=50;println!(\"XP: {}\",xp);}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "The value changes, so use mut.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.\n\nRequired structure: a mutable XP binding",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use xp += 50 after initialization.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is 'XP: 75\\n'.\n\nAn ordinary let binding can't be assigned again. Add mut only when mutation is part of the design.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Insert xp into println! with {}.\n\nThe mutable binding makes the intended state change explicit.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "numbers": {
+      "content_key": "81047f08f1459abf4443e9debe0f482d0d32b98d25a87df7c5b8e928a161dda8",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Arithmetic with known types”?",
+          "answer": "A tuple groups the two results.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement fn sessions(minutes: i32) -> (i32,i32). For non-negative values return complete five-minute sessions and remainder; for negative input return (0,0).",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Integer division discards the fractional portion; % gives the remainder. Floating-point types such as f64 keep an approximation of fractions. Formatting {:.2} requests two decimal places.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use / and % with five.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "fn sessions(minutes:i32)->(i32,i32){if minutes<0{(0,0)}else{(minutes/5,minutes%5)}}"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return the tuple as the final expression without a semicolon.\n\nThe typed tuple keeps both parts of the calculation together and makes invalid input behavior explicit.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Converting after integer division can't restore a discarded fraction. Money is often better represented as integer minor units.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nReturn the tuple as the final expression without a semicolon.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The typed tuple keeps both parts of the calculation together and makes invalid input behavior explicit.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "fn sessions(minutes:i32)->(i32,i32){if minutes<0{(0,0)}else{(minutes/5,minutes%5)}}\nfn main(){let (count,left)=sessions(23);println!(\"{} {}\",count,left);}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "A tuple groups the two results.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use / and % with five.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nConverting after integer division can't restore a discarded fraction. Money is often better represented as integer minor units.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return the tuple as the final expression without a semicolon.\n\nThe typed tuple keeps both parts of the calculation together and makes invalid input behavior explicit.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "input": {
+      "content_key": "1c4cfc94f7d909dc0c02c49dc12a05b469176150ff4f567bc9243ab31d9463c6",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Read, trim, and parse”?",
+          "answer": "Call trim before parse::<i32>().",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Read one line. If it parses as i32, print Minutes: N; otherwise print Please enter a number. The starter handles an I/O failure.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "std::io::stdin().read_line(&mut text) appends a line to an owned String. The mutable reference lets the function update that string. We'll unpack borrowing in a later level.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Match Ok(n) and Err(_).",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input '12\\n'; expected output 'Minutes: 12\\n'.\nCheck 2: input 'moon\\n'; expected output 'Please enter a number.\\n'.\nCheck 3: input ''; expected output 'Please enter a number.\\n'.\n\nRequired structure:\n• matching the parse result\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "use std::io;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Only the Ok branch has a number to display.\n\nParsing failure becomes a normal friendly outcome instead of a panic.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "read_line appends; clear a reused buffer between reads. Handle both I/O and parse failures deliberately.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nOnly the Ok branch has a number to display.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Parsing failure becomes a normal friendly outcome instead of a panic.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "use std::io;\nfn main(){let mut text=String::new();if io::stdin().read_line(&mut text).is_err(){println!(\"Please enter a number.\");return;}match text.trim().parse::<i32>(){Ok(n)=>println!(\"Minutes: {}\",n),Err(_)=>println!(\"Please enter a number.\")}}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Call trim before parse::<i32>().",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.\n\nRequired structure: matching the parse result",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Match Ok(n) and Err(_).",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '12\\n', the required output is 'Minutes: 12\\n'.\n\nFor input 'moon\\n', the required output is 'Please enter a number.\\n'.\n\nread_line appends; clear a reused buffer between reads. Handle both I/O and parse failures deliberately.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Only the Ok branch has a number to display.\n\nParsing failure becomes a normal friendly outcome instead of a panic.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "conditions": {
+      "content_key": "199afaf41485e4ee891f7dacf2203e195dc48020015ae570173666896985c7dd",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “An expression can choose a value”?",
+          "answer": "Check the largest range first.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement fn plan(minutes:i32)-> &'static str. Return Full lesson at 15 or more, Quick review at 5 or more, otherwise Rest tonight.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Rust if conditions must be bool, not an integer used as a truth value. An if/else can itself produce a value, provided both branches have compatible types.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use >= to include exact boundaries.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• ordered conditional branches\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "fn plan(minutes:i32)->&'static str{if minutes>=15{\"Full lesson\"}else if minutes>=5{\"Quick review\"}else{\"Rest tonight\"}}"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "String literals have a lifetime long enough for &'static str.\n\nThe function returns a stable message from an exhaustive set of branches.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "if 1 isn't a valid boolean condition. Branch expressions must agree on their result type.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nString literals have a lifetime long enough for &'static str.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The function returns a stable message from an exhaustive set of branches.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "fn plan(minutes:i32)->&'static str{if minutes>=15{\"Full lesson\"}else if minutes>=5{\"Quick review\"}else{\"Rest tonight\"}}\nfn main(){println!(\"{}\",plan(12));}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Check the largest range first.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.\n\nRequired structure: ordered conditional branches",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use >= to include exact boundaries.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nif 1 isn't a valid boolean condition. Branch expressions must agree on their result type.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "String literals have a lifetime long enough for &'static str.\n\nThe function returns a stable message from an exhaustive set of branches.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "for-loops": {
+      "content_key": "b3fa90ad3a36a9416fc7a955d55535f3728fcaa80584a8974684765e8039b41a",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Visit a range without extra bookkeeping”?",
+          "answer": "The range should include n.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Read n from 0 to 80 using the starter. Use a for loop to sum 1 through n and print the total once.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "for n in 1..=last visits an inclusive range. 1..last excludes the endpoint. A running total belongs outside the loop.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use 1..=n and add each value.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input '4\\n'; expected output '10\\n'.\nCheck 2: input '0\\n'; expected output '0\\n'.\nCheck 3: input '80\\n'; expected output '3240\\n'.\n\nRequired structure:\n• a for loop\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "use std::io;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Print total only after the loop.\n\nRust's range iterator handles the sequence while the accumulator preserves the result.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't confuse .. and ..=. Keep totals outside the loop, and avoid endless loop conditions.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nPrint total only after the loop.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Rust's range iterator handles the sequence while the accumulator preserves the result.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "use std::io;\nfn main(){let mut text=String::new();if io::stdin().read_line(&mut text).is_err(){return;}let n:i32=match text.trim().parse(){Ok(n)=>n,Err(_)=>return};let mut total=0;for value in 1..=n{total+=value;}println!(\"{}\",total);}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "The range should include n.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.\n\nRequired structure: a for loop",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use 1..=n and add each value.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '4\\n', the required output is '10\\n'.\n\nFor input '0\\n', the required output is '0\\n'.\n\nDon't confuse .. and ..=. Keep totals outside the loop, and avoid endless loop conditions.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Print total only after the loop.\n\nRust's range iterator handles the sequence while the accumulator preserves the result.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "match": {
+      "content_key": "c4be990c2229b2a77e29aacad3c9b8c9e0c113c6d69399d40f95b86cf94273a6",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Handle every named possibility”?",
+          "answer": "Use one arm for each supported choice.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement fn menu(choice:i32)-> &'static str using match. 1 returns Read, 2 returns Build, everything else returns Unknown choice.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "match compares a value against patterns. Its arms must cover all possible values, often using _ as the fallback. Each arm can produce a value or perform an action.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "The _ pattern handles all remaining values.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• an exhaustive match\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "fn menu(choice:i32)->&'static str{match choice{1=>\"Read\",2=>\"Build\",_=>\"Unknown choice.\"}}"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return the match expression without a final semicolon.\n\nExhaustive matching gives every input a deliberate result without fallthrough.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't omit a possible case. Arms returning different value types won't form one usable expression.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nReturn the match expression without a final semicolon.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Exhaustive matching gives every input a deliberate result without fallthrough.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "fn menu(choice:i32)->&'static str{match choice{1=>\"Read\",2=>\"Build\",_=>\"Unknown choice.\"}}\nfn main(){println!(\"{}\",menu(2));}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Use one arm for each supported choice.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.\n\nRequired structure: an exhaustive match",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "The _ pattern handles all remaining values.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDon't omit a possible case. Arms returning different value types won't form one usable expression.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return the match expression without a final semicolon.\n\nExhaustive matching gives every input a deliberate result without fallthrough.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "study-planner": {
+      "content_key": "864e4710ee9ad0509d299a6b2c1b66ce30099afcd5c902bda9d7f3d63d10c5d4",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Mini-project: a calm evening plan”?",
+          "answer": "Both budget and sessions change, so they are mutable.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Read a non-negative budget up to 120. Use while to spend five minutes per session. Print Sessions: N and Remaining: M; add Rest is welcome. if there are no sessions.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A small project combines input, a loop, and a clear result. The planner consumes five minutes per complete session. Keep the remaining budget and session count separate.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Subtract five and increase the count each iteration.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input '12\\n'; expected output 'Sessions: 2\\nRemaining: 2\\n'.\nCheck 2: input '5\\n'; expected output 'Sessions: 1\\nRemaining: 0\\n'.\nCheck 3: input '0\\n'; expected output 'Sessions: 0\\nRemaining: 0\\nRest is welcome.\\n'.\n\nRequired structure:\n• a bounded while loop\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "use std::io;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Use an extra if for the no-session message.\n\nThe planner connects safe input with an understandable terminating calculation.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A condition using >5 would miss exactly five minutes. Print the summary outside the loop.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nUse an extra if for the no-session message.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The planner connects safe input with an understandable terminating calculation.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "use std::io;\nfn main(){let mut text=String::new();if io::stdin().read_line(&mut text).is_err(){return;}let mut budget:i32=match text.trim().parse(){Ok(n)=>n,Err(_)=>return};let mut sessions=0;while budget>=5{budget-=5;sessions+=1;}println!(\"Sessions: {}\\nRemaining: {}\",sessions,budget);if sessions==0{println!(\"Rest is welcome.\");}}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Both budget and sessions change, so they are mutable.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.\n\nRequired structure: a bounded while loop",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Subtract five and increase the count each iteration.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '12\\n', the required output is 'Sessions: 2\\nRemaining: 2\\n'.\n\nFor input '5\\n', the required output is 'Sessions: 1\\nRemaining: 0\\n'.\n\nA condition using >5 would miss exactly five minutes. Print the summary outside the loop.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Use an extra if for the no-session message.\n\nThe planner connects safe input with an understandable terminating calculation.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "vectors": {
+      "content_key": "7d916bad19a7df7282b08a1805abce4900fa00ad39e8febb87d3bf7938160a8c",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “An owned growable sequence”?",
+          "answer": "A slice is a view over the caller's elements.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement fn positive_sum(values:&[i32])->i32, summing only positive entries. Use a borrowed slice so vectors and arrays both work. Test sums fit i32.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Vec<T> owns an ordered sequence. vec![...] creates one; push adds an item. len reports its length. Rust's index operator panics on an invalid index; get returns Option instead, letting you handle absence normally.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use for &value in values to copy each small integer.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• iteration over the borrowed range\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "fn positive_sum(values:&[i32])->i32{let mut total=0;for &value in values{if value>0{total+=value;}}total}"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Keep a total, add positive values, and return it.\n\nA borrowed slice expresses read-only range access without taking ownership or guessing length.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't index with len(): that position is past the end. Use get when an index comes from user input.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nKeep a total, add positive values, and return it.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "A borrowed slice expresses read-only range access without taking ownership or guessing length.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "fn positive_sum(values:&[i32])->i32{let mut total=0;for &value in values{if value>0{total+=value;}}total}\nfn main(){println!(\"{}\",positive_sum(&[2,-1,5]));}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "A slice is a view over the caller's elements.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.\n\nRequired structure: iteration over the borrowed range",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use for &value in values to copy each small integer.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDon't index with len(): that position is past the end. Use get when an index comes from user input.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Keep a total, add positive values, and return it.\n\nA borrowed slice expresses read-only range access without taking ownership or guessing length.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "strings": {
+      "content_key": "90f807e277836bd941b77e4853cc411cf7ad2a65652524f3396d8460977f925e",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “UTF-8 text isn't a byte index”?",
+          "answer": "Borrow the text as &str.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement fn letter_count(text:&str)->usize using chars().count(). Count Unicode scalar values without taking ownership.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "String owns UTF-8 text; &str borrows a text slice. len counts bytes, while chars iterates Unicode scalar values. Not every scalar is a complete visible grapheme, but it's already safer than pretending every character is one byte.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "chars produces an iterator.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• Unicode scalar iteration\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "fn letter_count(text:&str)->usize{text.chars().count()}"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return the iterator's count rather than the byte length.\n\nThe function states exactly what it counts and avoids unsafe assumptions about UTF-8 bytes.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A byte length isn't a visible-character count. Don't slice arbitrary byte positions in Unicode input.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nReturn the iterator's count rather than the byte length.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The function states exactly what it counts and avoids unsafe assumptions about UTF-8 bytes.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "fn letter_count(text:&str)->usize{text.chars().count()}\nfn main(){println!(\"{}\",letter_count(\"Olá\"));}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Borrow the text as &str.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.\n\nRequired structure: Unicode scalar iteration",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "chars produces an iterator.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nA byte length isn't a visible-character count. Don't slice arbitrary byte positions in Unicode input.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return the iterator's count rather than the byte length.\n\nThe function states exactly what it counts and avoids unsafe assumptions about UTF-8 bytes.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "maps": {
+      "content_key": "55bb21cbf092b1f1936f64b789a2506976677f782e77c673f943504c8715b460",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Names and their associated values”?",
+          "answer": "get returns Option<&i32>.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement fn xp_for(xp:&HashMap<String,i32>,name:&str)->i32 using get. Return the stored value or zero without inserting.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "HashMap<K,V> stores key/value associations. get borrows a value and returns Option because a key may be absent. Iteration order isn't stable; sort keys when output order matters.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "copied converts the borrowed integer into a copied value.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• a non-inserting lookup\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "use std::collections::HashMap;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Use unwrap_or(0), not unwrap(), for the missing case.\n\nThe borrowed map remains unchanged, and an absent key isn't an exceptional crash.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't rely on hash iteration order. Avoid indexing an unknown key because absence can panic.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nUse unwrap_or(0), not unwrap(), for the missing case.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "use std::collections::HashMap;\nfn xp_for(xp:&HashMap<String,i32>,name:&str)->i32{xp.get(name).copied().unwrap_or(0)}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The borrowed map remains unchanged, and an absent key isn't an exceptional crash.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "use std::collections::HashMap;\nfn xp_for(xp:&HashMap<String,i32>,name:&str)->i32{xp.get(name).copied().unwrap_or(0)}\nfn main(){let xp=HashMap::from([(String::from(\"Luna\"),25)]);println!(\"{}\",xp_for(&xp,\"Luna\"));}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "get returns Option<&i32>.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.\n\nRequired structure: a non-inserting lookup",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "copied converts the borrowed integer into a copied value.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDon't rely on hash iteration order. Avoid indexing an unknown key because absence can panic.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Use unwrap_or(0), not unwrap(), for the missing case.\n\nThe borrowed map remains unchanged, and an absent key isn't an exceptional crash.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "option": {
+      "content_key": "28d13b14216c2d98d37e17ed97e471fed4074fc2e49f60df44ce9ae642291291",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Sometimes there isn't a value”?",
+          "answer": "Visit values in their existing order.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement fn first_positive(values:&[i32])->Option<i32>. Return the first value greater than zero, preserving order, or None.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Option<T> is an enum with Some(value) and None. It makes absence part of the type instead of hiding a sentinel such as -1 in otherwise valid data.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Return Some(value) as soon as a match is found.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "fn first_positive(values:&[i32])->Option<i32>{for &value in values{if value>0{return Some(value);}}None}"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "After the loop, None describes absence.\n\nThe return type makes the empty/missing case explicit without a conflicting numeric sentinel.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't use unwrap to avoid thinking about the empty case. An optional value must be handled before accessing its contents.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nAfter the loop, None describes absence.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The return type makes the empty/missing case explicit without a conflicting numeric sentinel.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "fn first_positive(values:&[i32])->Option<i32>{for &value in values{if value>0{return Some(value);}}None}\nfn main(){println!(\"{:?}\",first_positive(&[-1,0,4,2]));}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Visit values in their existing order.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Return Some(value) as soon as a match is found.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDon't use unwrap to avoid thinking about the empty case. An optional value must be handled before accessing its contents.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "After the loop, None describes absence.\n\nThe return type makes the empty/missing case explicit without a conflicting numeric sentinel.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "functions": {
+      "content_key": "95be5bce722fa0e88bda29ac616ff9c581b6505cb995a7e6591e71acd15c2497",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “A small job with a clear signature”?",
+          "answer": "Check the negative case before division.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement fn full_sessions(minutes:i32)->i32, returning zero for negative input and otherwise minutes/5.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Rust function signatures declare parameter and return types. The final expression without a semicolon becomes the return value. A semicolon turns that expression into a statement, often producing () instead.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use an if expression or an early return.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "fn full_sessions(minutes:i32)->i32{if minutes<0{0}else{minutes/5}}"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Leave the returned expression without a semicolon.\n\nThe typed function can serve a CLI, tests, or a later GUI without rewriting its calculation.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A semicolon after the intended final expression can cause a return-type mismatch. Printing doesn't return the printed number.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nLeave the returned expression without a semicolon.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The typed function can serve a CLI, tests, or a later GUI without rewriting its calculation.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "fn full_sessions(minutes:i32)->i32{if minutes<0{0}else{minutes/5}}\nfn main(){println!(\"{}\",full_sessions(12));}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Check the negative case before division.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use an if expression or an early return.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nA semicolon after the intended final expression can cause a return-type mismatch. Printing doesn't return the printed number.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Leave the returned expression without a semicolon.\n\nThe typed function can serve a CLI, tests, or a later GUI without rewriting its calculation.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "modules": {
+      "content_key": "d17b0afe05077a69d51b72a93a466836a4880f3123fb69944d0acc925c35a59a",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Put related names behind a boundary”?",
+          "answer": "The function must be visible outside its module.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Create mod planner containing public fn sessions(minutes:i32)->i32. Return zero for negative input, otherwise minutes/5.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "mod groups related code. Items are private by default; pub deliberately exposes an interface. use brings a path into scope without changing the underlying ownership rules.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Add pub before fn.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• a public module interface\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "mod planner{pub fn sessions(minutes:i32)->i32{if minutes<0{0}else{minutes/5}}}"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Keep the validation inside the module's function.\n\nA small public interface separates reusable logic from the executable entry point.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Private module items aren't callable from arbitrary external code. Expose only the interface you intend to support.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nKeep the validation inside the module's function.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "A small public interface separates reusable logic from the executable entry point.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "mod planner{pub fn sessions(minutes:i32)->i32{if minutes<0{0}else{minutes/5}}}\nfn main(){println!(\"{}\",planner::sessions(12));}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "The function must be visible outside its module.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.\n\nRequired structure: a public module interface",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Add pub before fn.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nPrivate module items aren't callable from arbitrary external code. Expose only the interface you intend to support.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Keep the validation inside the module's function.\n\nA small public interface separates reusable logic from the executable entry point.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "result": {
+      "content_key": "536101a85a9cb8235f5ca05ff1a2e9b346409244e62e281846131f1da9b3b89e",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Failure can be a useful value”?",
+          "answer": "Parse into i32, converting its error to String.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement fn parse_minutes(text:&str)->Result<i32,String>. Accept trimmed integers 0–1440. Return Err for invalid text, overflow, or values outside the range; the error message can be your own helpful text.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Result<T,E> represents Ok(value) or Err(error). It suits operations that can fail with a reason, such as parsing or file access. Match it at a UI boundary to produce friendly feedback.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use ? or match to return parse errors early.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• an explicit success/error result\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "fn parse_minutes(text:&str)->Result<i32,String>{let n=text.trim().parse::<i32>().map_err(|_|String::from(\"Use a whole number\"))?;if !(0..=1440).contains(&n){return Err(String::from(\"Use 0 to 1440 minutes\"));}Ok(n)}"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Check the allowed range before returning Ok(n).\n\nBoth successful values and expected failures are part of the function's documented type.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't ignore Result just to silence a warning. Handle or propagate errors so failures aren't silently lost.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nCheck the allowed range before returning Ok(n).",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Both successful values and expected failures are part of the function's documented type.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "fn parse_minutes(text:&str)->Result<i32,String>{let n=text.trim().parse::<i32>().map_err(|_|String::from(\"Use a whole number\"))?;if !(0..=1440).contains(&n){return Err(String::from(\"Use 0 to 1440 minutes\"));}Ok(n)}\nfn main(){println!(\"{:?}\",parse_minutes(\"12\"));}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Parse into i32, converting its error to String.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.\n\nRequired structure: an explicit success/error result",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use ? or match to return parse errors early.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDon't ignore Result just to silence a warning. Handle or propagate errors so failures aren't silently lost.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Check the allowed range before returning Ok(n).\n\nBoth successful values and expected failures are part of the function's documented type.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "tests": {
+      "content_key": "dee616767575ffced72cb6ec1d61700a43e651017e8b10310456f3f50ee06452",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Keep your expectations executable”?",
+          "answer": "Implement the clamping rule first.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement fn clamp_minutes(n:i32)->i32 for 0–60 and fn check_boundaries() with assertions for negative, ordinary, and excessive inputs. Keep the sample main.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "assert_eq! checks equality and displays useful differences on failure. assert! checks a boolean. Rust's built-in test runner uses #[test] functions, commonly inside a #[cfg(test)] module; cargo test or rustc --test runs them.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use assert_eq!(actual, expected).",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• repeatable equality assertions\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "fn clamp_minutes(n:i32)->i32{n.clamp(0,60)}"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Include at least one case below zero and one above sixty.\n\nYour tests make the function's boundary contract repeatable as the program grows.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Avoid a test suite that only checks one happy-path example. Don't put required side effects inside debug_assert!, which may disappear in optimized builds.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nInclude at least one case below zero and one above sixty.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "fn clamp_minutes(n:i32)->i32{n.clamp(0,60)}\nfn check_boundaries(){assert_eq!(clamp_minutes(-1),0);assert_eq!(clamp_minutes(25),25);assert_eq!(clamp_minutes(90),60);}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Your tests make the function's boundary contract repeatable as the program grows.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "fn clamp_minutes(n:i32)->i32{n.clamp(0,60)}\nfn check_boundaries(){assert_eq!(clamp_minutes(-1),0);assert_eq!(clamp_minutes(25),25);assert_eq!(clamp_minutes(90),60);}\nfn main(){check_boundaries();println!(\"Checks passed\");}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Implement the clamping rule first.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.\n\nRequired structure: repeatable equality assertions",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use assert_eq!(actual, expected).",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nAvoid a test suite that only checks one happy-path example. Don't put required side effects inside debug_assert!, which may disappear in optimized builds.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Include at least one case below zero and one above sixty.\n\nYour tests make the function's boundary contract repeatable as the program grows.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "ownership": {
+      "content_key": "7ca9d283fed3845d3ad69fd3cd584064f91a5f729a8598fbc8bfdc3b8b04e671",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “One owner, then a deliberate move”?",
+          "answer": "The input is borrowed, while each result must own its text.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement fn duplicate(text:&str)->(String,String), returning two independently owned copies. A caller must be able to modify one without changing the other.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Every owned value has an owner. Assigning a String to another binding usually moves ownership; the old binding can't then be used as if it still owned the allocation. Small Copy types such as i32 instead copy their value.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "to_owned or String::from can create an owned copy.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "fn duplicate(text:&str)->(String,String){(text.to_owned(),text.to_owned())}"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return a tuple containing two new Strings.\n\nThe interface distinguishes borrowed input from independent owned outputs.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A moved String isn't still available under its old name. Clone only when separate ownership is the intended design.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nReturn a tuple containing two new Strings.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The interface distinguishes borrowed input from independent owned outputs.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "fn duplicate(text:&str)->(String,String){(text.to_owned(),text.to_owned())}\nfn main(){let (a,b)=duplicate(\"Moon\");println!(\"{} {}\",a,b);}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "The input is borrowed, while each result must own its text.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "to_owned or String::from can create an owned copy.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nA moved String isn't still available under its old name. Clone only when separate ownership is the intended design.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return a tuple containing two new Strings.\n\nThe interface distinguishes borrowed input from independent owned outputs.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "borrowing": {
+      "content_key": "d35b658af5d75ecb77c852c2736f769fc0376bb35383142c4c238dc4ce3030c3",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Read together, or change exclusively”?",
+          "answer": "Normalize the borrowed text before comparing.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement fn add_note(notes:&mut Vec<String>, text:&str)->bool. Trim text; reject blank or exact duplicates; otherwise push an owned cleaned note and return true.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "&T borrows a value for shared reading; &mut T grants exclusive mutable access for that borrow's lifetime. Rust prevents overlapping access that could make references invalid or create data races.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Search for a duplicate with iter().any(...).",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• exclusive mutable access to the collection\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "fn add_note(notes:&mut Vec<String>,text:&str)->bool{let text=text.trim();if text.is_empty()||notes.iter().any(|note|note==text){return false;}notes.push(text.to_owned());true}"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Push an owned String only after validation.\n\nThe mutable borrow makes the modification explicit while the borrowed input avoids an unnecessary initial copy.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A vector push can invalidate references into its storage. Don't keep an element borrow in use while mutating the vector.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nPush an owned String only after validation.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The mutable borrow makes the modification explicit while the borrowed input avoids an unnecessary initial copy.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "fn add_note(notes:&mut Vec<String>,text:&str)->bool{let text=text.trim();if text.is_empty()||notes.iter().any(|note|note==text){return false;}notes.push(text.to_owned());true}\nfn main(){let mut notes=Vec::new();add_note(&mut notes,\"Read\");println!(\"{}\",notes.len());}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Normalize the borrowed text before comparing.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.\n\nRequired structure: exclusive mutable access to the collection",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Search for a duplicate with iter().any(...).",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nA vector push can invalidate references into its storage. Don't keep an element borrow in use while mutating the vector.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Push an owned String only after validation.\n\nThe mutable borrow makes the modification explicit while the borrowed input avoids an unnecessary initial copy.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "structs": {
+      "content_key": "43fcc967fe93fb686d34515fc07063e77dfe2dca1b9c37c1e9a22a71ac0e6d3b",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “A model with methods”?",
+          "answer": "new returns Self with value:0.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement Counter::new(), increment(&mut self), and value(&self)->i32 with independent per-instance state starting at zero.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A struct groups named fields; impl adds associated functions and methods. &self observes, &mut self mutates, and self consumes the value. Choose the receiver that communicates ownership intent.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "increment changes self.value through &mut self.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• methods on the Counter model\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "struct Counter{value:i32}"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "value copies the small integer through a shared receiver.\n\nThe model exposes clear operations while Rust checks each method's access to its state.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A mutating method needs &mut self and a mutable caller binding. A method taking self may consume the object.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nvalue copies the small integer through a shared receiver.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "struct Counter{value:i32}\nimpl Counter{fn new()->Self{Self{value:0}}fn increment(&mut self){self.value+=1;}fn value(&self)->i32{self.value}}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The model exposes clear operations while Rust checks each method's access to its state.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "struct Counter{value:i32}\nimpl Counter{fn new()->Self{Self{value:0}}fn increment(&mut self){self.value+=1;}fn value(&self)->i32{self.value}}\nfn main(){let mut c=Counter::new();c.increment();println!(\"{}\",c.value());}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "new returns Self with value:0.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.\n\nRequired structure: methods on the Counter model",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "increment changes self.value through &mut self.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nA mutating method needs &mut self and a mutable caller binding. A method taking self may consume the object.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "value copies the small integer through a shared receiver.\n\nThe model exposes clear operations while Rust checks each method's access to its state.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "enums": {
+      "content_key": "d5791aba22ac0103d68f8f8b4d69ec0072e97c33171d950c2b3d4614f8d1470f",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Name the valid states”?",
+          "answer": "Use match to cover both variants.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Define enum State { Open, Done } with #[derive(Debug,PartialEq)]. Implement fn toggle(state:State)->State and fn label(state:&State)-> &'static str returning open or done.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "An enum describes alternatives that belong to one type. Variants can also carry different payloads. Matching the enum forces you to handle every variant unless you deliberately use a fallback.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "toggle consumes its input and returns the other state.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• named model states\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#[derive(Debug,PartialEq)]"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "label only needs a borrowed state.\n\nThe enum and receiver types make state transitions explicit and checkable.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't use magic integer codes when a named enum expresses the contract. Adding a variant may require updating exhaustive matches.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nlabel only needs a borrowed state.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "#[derive(Debug,PartialEq)]\nenum State{Open,Done}\nfn toggle(state:State)->State{match state{State::Open=>State::Done,State::Done=>State::Open}}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The enum and receiver types make state transitions explicit and checkable.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#[derive(Debug,PartialEq)]\nenum State{Open,Done}\nfn toggle(state:State)->State{match state{State::Open=>State::Done,State::Done=>State::Open}}\nfn label(state:&State)->&'static str{match state{State::Open=>\"open\",State::Done=>\"done\"}}\nfn main(){println!(\"{}\",label(&toggle(State::Open)));}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Use match to cover both variants.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.\n\nRequired structure: named model states",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "toggle consumes its input and returns the other state.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDon't use magic integer codes when a named enum expresses the contract. Adding a variant may require updating exhaustive matches.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "label only needs a borrowed state.\n\nThe enum and receiver types make state transitions explicit and checkable.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "optional-gui": {
+      "content_key": "c00065a227cf8656e503b960d085ae4b3d59272faacb0c962b135c85eb3705f7",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Optional horizon: egui or iced”?",
+          "answer": "The callback is a callable value.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement fn apply_twice(action:fn(i32)->i32,value:i32)->i32, invoking a callback twice. No external crates are required.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Rust's standard library doesn't include GUI widgets. egui/eframe provides an immediate-mode interface; iced offers a message/update architecture. Both are external crates, not requirements of this CLI course.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Pass its first result into another call.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "fn apply_twice(action:fn(i32)->i32,value:i32)->i32{action(action(value))}"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return action(action(value)).\n\nYou can separate an action's implementation from the interface that requests it.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "rustc alone won't resolve uncached Cargo dependencies. Never put network setup into an exercise runner.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nReturn action(action(value)).",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "You can separate an action's implementation from the interface that requests it.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "fn apply_twice(action:fn(i32)->i32,value:i32)->i32{action(action(value))}\nfn main(){println!(\"{}\",apply_twice(|n|n+1,3));}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "The callback is a callable value.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Pass its first result into another call.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nrustc alone won't resolve uncached Cargo dependencies. Never put network setup into an exercise runner.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return action(action(value)).\n\nYou can separate an action's implementation from the interface that requests it.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "book-model": {
+      "content_key": "4360e8252a5d2850575353fce15687583262c9bb4becbbf3795386801ca45dda",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Book · protect your task data”?",
+          "answer": "Borrow a trimmed view before creating owned text.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement Book::add(&mut self,text:&str)->Result<(),String>. Trim, reject blank/duplicate titles, internal newline/CR/tab, titles over 80 bytes, and a 21st task. Accepted tasks start with done=false. Preserve the existing derives and fields.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "The task model owns a Vec<Task>. A Task owns its title and completion flag. The model accepts at most twenty titles, each up to eighty UTF-8 bytes after trimming. Blank, duplicate, or multiline/tab-containing titles are rejected.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Check every rejection condition before push.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• validated insertion\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#[derive(Clone,Debug,PartialEq)]\nstruct Task{title:String,done:bool}"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Push Task{title:title.to_owned(),done:false}, then return Ok(()).\n\nThe owned model preserves its invariants and never partly accepts a rejected task.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't append first and validate later. Validate byte capacity deliberately rather than slicing UTF-8 text to force a fit.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nPush Task{title:title.to_owned(),done:false}, then return Ok(()).",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "#[derive(Clone,Debug,PartialEq)]\nstruct Task{title:String,done:bool}\n#[derive(Clone,Debug,PartialEq)]\nstruct Book{tasks:Vec<Task>}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The owned model preserves its invariants and never partly accepts a rejected task.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#[derive(Clone,Debug,PartialEq)]\nstruct Task{title:String,done:bool}\n#[derive(Clone,Debug,PartialEq)]\nstruct Book{tasks:Vec<Task>}\nimpl Book{fn new()->Self{Self{tasks:Vec::new()}}fn add(&mut self,text:&str)->Result<(),String>{let title=text.trim();if title.is_empty()||title.len()>80||self.tasks.len()>=20||title.chars().any(|c|c=='\\n'||c=='\\r'||c=='\\t')||self.tasks.iter().any(|t|t.title==title){return Err(String::from(\"Use a new single-line title up to 80 bytes\"));}self.tasks.push(Task{title:title.to_owned(),done:false});Ok(())}}\nfn main(){let mut book=Book::new();let _=book.add(\"Read\");println!(\"{}\",book.tasks.len());}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Borrow a trimmed view before creating owned text.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.\n\nRequired structure: validated insertion",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Check every rejection condition before push.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDon't append first and validate later. Validate byte capacity deliberately rather than slicing UTF-8 text to force a fit.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Push Task{title:title.to_owned(),done:false}, then return Ok(()).\n\nThe owned model preserves its invariants and never partly accepts a rejected task.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "book-commands": {
+      "content_key": "7114c97e6c2aaec603a76cea2b3df2f7d694ad72a4b7cd6fd166c7333c51fff3",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Book · connect actions to the model”?",
+          "answer": "Recognize command prefixes without slicing arbitrary UTF-8 byte positions.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Complete process(book,line). ADD text uses add and returns Added. or Could not add task. DONE n marks a valid one-based task complete. REMOVE n removes it. Invalid selections return Invalid task number. LIST returns numbered [ ]/[x] lines, or Your list is quiet. Unknown commands return Unknown command.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A command helper borrows the model mutably and returns a message. The interface owns input parsing; the model owns task rules. DONE and REMOVE use one-based numbers, so check before subtracting one.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Convert task numbers using parse and checked_sub(1).",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• checked one-based index conversion\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#[derive(Clone,Debug,PartialEq)]struct Task{title:String,done:bool}"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Only index/remove after proving the converted index is below len.\n\nMalformed commands become ordinary messages while the typed model remains valid.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "usize zero minus one can underflow. Avoid unwrap on user selections.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nOnly index/remove after proving the converted index is below len.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "#[derive(Clone,Debug,PartialEq)]struct Task{title:String,done:bool}\n#[derive(Clone,Debug,PartialEq)]struct Book{tasks:Vec<Task>}\nimpl Book{fn new()->Self{Self{tasks:Vec::new()}}fn add(&mut self,text:&str)->Result<(),String>{let title=text.trim();if title.is_empty()||title.len()>80||self.tasks.len()>=20||title.chars().any(|c|c=='\\n'||c=='\\r'||c=='\\t')||self.tasks.iter().any(|t|t.title==title){return Err(String::from(\"Invalid title\"));}self.tasks.push(Task{title:title.to_owned(),done:false});Ok(())}}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Malformed commands become ordinary messages while the typed model remains valid.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#[derive(Clone,Debug,PartialEq)]struct Task{title:String,done:bool}\n#[derive(Clone,Debug,PartialEq)]struct Book{tasks:Vec<Task>}\nimpl Book{fn new()->Self{Self{tasks:Vec::new()}}fn add(&mut self,text:&str)->Result<(),String>{let title=text.trim();if title.is_empty()||title.len()>80||self.tasks.len()>=20||title.chars().any(|c|c=='\\n'||c=='\\r'||c=='\\t')||self.tasks.iter().any(|t|t.title==title){return Err(String::from(\"Invalid title\"));}self.tasks.push(Task{title:title.to_owned(),done:false});Ok(())}}\nfn process(book:&mut Book,line:&str)->String{if let Some(text)=line.strip_prefix(\"ADD \"){return if book.add(text).is_ok(){\"Added.\"}else{\"Could not add task.\"}.to_owned();}if line==\"LIST\"{return if book.tasks.is_empty(){String::from(\"Your list is quiet.\")}else{book.tasks.iter().enumerate().map(|(i,t)|format!(\"{}. [{}] {}\",i+1,if t.done{'x'}else{' '},t.title)).collect::<Vec<_>>().join(\"\\n\")};}for (prefix,remove) in [(\"DONE \",false),(\"REMOVE \",true)]{if let Some(text)=line.strip_prefix(prefix){let index=match text.trim().parse::<usize>().ok().and_then(|n|n.checked_sub(1)){Some(i) if i<book.tasks.len()=>i,_=>return String::from(\"Invalid task number.\")};if remove{book.tasks.remove(index);return String::from(\"Removed.\");}book.tasks[index].done=true;return String::from(\"Marked complete.\");}}String::from(\"Unknown command.\")}\nfn main(){let mut book=Book::new();println!(\"{}\",process(&mut book,\"ADD Read\"));println!(\"{}\",process(&mut book,\"LIST\"));}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Recognize command prefixes without slicing arbitrary UTF-8 byte positions.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.\n\nRequired structure: checked one-based index conversion",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Convert task numbers using parse and checked_sub(1).",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nusize zero minus one can underflow. Avoid unwrap on user selections.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Only index/remove after proving the converted index is below len.\n\nMalformed commands become ordinary messages while the typed model remains valid.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "moon-book": {
+      "content_key": "91ff588e685843748d457e2c19a8f3722d904604c438c9367de051197044eed3",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Book · a persistent CLI”?",
+          "answer": "Serialize complete records into a temporary neighbor, then rename after a successful write.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Complete save(book,path) and load(path) using the supplied model/interface. Save MOON_BOOK_V1, count, then 0/1-tab-title rows with final newlines through a distinct .tmp neighbor. Load validates header/count <=20, complete rows, valid flags/titles, and no extra data. Return errors, never panic. The supplied CLI must keep its current model if LOAD fails.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "The final project joins your command interface to safe persistence. A versioned file stores a count, then status-tab-title rows. Saved files end with a newline so a truncated last record is rejected.\n\nTrack ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Parse into a fresh Book using add so file data obeys the same rules as typed input.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\nCheck 2: input 'ADD Read tonight\\nDONE 1\\nSAVE\\nADD Build\\nLOAD\\nLIST\\nQUIT\\n'; expected output 'Moon Book ready.\\nAdded.\\nMarked complete.\\nSaved.\\nAdded.\\nLoaded.\\n1. [x] Read tonight\\nGood night.\\n'.\n\nRequired structure:\n• a completed temporary-save rename\n• committing only a validated load\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "use std::{fs,path::{Path,PathBuf},io::{self,BufRead}};\n#[derive(Clone,Debug,PartialEq)]struct Task{title:String,done:bool}"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Reject missing/extra records and invalid flags; return Ok(staged) only after all checks.\n\nYour complete CLI uses owned data, safe borrowing, explicit errors, and recoverable file operations without a single external crate.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't replace the live Book before all records pass. Never delete the old save merely to make a failed rename look successful.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReject missing/extra records and invalid flags; return Ok(staged) only after all checks.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "use std::{fs,path::{Path,PathBuf},io::{self,BufRead}};\n#[derive(Clone,Debug,PartialEq)]struct Task{title:String,done:bool}\n#[derive(Clone,Debug,PartialEq)]struct Book{tasks:Vec<Task>}\nimpl Book{fn new()->Self{Self{tasks:Vec::new()}}fn add(&mut self,text:&str)->Result<(),String>{let title=text.trim();if title.is_empty()||title.len()>80||self.tasks.len()>=20||title.chars().any(|c|c=='\\n'||c=='\\r'||c=='\\t')||self.tasks.iter().any(|t|t.title==title){return Err(String::from(\"Invalid title\"));}self.tasks.push(Task{title:title.to_owned(),done:false});Ok(())}}\nfn save(book:&Book,path:&Path)->Result<(),String>{let mut text=format!(\"MOON_BOOK_V1\\n{}\\n\",book.tasks.len());for task in &book.tasks{text.push_str(&format!(\"{}\\t{}\\n\",if task.done{1}else{0},task.title));}let mut name=path.as_os_str().to_os_string();name.push(\".tmp\");let temporary=PathBuf::from(name);if let Err(error)=fs::write(&temporary,text){let _=fs::remove_file(&temporary);return Err(error.to_string());}if let Err(error)=fs::rename(&temporary,path){let _=fs::remove_file(&temporary);return Err(error.to_string());}Ok(())}\nfn load(path:&Path)->Result<Book,String>{let text=fs::read_to_string(path).map_err(|e|e.to_string())?;if !text.ends_with('\\n'){return Err(String::from(\"Incomplete file\"));}let mut lines=text.lines();if lines.next()!=Some(\"MOON_BOOK_V1\"){return Err(String::from(\"Wrong version\"));}let count=lines.next().ok_or(\"Missing count\")?.parse::<usize>().map_err(|_|\"Invalid count\")?;if count>20{return Err(String::from(\"Too many tasks\"));}let mut staged=Book::new();for _ in 0..count{let row=lines.next().ok_or(\"Missing task\")?;let (flag,title)=row.split_once('\\t').ok_or(\"Invalid row\")?;let done=match flag{\"0\"=>false,\"1\"=>true,_=>return Err(String::from(\"Invalid state\"))};staged.add(title)?;if let Some(task)=staged.tasks.last_mut(){task.done=done;}}if lines.next().is_some(){return Err(String::from(\"Extra data\"));}Ok(staged)}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Your complete CLI uses owned data, safe borrowing, explicit errors, and recoverable file operations without a single external crate.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "use std::{fs,path::{Path,PathBuf},io::{self,BufRead}};\n#[derive(Clone,Debug,PartialEq)]struct Task{title:String,done:bool}\n#[derive(Clone,Debug,PartialEq)]struct Book{tasks:Vec<Task>}\nimpl Book{fn new()->Self{Self{tasks:Vec::new()}}fn add(&mut self,text:&str)->Result<(),String>{let title=text.trim();if title.is_empty()||title.len()>80||self.tasks.len()>=20||title.chars().any(|c|c=='\\n'||c=='\\r'||c=='\\t')||self.tasks.iter().any(|t|t.title==title){return Err(String::from(\"Invalid title\"));}self.tasks.push(Task{title:title.to_owned(),done:false});Ok(())}}\nfn save(book:&Book,path:&Path)->Result<(),String>{let mut text=format!(\"MOON_BOOK_V1\\n{}\\n\",book.tasks.len());for task in &book.tasks{text.push_str(&format!(\"{}\\t{}\\n\",if task.done{1}else{0},task.title));}let mut name=path.as_os_str().to_os_string();name.push(\".tmp\");let temporary=PathBuf::from(name);if let Err(error)=fs::write(&temporary,text){let _=fs::remove_file(&temporary);return Err(error.to_string());}if let Err(error)=fs::rename(&temporary,path){let _=fs::remove_file(&temporary);return Err(error.to_string());}Ok(())}\nfn load(path:&Path)->Result<Book,String>{let text=fs::read_to_string(path).map_err(|e|e.to_string())?;if !text.ends_with('\\n'){return Err(String::from(\"Incomplete file\"));}let mut lines=text.lines();if lines.next()!=Some(\"MOON_BOOK_V1\"){return Err(String::from(\"Wrong version\"));}let count=lines.next().ok_or(\"Missing count\")?.parse::<usize>().map_err(|_|\"Invalid count\")?;if count>20{return Err(String::from(\"Too many tasks\"));}let mut staged=Book::new();for _ in 0..count{let row=lines.next().ok_or(\"Missing task\")?;let (flag,title)=row.split_once('\\t').ok_or(\"Invalid row\")?;let done=match flag{\"0\"=>false,\"1\"=>true,_=>return Err(String::from(\"Invalid state\"))};staged.add(title)?;if let Some(task)=staged.tasks.last_mut(){task.done=done;}}if lines.next().is_some(){return Err(String::from(\"Extra data\"));}Ok(staged)}\nfn process(book:&mut Book,line:&str,path:&Path)->String{if line==\"SAVE\"{return if save(book,path).is_ok(){\"Saved.\"}else{\"Couldn't save yet.\"}.to_owned();}if line==\"LOAD\"{return match load(path){Ok(restored)=>{*book=restored;String::from(\"Loaded.\")},Err(_)=>String::from(\"Couldn't load; your book is unchanged.\")};}if let Some(text)=line.strip_prefix(\"ADD \"){return if book.add(text).is_ok(){\"Added.\"}else{\"Could not add task.\"}.to_owned();}if line==\"LIST\"{return if book.tasks.is_empty(){String::from(\"Your list is quiet.\")}else{book.tasks.iter().enumerate().map(|(i,t)|format!(\"{}. [{}] {}\",i+1,if t.done{'x'}else{' '},t.title)).collect::<Vec<_>>().join(\"\\n\")};}for (prefix,remove) in [(\"DONE \",false),(\"REMOVE \",true)]{if let Some(text)=line.strip_prefix(prefix){let index=match text.trim().parse::<usize>().ok().and_then(|n|n.checked_sub(1)){Some(i) if i<book.tasks.len()=>i,_=>return String::from(\"Invalid task number.\")};if remove{book.tasks.remove(index);return String::from(\"Removed.\");}book.tasks[index].done=true;return String::from(\"Marked complete.\");}}String::from(\"Unknown command.\")}\nfn main(){let path=PathBuf::from(std::env::args().nth(1).unwrap_or_else(||String::from(\"moon-book.txt\")));let mut book=Book::new();println!(\"Moon Book ready.\");for line in io::stdin().lock().lines(){let line=match line{Ok(s)=>s,Err(_)=>{println!(\"Couldn't read input.\");break;}};if line==\"QUIT\"{println!(\"Good night.\");break;}if !line.is_empty(){println!(\"{}\",if line.len()>256{String::from(\"Command too long.\")}else{process(&mut book,&line,&path)});}}}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Serialize complete records into a temporary neighbor, then rename after a successful write.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track ownership, borrowing and the concrete value type. Handle the task's bounds and Result/Option cases explicitly.\n\nRequired structure: a completed temporary-save rename; committing only a validated load",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Parse into a fresh Book using add so file data obeys the same rules as typed input.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nFor input 'ADD Read tonight\\nDONE 1\\nSAVE\\nADD Build\\nLOAD\\nLIST\\nQUIT\\n', the required output is 'Moon Book ready.\\nAdded.\\nMarked complete.\\nSaved.\\nAdded.\\nLoaded.\\n1. [x] Read tonight\\nGood night.\\n'.\n\nDon't replace the live Book before all records pass. Never delete the old save merely to make a failed rename look successful.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Reject missing/extra records and invalid flags; return Ok(staged) only after all checks.\n\nYour complete CLI uses owned data, safe borrowing, explicit errors, and recoverable file operations without a single external crate.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    }
+  }
+}

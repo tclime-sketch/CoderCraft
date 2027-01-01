@@ -1,0 +1,2094 @@
+{
+  "version": 1,
+  "language": "css",
+  "lessons": {
+    "rules": {
+      "content_key": "2d9d0c7f33789fef7dfe5e9f34cdfda54bb820fd9ff65c975e1d4e284b6b0846",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “A selector and a declaration”?",
+          "answer": "Put declarations inside braces.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Style body with background:#19171c and color:#f5eef3; style p with color:#ffb4cc.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "CSS styles a structured document. A rule has a selector and a brace-enclosed declaration block; each declaration is a property:value pair. Semicolons separate declarations.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Separate property and value with a colon.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• body: background: #19171c\n• body: color: #f5eef3\n• p: color: #ffb4cc\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "body { background: #19171c; color: #f5eef3; }"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "End each declaration with a semicolon.\n\nThe stylesheet separates appearance from document meaning.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A CSS comment uses /* ... */, not an HTML comment.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nEnd each declaration with a semicolon.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The stylesheet separates appearance from document meaning.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "body { background: #19171c; color: #f5eef3; }\np { color: #ffb4cc; }"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Put declarations inside braces.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: body: background: #19171c; body: color: #f5eef3; p: color: #ffb4cc",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Separate property and value with a colon.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nA CSS comment uses /* ... */, not an HTML comment.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "End each declaration with a semicolon.\n\nThe stylesheet separates appearance from document meaning.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "selectors": {
+      "content_key": "b3bafc00939eaa3488c35b342e770582f09cb4a654b6543fc7d331bd334779eb",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Target the element you mean”?",
+          "answer": "A class selector begins with a dot.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Use .card to set padding:1rem, .card p to set color:#d0beca, and nav > a to set font-weight:700.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A type selector matches an element name, .card matches a class, and #content matches a unique ID. Classes are reusable styling hooks; IDs primarily identify unique document targets.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "A space describes a descendant.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• .card: padding: 1rem\n• .card p: color: #d0beca\n• nav > a: font-weight: 700\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": ".card { padding: 1rem; }"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Use > for the direct child.\n\nEach rule communicates a deliberate structural target.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A bare card selector targets a tag named card, not class=card.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nUse > for the direct child.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ".card { padding: 1rem; }\n.card p { color: #d0beca; }"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Each rule communicates a deliberate structural target.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": ".card { padding: 1rem; }\n.card p { color: #d0beca; }\nnav > a { font-weight: 700; }"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "A class selector begins with a dot.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: .card: padding: 1rem; .card p: color: #d0beca; nav > a: font-weight: 700",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "A space describes a descendant.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nA bare card selector targets a tag named card, not class=card.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Use > for the direct child.\n\nEach rule communicates a deliberate structural target.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "cascade": {
+      "content_key": "99f19929605871c63e1ece7afbf9a7beae6235f27b8c8f5f444763ca6dda323c",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Understand why one rule wins”?",
+          "answer": "Give the document a base text color.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Set body color:#f5eef3, .note color:#d0beca, and .note strong color:#ffb4cc without !important.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "The cascade considers origin, importance, layers, specificity, and source order. Within the simple author styles used here, a class selector is more specific than a type selector, and later equal-specificity declarations win.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Override the note deliberately.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• body: color: #f5eef3\n• .note: color: #d0beca\n• .note strong: color: #ffb4cc\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "body { color: #f5eef3; }"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Target strong only inside the note.\n\nA small selector hierarchy is easier to maintain than escalating importance.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Matching a declaration structurally doesn't compute the full cascade; inspect it in a browser.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nTarget strong only inside the note.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "body { color: #f5eef3; }\n.note { color: #d0beca; }"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "A small selector hierarchy is easier to maintain than escalating importance.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "body { color: #f5eef3; }\n.note { color: #d0beca; }\n.note strong { color: #ffb4cc; }"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Give the document a base text color.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: body: color: #f5eef3; .note: color: #d0beca; .note strong: color: #ffb4cc",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Override the note deliberately.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nMatching a declaration structurally doesn't compute the full cascade; inspect it in a browser.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Target strong only inside the note.\n\nA small selector hierarchy is easier to maintain than escalating importance.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "units": {
+      "content_key": "001ce9e5fbdb613ad73f0262c5eb1dc8407b41748cd9173a0bc9747a3947d602",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Sizes that respond to their context”?",
+          "answer": "Use a percentage for the fluid outer width.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Style .page width:90%, max-width:70rem, margin-inline:auto; set p max-width:65ch and line-height:1.6.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "rem relates to the root font size; em often relates to the current element's font; percentages depend on the property's containing context. px is a CSS reference pixel, not necessarily one physical screen pixel.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Constrain it with a rem maximum.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• .page: width: 90%\n• .page: max-width: 70rem\n• .page: margin-inline: auto\n• p: max-width: 65ch\n• p: line-height: 1.6\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": ".page { width: 90%; max-width: 70rem; margin-inline: auto; }"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Keep line-height unitless.\n\nThe layout adapts to both space and text settings.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A fixed pixel height can hide content at high zoom.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nKeep line-height unitless.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The layout adapts to both space and text settings.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": ".page { width: 90%; max-width: 70rem; margin-inline: auto; }\np { max-width: 65ch; line-height: 1.6; }"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Use a percentage for the fluid outer width.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: .page: width: 90%; .page: max-width: 70rem; .page: margin-inline: auto; p: max-width: 65ch; p: line-height: 1.6",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Constrain it with a rem maximum.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nA fixed pixel height can hide content at high zoom.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Keep line-height unitless.\n\nThe layout adapts to both space and text settings.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "box-sizing": {
+      "content_key": "bf915661af4524b6f93b47dc4ee89a46400f966b64c134defa6433ad11b0a135",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Know what the width includes”?",
+          "answer": "The universal selector is *.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Set * box-sizing:border-box. Style .card width:100%, padding:1rem, border:1px solid #65515e.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "The box model has content, padding, border, and margin. Under content-box, declared width excludes padding and border; border-box includes them in the declared width. Margin remains outside either calculation.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Padding belongs inside the border.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• *: box-sizing: border-box\n• .card: width: 100%\n• .card: padding: 1rem\n• .card: border: 1px solid #65515e\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "* { box-sizing: border-box; }"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Margin would still be outside this width.\n\nThe card's declared width accounts for its visible box.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "border-box doesn't include margin in width.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nMargin would still be outside this width.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The card's declared width accounts for its visible box.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "* { box-sizing: border-box; }\n.card { width: 100%; padding: 1rem; border: 1px solid #65515e; }"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "The universal selector is *.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: *: box-sizing: border-box; .card: width: 100%; .card: padding: 1rem; .card: border: 1px solid #65515e",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Padding belongs inside the border.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nborder-box doesn't include margin in width.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Margin would still be outside this width.\n\nThe card's declared width accounts for its visible box.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "spacing": {
+      "content_key": "6458460aa23b5f527f09573d179d71fdbf1d00b45796855ee07236316ce21352",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “A calm spacing rhythm”?",
+          "answer": "A column flex container creates the stack.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Set .stack display:flex, flex-direction:column, gap:1rem. Set .card padding:1rem and section margin-block:2rem.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Padding creates space within a box; margin separates it from neighbors. Logical properties such as margin-block and padding-inline follow the document's writing direction instead of assuming left-to-right text.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "gap separates its direct children.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• .stack: display: flex\n• .stack: flex-direction: column\n• .stack: gap: 1rem\n• .card: padding: 1rem\n• section: margin-block: 2rem\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": ".stack { display: flex; flex-direction: column; gap: 1rem; }"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Use padding inside cards and margin outside sections.\n\nA small spacing scale creates consistent rhythm without fragile per-item offsets.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Normal block margins and flex gaps don't follow identical rules.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nUse padding inside cards and margin outside sections.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ".stack { display: flex; flex-direction: column; gap: 1rem; }\n.card { padding: 1rem; }"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "A small spacing scale creates consistent rhythm without fragile per-item offsets.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": ".stack { display: flex; flex-direction: column; gap: 1rem; }\n.card { padding: 1rem; }\nsection { margin-block: 2rem; }"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "A column flex container creates the stack.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: .stack: display: flex; .stack: flex-direction: column; .stack: gap: 1rem; .card: padding: 1rem; section: margin-block: 2rem",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "gap separates its direct children.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nNormal block margins and flex gaps don't follow identical rules.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Use padding inside cards and margin outside sections.\n\nA small spacing scale creates consistent rhythm without fragile per-item offsets.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "colors": {
+      "content_key": "5cba4002fea12832659ae3046bc3992f86ccb839941b14a8908a79f8f78e5cfa",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “A coherent, readable palette”?",
+          "answer": "Start with the paired body colors.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Set body background:#19171c and color:#f5eef3; .card background:#29252e; a color:#ffb4cc; .muted color:#d0beca.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Choose foreground and background together. Hex colors can express RGB, with an optional alpha channel. Transparency blends with what is behind the element, so contrast can change with the background.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use a separate surface color for cards.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• body: background: #19171c\n• body: color: #f5eef3\n• .card: background: #29252e\n• a: color: #ffb4cc\n• .muted: color: #d0beca\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "body { background: #19171c; color: #f5eef3; }"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Keep link and supporting text roles distinct.\n\nThe palette expresses surface and text roles consistently.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Color alone must not distinguish an error or completed state.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nKeep link and supporting text roles distinct.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "body { background: #19171c; color: #f5eef3; }\n.card { background: #29252e; }\na { color: #ffb4cc; }"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The palette expresses surface and text roles consistently.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "body { background: #19171c; color: #f5eef3; }\n.card { background: #29252e; }\na { color: #ffb4cc; }\n.muted { color: #d0beca; }"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Start with the paired body colors.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: body: background: #19171c; body: color: #f5eef3; .card: background: #29252e; a: color: #ffb4cc; .muted: color: #d0beca",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use a separate surface color for cards.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nColor alone must not distinguish an error or completed state.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Keep link and supporting text roles distinct.\n\nThe palette expresses surface and text roles consistently.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "typography": {
+      "content_key": "4571a2cb10056c2745ae6632bf38184edb218c4b2f7504cc15b3e433568ec961",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Let content stay readable”?",
+          "answer": "Use a local system font stack.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Set body font-family:system-ui, sans-serif and line-height:1.6; h1 font-size:2.5rem and line-height:1.15; p max-width:65ch and overflow-wrap:anywhere.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A system font stack works offline without downloading web fonts. Body text benefits from comfortable line-height and a bounded measure. Headings need a clear scale rather than arbitrary giant sizes.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Keep line-height unitless.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• body: font-family: system-ui, sans-serif\n• body: line-height: 1.6\n• h1: font-size: 2.5rem\n• h1: line-height: 1.15\n• p: max-width: 65ch\n• p: overflow-wrap: anywhere\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "body { font-family: system-ui, sans-serif; line-height: 1.6; }"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Limit measure without setting a fixed paragraph height.\n\nTypography remains useful offline, at zoom, and with long content.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A web font URL is a network dependency even if the rest of the site is static.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nLimit measure without setting a fixed paragraph height.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "body { font-family: system-ui, sans-serif; line-height: 1.6; }\nh1 { font-size: 2.5rem; line-height: 1.15; }"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Typography remains useful offline, at zoom, and with long content.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "body { font-family: system-ui, sans-serif; line-height: 1.6; }\nh1 { font-size: 2.5rem; line-height: 1.15; }\np { max-width: 65ch; overflow-wrap: anywhere; }"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Use a local system font stack.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: body: font-family: system-ui, sans-serif; body: line-height: 1.6; h1: font-size: 2.5rem; h1: line-height: 1.15; p: max-width: 65ch; p: overflow-wrap: anywhere",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Keep line-height unitless.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nA web font URL is a network dependency even if the rest of the site is static.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Limit measure without setting a fixed paragraph height.\n\nTypography remains useful offline, at zoom, and with long content.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "flex": {
+      "content_key": "0b40b5e51745c91f5a32e708b8e5066df3909e644032cc45bc68f57c5e748d21",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “One-dimensional layout with room to wrap”?",
+          "answer": "The parent becomes the flex container.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Style nav with display:flex, flex-wrap:wrap, and gap:1rem. Style .stack with display:flex and flex-direction:column.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Flexbox arranges direct children along a main axis. display:flex creates the container; flex-direction chooses row or column. flex-wrap:wrap lets items move to another line when necessary.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Enable wrapping for the navigation.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• nav: display: flex\n• nav: flex-wrap: wrap\n• nav: gap: 1rem\n• .stack: display: flex\n• .stack: flex-direction: column\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "nav { display: flex; flex-wrap: wrap; gap: 1rem; }"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Column changes the stack's main axis.\n\nThe navigation adapts to available width without reordering its meaning.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Only direct children become flex items.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nColumn changes the stack's main axis.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The navigation adapts to available width without reordering its meaning.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "nav { display: flex; flex-wrap: wrap; gap: 1rem; }\n.stack { display: flex; flex-direction: column; }"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "The parent becomes the flex container.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: nav: display: flex; nav: flex-wrap: wrap; nav: gap: 1rem; .stack: display: flex; .stack: flex-direction: column",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Enable wrapping for the navigation.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nOnly direct children become flex items.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Column changes the stack's main axis.\n\nThe navigation adapts to available width without reordering its meaning.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "alignment": {
+      "content_key": "d26d8ebcdcfad5a13838dafa30324234bc0abb419831846c841b048f700a7e42",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Align on the correct axis”?",
+          "answer": "Start by creating the flex container.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Set .header display:flex, flex-wrap:wrap, justify-content:space-between, align-items:center, and gap:1rem.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "justify-content aligns items along the main axis; align-items aligns across it. Their visible direction changes with flex-direction. space-between distributes spare main-axis space.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use main-axis distribution and cross-axis alignment separately.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• .header: display: flex\n• .header: flex-wrap: wrap\n• .header: justify-content: space-between\n• .header: align-items: center\n• .header: gap: 1rem\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": ".header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Retain wrapping and gap for small screens.\n\nThe header has deliberate alignment without rigid positioning.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "justify-content isn't always horizontal; it follows the main axis.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nRetain wrapping and gap for small screens.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The header has deliberate alignment without rigid positioning.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": ".header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Start by creating the flex container.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: .header: display: flex; .header: flex-wrap: wrap; .header: justify-content: space-between; .header: align-items: center; .header: gap: 1rem",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use main-axis distribution and cross-axis alignment separately.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\njustify-content isn't always horizontal; it follows the main axis.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Retain wrapping and gap for small screens.\n\nThe header has deliberate alignment without rigid positioning.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "grid": {
+      "content_key": "128d81149c74559d2ee87b1bd843e65828a3bbb50a070d0aa0965b7a37f99abf",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Two-dimensional layout without manual coordinates”?",
+          "answer": "Grid is declared on the parent.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Set .cards display:grid, grid-template-columns:repeat(3, minmax(0, 1fr)), and gap:1rem.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Grid defines rows and columns. grid-template-columns:repeat(3,1fr) creates three equal flexible tracks, while gap separates cells. fr divides free space, not necessarily total content width.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use repeat for three identical tracks.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• .cards: display: grid\n• .cards: grid-template-columns: repeat(3, minmax(0, 1fr))\n• .cards: gap: 1rem\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": ".cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "minmax allows the tracks to shrink.\n\nThe card layout is a maintainable track system.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Three fixed columns alone aren't a complete small-screen design.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nminmax allows the tracks to shrink.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The card layout is a maintainable track system.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": ".cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Grid is declared on the parent.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: .cards: display: grid; .cards: grid-template-columns: repeat(3, minmax(0, 1fr)); .cards: gap: 1rem",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use repeat for three identical tracks.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nThree fixed columns alone aren't a complete small-screen design.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "minmax allows the tracks to shrink.\n\nThe card layout is a maintainable track system.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "fluid-grid": {
+      "content_key": "9a6d6f93aeb1f5dd820650bdb996910064e10c367c34031aaca3e491dba894f6",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Cards that choose their own column count”?",
+          "answer": "Start from the fluid-grid example.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Create .cards with display:grid, grid-template-columns:repeat(auto-fit, minmax(min(100%, 16rem), 1fr)), gap:1rem. Set .card min-width:0 and overflow-wrap:anywhere.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "repeat(auto-fit,...) creates as many tracks as fit the container, then shares available space. minmax defines a useful lower size and a flexible upper size.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "The nested min keeps the lower bound inside the viewport.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• .cards: display: grid\n• .cards: grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr))\n• .cards: gap: 1rem\n• .card: min-width: 0\n• .card: overflow-wrap: anywhere\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": ".cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Allow card content to wrap.\n\nColumn count follows available space instead of a list of device widths.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Responsive CSS still needs manual inspection with real content.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nAllow card content to wrap.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Column count follows available space instead of a list of device widths.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": ".cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }\n.card { min-width: 0; overflow-wrap: anywhere; }"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Start from the fluid-grid example.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: .cards: display: grid; .cards: grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); .cards: gap: 1rem; .card: min-width: 0; .card: overflow-wrap: anywhere",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "The nested min keeps the lower bound inside the viewport.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nResponsive CSS still needs manual inspection with real content.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Allow card content to wrap.\n\nColumn count follows available space instead of a list of device widths.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "focus": {
+      "content_key": "073e729d25b6095055549d7b8cda623ff4789b63ace8f9aeefcd535f58b80c09",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Keyboard states are part of the design”?",
+          "answer": "Group the two focus selectors with a comma.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Set a:hover text-decoration-thickness:.18em. Give a:focus-visible and button:focus-visible outline:3px solid #ffb4cc and outline-offset:4px.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": ":hover describes pointer hover; :focus-visible lets the browser show focus for interactions that need it, often keyboard navigation. Provide a clear outline with enough offset and contrast.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Apply both outline and offset.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• a:hover: text-decoration-thickness: .18em\n• a:focus-visible: outline: 3px solid #ffb4cc\n• button:focus-visible: outline: 3px solid #ffb4cc\n• a:focus-visible: outline-offset: 4px\n• button:focus-visible: outline-offset: 4px\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "a:hover { text-decoration-thickness: .18em; }"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Keep the separate hover underline cue.\n\nKeyboard position stays visible alongside pointer feedback.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "outline:none without a replacement removes essential navigation feedback.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nKeep the separate hover underline cue.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Keyboard position stays visible alongside pointer feedback.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "a:hover { text-decoration-thickness: .18em; }\na:focus-visible, button:focus-visible { outline: 3px solid #ffb4cc; outline-offset: 4px; }"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Group the two focus selectors with a comma.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: a:hover: text-decoration-thickness: .18em; a:focus-visible: outline: 3px solid #ffb4cc; button:focus-visible: outline: 3px solid #ffb4cc; a:focus-visible: outline-offset: 4px; button:focus-visible: outline-offset: 4px",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Apply both outline and offset.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\noutline:none without a replacement removes essential navigation feedback.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Keep the separate hover underline cue.\n\nKeyboard position stays visible alongside pointer feedback.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "transitions": {
+      "content_key": "4516b1f563c90d9eff7092b8cac131f9f848466deb6a1e7c8d92bee3d4d5b63a",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “A small motion, not constant distraction”?",
+          "answer": "The transition belongs on the resting rule.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Set .card transition:transform 150ms ease and .card:hover transform:translateY(-3px).",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "transition animates a change between values. Name only the property you intend to animate rather than using all. A short transform can give a card subtle pointer feedback without changing document flow.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "The hover rule supplies the changed value.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• .card: transition: transform 150ms ease\n• .card:hover: transform: translateY(-3px)\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": ".card { transition: transform 150ms ease; }"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Use transform rather than repositioning margins.\n\nFeedback is brief and tied to interaction rather than constantly consuming attention.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "transition:all can animate changes you never intended.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nUse transform rather than repositioning margins.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Feedback is brief and tied to interaction rather than constantly consuming attention.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": ".card { transition: transform 150ms ease; }\n.card:hover { transform: translateY(-3px); }"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "The transition belongs on the resting rule.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: .card: transition: transform 150ms ease; .card:hover: transform: translateY(-3px)",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "The hover rule supplies the changed value.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\ntransition:all can animate changes you never intended.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Use transform rather than repositioning margins.\n\nFeedback is brief and tied to interaction rather than constantly consuming attention.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "reduced-motion": {
+      "content_key": "2d0fea7ae311c511514eb6f4e1c7017c098a5602ce7b7b51a3698175fe5f5279",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Honor a preference for less movement”?",
+          "answer": "Use @media with prefers-reduced-motion:reduce.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Keep .card transition:transform 150ms ease, then add a reduced-motion media query setting .card transition:none, .card:hover transform:none, and html scroll-behavior:auto.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "@media(prefers-reduced-motion:reduce) detects a system preference. Remove nonessential transitions and transforms there, and disable smooth scrolling. It is an alternative presentation, not a feature to dismiss.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Put overrides inside that query.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• @media including prefers-reduced-motion\n• .card: transition: none\n• .card:hover: transform: none\n• html: scroll-behavior: auto\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": ".card { transition: transform 150ms ease; }"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Disable the transform as well as the transition.\n\nThe layout remains informative without decorative motion.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Setting transition:none alone still permits an abrupt moving hover transform.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nDisable the transform as well as the transition.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The layout remains informative without decorative motion.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": ".card { transition: transform 150ms ease; }\n@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } html { scroll-behavior: auto; } }"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Use @media with prefers-reduced-motion:reduce.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: @media including prefers-reduced-motion; .card: transition: none; .card:hover: transform: none; html: scroll-behavior: auto",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Put overrides inside that query.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nSetting transition:none alone still permits an abrupt moving hover transform.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Disable the transform as well as the transition.\n\nThe layout remains informative without decorative motion.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "variables": {
+      "content_key": "e99aa98334aaba99f1b03db1a2a8d02aec2419c9c58568ceb43a5161d7357077",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Design tokens with a clear role”?",
+          "answer": "Custom properties keep both leading hyphens.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Define :root --accent:#ffb4cc, --panel:#29252e, --space:1rem. Use a color:var(--accent), .card background:var(--panel), and .cards gap:var(--space).",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Custom properties begin with -- and are read with var(). Defining semantic tokens in :root gives the document a coherent palette and spacing system. They participate in the cascade and inherit.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Read them through var(...).",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• :root: --accent: #ffb4cc\n• :root: --panel: #29252e\n• :root: --space: 1rem\n• a: color: var(--accent)\n• .card: background: var(--panel)\n• .cards: gap: var(--space)\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": ":root { --accent: #ffb4cc; --panel: #29252e; --space: 1rem; }"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Use role names consistently across components.\n\nA future palette adjustment can update the whole design coherently.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Custom property names are case-sensitive.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nUse role names consistently across components.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ":root { --accent: #ffb4cc; --panel: #29252e; --space: 1rem; }\na { color: var(--accent); }\n.card { background: var(--panel); }"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "A future palette adjustment can update the whole design coherently.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": ":root { --accent: #ffb4cc; --panel: #29252e; --space: 1rem; }\na { color: var(--accent); }\n.card { background: var(--panel); }\n.cards { gap: var(--space); }"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Custom properties keep both leading hyphens.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: :root: --accent: #ffb4cc; :root: --panel: #29252e; :root: --space: 1rem; a: color: var(--accent); .card: background: var(--panel); .cards: gap: var(--space)",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Read them through var(...).",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nCustom property names are case-sensitive.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Use role names consistently across components.\n\nA future palette adjustment can update the whole design coherently.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "breakpoints": {
+      "content_key": "905957c48c65df963580d04aca20db1d09fe5fca300016a0cda0e5b6811baffa",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Start small, expand when space permits”?",
+          "answer": "Define the usable small layout first.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Set .hero display:grid, grid-template-columns:1fr, gap:2rem. In @media(min-width:48rem), change its grid-template-columns to 2fr 1fr.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A mobile-first stylesheet begins with a readable narrow layout, then adds a min-width media query where content has enough room for another column. A breakpoint should follow the content's needs rather than a particular phone model.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "The wider layout belongs inside @media.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• .hero: display: grid\n• .hero: grid-template-columns: 1fr\n• .hero: gap: 2rem\n• @media including min-width: 48rem\n• .hero: grid-template-columns: 2fr 1fr\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": ".hero { display: grid; grid-template-columns: 1fr; gap: 2rem; }"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Keep the breakpoint enhancement below the base rule.\n\nContent has a deliberate layout on both narrow and wide screens.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A media query alone doesn't fix overflowing fixed-width children.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nKeep the breakpoint enhancement below the base rule.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Content has a deliberate layout on both narrow and wide screens.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": ".hero { display: grid; grid-template-columns: 1fr; gap: 2rem; }\n@media (min-width: 48rem) { .hero { grid-template-columns: 2fr 1fr; } }"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Define the usable small layout first.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: .hero: display: grid; .hero: grid-template-columns: 1fr; .hero: gap: 2rem; @media including min-width: 48rem; .hero: grid-template-columns: 2fr 1fr",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "The wider layout belongs inside @media.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nA media query alone doesn't fix overflowing fixed-width children.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Keep the breakpoint enhancement below the base rule.\n\nContent has a deliberate layout on both narrow and wide screens.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "fluid-type": {
+      "content_key": "86e5e478f616982d6df7ed06c28358836dc6c3b2d76e32bbd0fc057b666b787f",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Bound a fluid size”?",
+          "answer": "clamp takes three ordered values.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Set h1 font-size:clamp(2rem, 6vw, 3.8rem) and line-height:1.15. Set img max-width:100% and height:auto.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "clamp(min,preferred,max) lets a value respond while staying within useful limits. Combining rem and viewport units gives a heading a controlled size range. min and max can also cap container widths.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use rem bounds around the viewport-based preferred size.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• h1: font-size: clamp(2rem, 6vw, 3.8rem)\n• h1: line-height: 1.15\n• img: max-width: 100%\n• img: height: auto\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "h1 { font-size: clamp(2rem, 6vw, 3.8rem); line-height: 1.15; }"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Preserve the image's natural aspect ratio.\n\nTypography and images can respond without growing indefinitely.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Pure viewport font sizing can resist a user's preferred text scale.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nPreserve the image's natural aspect ratio.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Typography and images can respond without growing indefinitely.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "h1 { font-size: clamp(2rem, 6vw, 3.8rem); line-height: 1.15; }\nimg { max-width: 100%; height: auto; }"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "clamp takes three ordered values.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: h1: font-size: clamp(2rem, 6vw, 3.8rem); h1: line-height: 1.15; img: max-width: 100%; img: height: auto",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use rem bounds around the viewport-based preferred size.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nPure viewport font sizing can resist a user's preferred text scale.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Preserve the image's natural aspect ratio.\n\nTypography and images can respond without growing indefinitely.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "supports": {
+      "content_key": "70ff753320c352a75a81c105cb137928f2725f14e99b7b4f6871672ff60e4155",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Enhance without breaking the fallback”?",
+          "answer": "Keep the fallback before the query.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Set .cards display:block as a fallback. In @supports(display:grid), set .cards display:grid and gap:1rem.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "@supports tests whether a browser recognizes a property/value combination. Supply a useful fallback first, then enhance it. This is feature detection, not a proof of identical rendering in every browser.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "The test is a property/value pair.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• .cards: display: block\n• @supports including display: grid\n• .cards: display: grid\n• .cards: gap: 1rem\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": ".cards { display: block; }"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Put enhanced declarations inside @supports.\n\nThe page remains readable even when an enhancement is unavailable.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't confuse feature recognition with a full cross-browser compatibility test.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nPut enhanced declarations inside @supports.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The page remains readable even when an enhancement is unavailable.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": ".cards { display: block; }\n@supports (display: grid) { .cards { display: grid; gap: 1rem; } }"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Keep the fallback before the query.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: .cards: display: block; @supports including display: grid; .cards: display: grid; .cards: gap: 1rem",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "The test is a property/value pair.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nDon't confuse feature recognition with a full cross-browser compatibility test.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Put enhanced declarations inside @supports.\n\nThe page remains readable even when an enhancement is unavailable.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "print": {
+      "content_key": "cec74882b851ee85a231734dc483a30bf40170b572c6de734951d44d45d3bc75",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “The page may leave the screen”?",
+          "answer": "Put all changes inside the print query.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "In @media print, set body background:white and color:black; nav and form display:none; .card box-shadow:none.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "@media print adapts a page for printing or PDF. Use a readable light background and dark text, remove nonessential controls, and avoid heavy shadows. Content should remain available rather than disappearing with navigation.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Group nav and form with a comma.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• @media including print\n• body: background: white\n• body: color: black\n• nav: display: none\n• form: display: none\n• .card: box-shadow: none\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "@media print { body { background: white; color: black; } nav, form { display: none; } .card { box-shadow: none; } }"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Remove the shadow without removing card content.\n\nThe same semantic document has a sensible print presentation.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Hiding all main content would defeat the purpose of a print stylesheet.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nRemove the shadow without removing card content.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The same semantic document has a sensible print presentation.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "@media print { body { background: white; color: black; } nav, form { display: none; } .card { box-shadow: none; } }"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Put all changes inside the print query.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: @media including print; body: background: white; body: color: black; nav: display: none; form: display: none; .card: box-shadow: none",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Group nav and form with a comma.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nHiding all main content would defeat the purpose of a print stylesheet.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Remove the shadow without removing card content.\n\nThe same semantic document has a sensible print presentation.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "studio-tokens": {
+      "content_key": "15f25f9bd0936e03e8e890b2b34f915f28556a5db9b0dff6d2ae35b9288aaea1",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Studio · a coherent foundation”?",
+          "answer": "Name palette tokens by their roles.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Create :root tokens --bg:#19171c, --panel:#29252e, --text:#f5eef3, --accent:#ffb4cc, --space:1rem. Set universal border-box and body background/color through tokens, font-family:system-ui,sans-serif, line-height:1.6.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "The supplied semantic HTML is your final project's content. This checkpoint establishes a small rose/charcoal token system, predictable box sizing, and readable system-font typography.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Read tokens through var().",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• :root: --bg: #19171c\n• :root: --panel: #29252e\n• :root: --text: #f5eef3\n• :root: --accent: #ffb4cc\n• :root: --space: 1rem\n• *: box-sizing: border-box\n• body: background: var(--bg)\n• body: color: var(--text)\n• body: font-family: system-ui,sans-serif\n• body: line-height: 1.6\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": ":root{\n  --bg:#19171c; --panel:#29252e; --text:#f5eef3; --muted:#d0beca;\n  --accent:#ffb4cc; --line:#65515e; --space:1rem;\n}\n*{box-sizing:border-box}\nhtml{scroll-behavior:smooth}\nbody{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}\nimg{max-width:100%;height:auto}\na{color:var(--accent);text-underline-offset:.2em}\na:hover{text-decoration-thickness:.18em}\na:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Apply the type and box-sizing baseline before components.\n\nThe site has a consistent, offline-ready visual foundation.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A palette alone isn't a finished layout or a contrast audit.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nApply the type and box-sizing baseline before components.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ":root{\n  --bg:#19171c; --panel:#29252e; --text:#f5eef3; --muted:#d0beca;\n  --accent:#ffb4cc; --line:#65515e; --space:1rem;\n}\n*{box-sizing:border-box}\nhtml{scroll-behavior:smooth}\nbody{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}\nimg{max-width:100%;height:auto}\na{color:var(--accent);text-underline-offset:.2em}\na:hover{text-decoration-thickness:.18em}\na:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{\n  outline:3px solid var(--accent);outline-offset:4px;\n}\n.skip{position:absolute;top:-5rem;left:1rem;padding:.7rem;background:var(--bg)}\n.skip:focus{top:1rem;z-index:10}\n.site-header,main,footer{width:min(100%,70rem);margin-inline:auto;padding:clamp(1rem,4vw,2rem)}\n.site-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space)}\nnav{display:flex;flex-wrap:wrap;gap:var(--space)}\n.brand{font-weight:700}\n.hero{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}\nh1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.15;max-width:18ch}\np{max-width:65ch}\n.eyebrow{color:var(--muted)}\nsection{margin-block:2rem;scroll-margin-top:1rem}\n.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--space)}\n.card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:1.3rem;box-shadow:0 .7rem 2rem #0005;transition:transform 150ms ease}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The site has a consistent, offline-ready visual foundation.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": ":root{\n  --bg:#19171c; --panel:#29252e; --text:#f5eef3; --muted:#d0beca;\n  --accent:#ffb4cc; --line:#65515e; --space:1rem;\n}\n*{box-sizing:border-box}\nhtml{scroll-behavior:smooth}\nbody{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}\nimg{max-width:100%;height:auto}\na{color:var(--accent);text-underline-offset:.2em}\na:hover{text-decoration-thickness:.18em}\na:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{\n  outline:3px solid var(--accent);outline-offset:4px;\n}\n.skip{position:absolute;top:-5rem;left:1rem;padding:.7rem;background:var(--bg)}\n.skip:focus{top:1rem;z-index:10}\n.site-header,main,footer{width:min(100%,70rem);margin-inline:auto;padding:clamp(1rem,4vw,2rem)}\n.site-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space)}\nnav{display:flex;flex-wrap:wrap;gap:var(--space)}\n.brand{font-weight:700}\n.hero{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}\nh1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.15;max-width:18ch}\np{max-width:65ch}\n.eyebrow{color:var(--muted)}\nsection{margin-block:2rem;scroll-margin-top:1rem}\n.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--space)}\n.card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:1.3rem;box-shadow:0 .7rem 2rem #0005;transition:transform 150ms ease}\n.card:hover{transform:translateY(-3px)}\n.button,button{display:inline-block;background:var(--accent);color:var(--bg);padding:.7rem 1rem;border:0;border-radius:.6rem;font:inherit;font-weight:700}\nlabel{display:block;margin-block-start:1rem}\ninput,textarea{display:block;width:100%;max-width:38rem;padding:.7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--panel);color:var(--text);font:inherit}\nbutton{margin-block-start:1rem}\nfooter{color:var(--muted)}\n@media(min-width:48rem){.hero{grid-template-columns:2fr 1fr}}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}\n@media print{body{background:white;color:black}.site-header,form,.skip{display:none}.card{box-shadow:none;border:1px solid black}a{color:black}footer{color:black}}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Name palette tokens by their roles.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: :root: --bg: #19171c; :root: --panel: #29252e; :root: --text: #f5eef3; :root: --accent: #ffb4cc; :root: --space: 1rem; *: box-sizing: border-box; body: background: var(--bg); body: color: var(--text); body: font-family: system-ui,sans-serif; body: line-height: 1.6",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Read tokens through var().",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nA palette alone isn't a finished layout or a contrast audit.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Apply the type and box-sizing baseline before components.\n\nThe site has a consistent, offline-ready visual foundation.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "studio-cards": {
+      "content_key": "26d498b8e1fdafa683862de3ed07d9b400663225e600ca9e85c00ea40e052855",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Studio · useful components”?",
+          "answer": "Use the fluid-grid pattern rather than fixed card widths.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Add .cards grid with an auto-fit minmax column template and gap:var(--space). Give .card background:var(--panel), border-radius:1rem, padding:1.3rem. Add a:focus-visible and button:focus-visible outline:3px solid var(--accent). Keep the supplied foundation.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Build the project grid and card surfaces on the supplied token foundation. Reusable class rules keep all cards coherent. A subtle border, rounded corners, and restrained shadow distinguish the surface without hiding content.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Keep the surface tokens.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• :root: --bg: #19171c\n• :root: --panel: #29252e\n• :root: --text: #f5eef3\n• :root: --accent: #ffb4cc\n• :root: --space: 1rem\n• *: box-sizing: border-box\n• body: background: var(--bg)\n• body: color: var(--text)\n• body: font-family: system-ui,sans-serif\n• body: line-height: 1.6\n• .cards: display: grid\n• .cards: grid-template-columns\n• .cards: gap: var(--space)\n• .card: background: var(--panel)\n• .card: border-radius: 1rem\n• .card: padding: 1.3rem\n• a:focus-visible: outline: 3px solid var(--accent)\n• button:focus-visible: outline: 3px solid var(--accent)\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": ":root{\n  --bg:#19171c; --panel:#29252e; --text:#f5eef3; --muted:#d0beca;\n  --accent:#ffb4cc; --line:#65515e; --space:1rem;\n}\n*{box-sizing:border-box}\nhtml{scroll-behavior:smooth}\nbody{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}\nimg{max-width:100%;height:auto}\na{color:var(--accent);text-underline-offset:.2em}\na:hover{text-decoration-thickness:.18em}\na:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Include keyboard states alongside visual polish.\n\nThe repeated project content shares a responsive, keyboard-aware component system.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A structural check can't prove that an outline is visually unobscured in every layout.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nInclude keyboard states alongside visual polish.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ":root{\n  --bg:#19171c; --panel:#29252e; --text:#f5eef3; --muted:#d0beca;\n  --accent:#ffb4cc; --line:#65515e; --space:1rem;\n}\n*{box-sizing:border-box}\nhtml{scroll-behavior:smooth}\nbody{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}\nimg{max-width:100%;height:auto}\na{color:var(--accent);text-underline-offset:.2em}\na:hover{text-decoration-thickness:.18em}\na:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{\n  outline:3px solid var(--accent);outline-offset:4px;\n}\n.skip{position:absolute;top:-5rem;left:1rem;padding:.7rem;background:var(--bg)}\n.skip:focus{top:1rem;z-index:10}\n.site-header,main,footer{width:min(100%,70rem);margin-inline:auto;padding:clamp(1rem,4vw,2rem)}\n.site-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space)}\nnav{display:flex;flex-wrap:wrap;gap:var(--space)}\n.brand{font-weight:700}\n.hero{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}\nh1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.15;max-width:18ch}\np{max-width:65ch}\n.eyebrow{color:var(--muted)}\nsection{margin-block:2rem;scroll-margin-top:1rem}\n.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--space)}\n.card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:1.3rem;box-shadow:0 .7rem 2rem #0005;transition:transform 150ms ease}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The repeated project content shares a responsive, keyboard-aware component system.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": ":root{\n  --bg:#19171c; --panel:#29252e; --text:#f5eef3; --muted:#d0beca;\n  --accent:#ffb4cc; --line:#65515e; --space:1rem;\n}\n*{box-sizing:border-box}\nhtml{scroll-behavior:smooth}\nbody{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}\nimg{max-width:100%;height:auto}\na{color:var(--accent);text-underline-offset:.2em}\na:hover{text-decoration-thickness:.18em}\na:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{\n  outline:3px solid var(--accent);outline-offset:4px;\n}\n.skip{position:absolute;top:-5rem;left:1rem;padding:.7rem;background:var(--bg)}\n.skip:focus{top:1rem;z-index:10}\n.site-header,main,footer{width:min(100%,70rem);margin-inline:auto;padding:clamp(1rem,4vw,2rem)}\n.site-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space)}\nnav{display:flex;flex-wrap:wrap;gap:var(--space)}\n.brand{font-weight:700}\n.hero{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}\nh1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.15;max-width:18ch}\np{max-width:65ch}\n.eyebrow{color:var(--muted)}\nsection{margin-block:2rem;scroll-margin-top:1rem}\n.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--space)}\n.card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:1.3rem;box-shadow:0 .7rem 2rem #0005;transition:transform 150ms ease}\n.card:hover{transform:translateY(-3px)}\n.button,button{display:inline-block;background:var(--accent);color:var(--bg);padding:.7rem 1rem;border:0;border-radius:.6rem;font:inherit;font-weight:700}\nlabel{display:block;margin-block-start:1rem}\ninput,textarea{display:block;width:100%;max-width:38rem;padding:.7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--panel);color:var(--text);font:inherit}\nbutton{margin-block-start:1rem}\nfooter{color:var(--muted)}\n@media(min-width:48rem){.hero{grid-template-columns:2fr 1fr}}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}\n@media print{body{background:white;color:black}.site-header,form,.skip{display:none}.card{box-shadow:none;border:1px solid black}a{color:black}footer{color:black}}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Use the fluid-grid pattern rather than fixed card widths.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: :root: --bg: #19171c; :root: --panel: #29252e; :root: --text: #f5eef3; :root: --accent: #ffb4cc; :root: --space: 1rem; *: box-sizing: border-box; body: background: var(--bg); body: color: var(--text); body: font-family: system-ui,sans-serif; body: line-height: 1.6; .cards: display: grid; .cards: grid-template-columns; .cards: gap: var(--space); .card: background: var(--panel); .card: border-radius: 1rem; .card: padding: 1.3rem; a:focus-visible: outline: 3px solid var(--accent); button:focus-visible: outline: 3px solid var(--accent)",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Keep the surface tokens.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nA structural check can't prove that an outline is visually unobscured in every layout.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Include keyboard states alongside visual polish.\n\nThe repeated project content shares a responsive, keyboard-aware component system.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "studio-responsive": {
+      "content_key": "a0680f0f6822decb1f283196b5a77eed64447bbe845f90003fada6307e422778",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Studio · adapt the full page”?",
+          "answer": "Keep a readable narrow default.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Complete a wrapping flex .site-header and nav, responsive img max-width:100%/height:auto, .hero single-column default and 2fr 1fr inside @media(min-width:48rem), and clamped h1 sizing. Keep the token/card foundation.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "The header should wrap, not clip navigation. The hero starts as one column and gains a second at 48rem. Images retain their aspect ratio, while a clamped heading responds within sensible bounds.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Place the two-column enhancement in the media query.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• :root: --bg: #19171c\n• :root: --panel: #29252e\n• :root: --text: #f5eef3\n• :root: --accent: #ffb4cc\n• :root: --space: 1rem\n• *: box-sizing: border-box\n• body: background: var(--bg)\n• body: color: var(--text)\n• body: font-family: system-ui,sans-serif\n• body: line-height: 1.6\n• .cards: display: grid\n• .cards: grid-template-columns\n• .cards: gap: var(--space)\n• .card: background: var(--panel)\n• .card: border-radius: 1rem\n• .card: padding: 1.3rem\n• a:focus-visible: outline: 3px solid var(--accent)\n• button:focus-visible: outline: 3px solid var(--accent)\n• .site-header: display: flex\n• .site-header: flex-wrap: wrap\n• nav: display: flex\n• nav: flex-wrap: wrap\n• img: max-width: 100%\n• img: height: auto\n• .hero: grid-template-columns: 1fr\n• .hero: grid-template-columns: 2fr 1fr\n• h1: font-size\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": ":root{\n  --bg:#19171c; --panel:#29252e; --text:#f5eef3; --muted:#d0beca;\n  --accent:#ffb4cc; --line:#65515e; --space:1rem;\n}\n*{box-sizing:border-box}\nhtml{scroll-behavior:smooth}\nbody{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}\nimg{max-width:100%;height:auto}\na{color:var(--accent);text-underline-offset:.2em}\na:hover{text-decoration-thickness:.18em}\na:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Test the actual exported page at 320px and 200% zoom.\n\nThe content has a deliberate narrow-to-wide layout without remote assets.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A large desktop screenshot alone doesn't validate responsive behavior.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nTest the actual exported page at 320px and 200% zoom.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ":root{\n  --bg:#19171c; --panel:#29252e; --text:#f5eef3; --muted:#d0beca;\n  --accent:#ffb4cc; --line:#65515e; --space:1rem;\n}\n*{box-sizing:border-box}\nhtml{scroll-behavior:smooth}\nbody{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}\nimg{max-width:100%;height:auto}\na{color:var(--accent);text-underline-offset:.2em}\na:hover{text-decoration-thickness:.18em}\na:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{\n  outline:3px solid var(--accent);outline-offset:4px;\n}\n.skip{position:absolute;top:-5rem;left:1rem;padding:.7rem;background:var(--bg)}\n.skip:focus{top:1rem;z-index:10}\n.site-header,main,footer{width:min(100%,70rem);margin-inline:auto;padding:clamp(1rem,4vw,2rem)}\n.site-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space)}\nnav{display:flex;flex-wrap:wrap;gap:var(--space)}\n.brand{font-weight:700}\n.hero{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}\nh1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.15;max-width:18ch}\np{max-width:65ch}\n.eyebrow{color:var(--muted)}\nsection{margin-block:2rem;scroll-margin-top:1rem}\n.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--space)}\n.card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:1.3rem;box-shadow:0 .7rem 2rem #0005;transition:transform 150ms ease}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The content has a deliberate narrow-to-wide layout without remote assets.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": ":root{\n  --bg:#19171c; --panel:#29252e; --text:#f5eef3; --muted:#d0beca;\n  --accent:#ffb4cc; --line:#65515e; --space:1rem;\n}\n*{box-sizing:border-box}\nhtml{scroll-behavior:smooth}\nbody{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}\nimg{max-width:100%;height:auto}\na{color:var(--accent);text-underline-offset:.2em}\na:hover{text-decoration-thickness:.18em}\na:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{\n  outline:3px solid var(--accent);outline-offset:4px;\n}\n.skip{position:absolute;top:-5rem;left:1rem;padding:.7rem;background:var(--bg)}\n.skip:focus{top:1rem;z-index:10}\n.site-header,main,footer{width:min(100%,70rem);margin-inline:auto;padding:clamp(1rem,4vw,2rem)}\n.site-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space)}\nnav{display:flex;flex-wrap:wrap;gap:var(--space)}\n.brand{font-weight:700}\n.hero{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}\nh1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.15;max-width:18ch}\np{max-width:65ch}\n.eyebrow{color:var(--muted)}\nsection{margin-block:2rem;scroll-margin-top:1rem}\n.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--space)}\n.card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:1.3rem;box-shadow:0 .7rem 2rem #0005;transition:transform 150ms ease}\n.card:hover{transform:translateY(-3px)}\n.button,button{display:inline-block;background:var(--accent);color:var(--bg);padding:.7rem 1rem;border:0;border-radius:.6rem;font:inherit;font-weight:700}\nlabel{display:block;margin-block-start:1rem}\ninput,textarea{display:block;width:100%;max-width:38rem;padding:.7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--panel);color:var(--text);font:inherit}\nbutton{margin-block-start:1rem}\nfooter{color:var(--muted)}\n@media(min-width:48rem){.hero{grid-template-columns:2fr 1fr}}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}\n@media print{body{background:white;color:black}.site-header,form,.skip{display:none}.card{box-shadow:none;border:1px solid black}a{color:black}footer{color:black}}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Keep a readable narrow default.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: :root: --bg: #19171c; :root: --panel: #29252e; :root: --text: #f5eef3; :root: --accent: #ffb4cc; :root: --space: 1rem; *: box-sizing: border-box; body: background: var(--bg); body: color: var(--text); body: font-family: system-ui,sans-serif; body: line-height: 1.6; .cards: display: grid; .cards: grid-template-columns; .cards: gap: var(--space); .card: background: var(--panel); .card: border-radius: 1rem; .card: padding: 1.3rem; a:focus-visible: outline: 3px solid var(--accent); button:focus-visible: outline: 3px solid var(--accent); .site-header: display: flex; .site-header: flex-wrap: wrap; nav: display: flex; nav: flex-wrap: wrap; img: max-width: 100%; img: height: auto; .hero: grid-template-columns: 1fr; .hero: grid-template-columns: 2fr 1fr; h1: font-size",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Place the two-column enhancement in the media query.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nA large desktop screenshot alone doesn't validate responsive behavior.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Test the actual exported page at 320px and 200% zoom.\n\nThe content has a deliberate narrow-to-wide layout without remote assets.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "moon-studio": {
+      "content_key": "8e01513670896c1aa76cef9a464372d69faa9023e8c3d2f6f94b83571edb8c9f",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Studio · finish and export”?",
+          "answer": "The supplied HTML already has semantic content and local assets.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Finish all portfolio styles. Keep tokens/cards/responsive layout; make .skip:focus top:1rem, input width:100%, textarea font:inherit. In reduced motion set .card transition:none, .card:hover transform:none, html scroll-behavior:auto. In print set body background:white and form display:none. Export and manually review the complete offline page.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Finish the site with visible skip-link focus, inherited form typography, reduced-motion overrides, and print presentation. Your output is a complete styled one-page portfolio with project cards, About content, and an honest non-submitting contact demo.\n\nMatch the required selector and property in the right context. Check units, cascade order and media-query scope.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Place preference/print overrides after the base declarations.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• :root: --bg: #19171c\n• :root: --panel: #29252e\n• :root: --text: #f5eef3\n• :root: --accent: #ffb4cc\n• :root: --space: 1rem\n• *: box-sizing: border-box\n• body: background: var(--bg)\n• body: color: var(--text)\n• body: font-family: system-ui,sans-serif\n• body: line-height: 1.6\n• .cards: display: grid\n• .cards: grid-template-columns\n• .cards: gap: var(--space)\n• .card: background: var(--panel)\n• .card: border-radius: 1rem\n• .card: padding: 1.3rem\n• a:focus-visible: outline: 3px solid var(--accent)\n• button:focus-visible: outline: 3px solid var(--accent)\n• .site-header: display: flex\n• .site-header: flex-wrap: wrap\n• nav: display: flex\n• nav: flex-wrap: wrap\n• img: max-width: 100%\n• img: height: auto\n• .hero: grid-template-columns: 1fr\n• .hero: grid-template-columns: 2fr 1fr\n• h1: font-size\n• .skip:focus: top: 1rem\n• input: width: 100%\n• textarea: font: inherit\n• .card: transition: none\n• .card:hover: transform: none\n• html: scroll-behavior: auto\n• body: background: white\n• form: display: none\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": ":root{\n  --bg:#19171c; --panel:#29252e; --text:#f5eef3; --muted:#d0beca;\n  --accent:#ffb4cc; --line:#65515e; --space:1rem;\n}\n*{box-sizing:border-box}\nhtml{scroll-behavior:smooth}\nbody{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}\nimg{max-width:100%;height:auto}\na{color:var(--accent);text-underline-offset:.2em}\na:hover{text-decoration-thickness:.18em}\na:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Export all companions and review keyboard, zoom, narrow layout, motion, and print.\n\nYou built a complete offline responsive portfolio with a coherent palette, adaptable layout, visible keyboard states, and alternate motion/print presentations.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Passing declaration checks is not a full computed-style, contrast, or browser-conformance audit.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nExport all companions and review keyboard, zoom, narrow layout, motion, and print.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ":root{\n  --bg:#19171c; --panel:#29252e; --text:#f5eef3; --muted:#d0beca;\n  --accent:#ffb4cc; --line:#65515e; --space:1rem;\n}\n*{box-sizing:border-box}\nhtml{scroll-behavior:smooth}\nbody{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}\nimg{max-width:100%;height:auto}\na{color:var(--accent);text-underline-offset:.2em}\na:hover{text-decoration-thickness:.18em}\na:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{\n  outline:3px solid var(--accent);outline-offset:4px;\n}\n.skip{position:absolute;top:-5rem;left:1rem;padding:.7rem;background:var(--bg)}\n.skip:focus{top:1rem;z-index:10}\n.site-header,main,footer{width:min(100%,70rem);margin-inline:auto;padding:clamp(1rem,4vw,2rem)}\n.site-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space)}\nnav{display:flex;flex-wrap:wrap;gap:var(--space)}\n.brand{font-weight:700}\n.hero{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}\nh1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.15;max-width:18ch}\np{max-width:65ch}\n.eyebrow{color:var(--muted)}\nsection{margin-block:2rem;scroll-margin-top:1rem}\n.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--space)}\n.card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:1.3rem;box-shadow:0 .7rem 2rem #0005;transition:transform 150ms ease}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "You built a complete offline responsive portfolio with a coherent palette, adaptable layout, visible keyboard states, and alternate motion/print presentations.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": ":root{\n  --bg:#19171c; --panel:#29252e; --text:#f5eef3; --muted:#d0beca;\n  --accent:#ffb4cc; --line:#65515e; --space:1rem;\n}\n*{box-sizing:border-box}\nhtml{scroll-behavior:smooth}\nbody{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}\nimg{max-width:100%;height:auto}\na{color:var(--accent);text-underline-offset:.2em}\na:hover{text-decoration-thickness:.18em}\na:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{\n  outline:3px solid var(--accent);outline-offset:4px;\n}\n.skip{position:absolute;top:-5rem;left:1rem;padding:.7rem;background:var(--bg)}\n.skip:focus{top:1rem;z-index:10}\n.site-header,main,footer{width:min(100%,70rem);margin-inline:auto;padding:clamp(1rem,4vw,2rem)}\n.site-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space)}\nnav{display:flex;flex-wrap:wrap;gap:var(--space)}\n.brand{font-weight:700}\n.hero{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}\nh1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.15;max-width:18ch}\np{max-width:65ch}\n.eyebrow{color:var(--muted)}\nsection{margin-block:2rem;scroll-margin-top:1rem}\n.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--space)}\n.card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:1.3rem;box-shadow:0 .7rem 2rem #0005;transition:transform 150ms ease}\n.card:hover{transform:translateY(-3px)}\n.button,button{display:inline-block;background:var(--accent);color:var(--bg);padding:.7rem 1rem;border:0;border-radius:.6rem;font:inherit;font-weight:700}\nlabel{display:block;margin-block-start:1rem}\ninput,textarea{display:block;width:100%;max-width:38rem;padding:.7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--panel);color:var(--text);font:inherit}\nbutton{margin-block-start:1rem}\nfooter{color:var(--muted)}\n@media(min-width:48rem){.hero{grid-template-columns:2fr 1fr}}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}\n@media print{body{background:white;color:black}.site-header,form,.skip{display:none}.card{box-shadow:none;border:1px solid black}a{color:black}footer{color:black}}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "The supplied HTML already has semantic content and local assets.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Match the required selector and property in the right context. Check units, cascade order and media-query scope.\n\nRequired structure: :root: --bg: #19171c; :root: --panel: #29252e; :root: --text: #f5eef3; :root: --accent: #ffb4cc; :root: --space: 1rem; *: box-sizing: border-box; body: background: var(--bg); body: color: var(--text); body: font-family: system-ui,sans-serif; body: line-height: 1.6; .cards: display: grid; .cards: grid-template-columns; .cards: gap: var(--space); .card: background: var(--panel); .card: border-radius: 1rem; .card: padding: 1.3rem; a:focus-visible: outline: 3px solid var(--accent); button:focus-visible: outline: 3px solid var(--accent); .site-header: display: flex; .site-header: flex-wrap: wrap; nav: display: flex; nav: flex-wrap: wrap; img: max-width: 100%; img: height: auto; .hero: grid-template-columns: 1fr; .hero: grid-template-columns: 2fr 1fr; h1: font-size; .skip:focus: top: 1rem; input: width: 100%; textarea: font: inherit; .card: transition: none; .card:hover: transform: none; html: scroll-behavior: auto; body: background: white; form: display: none",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Place preference/print overrides after the base declarations.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nPassing declaration checks is not a full computed-style, contrast, or browser-conformance audit.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Export all companions and review keyboard, zoom, narrow layout, motion, and print.\n\nYou built a complete offline responsive portfolio with a coherent palette, adaptable layout, visible keyboard states, and alternate motion/print presentations.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    }
+  }
+}

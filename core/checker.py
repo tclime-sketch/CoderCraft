@@ -66,7 +66,9 @@ def check(language: str, lesson: Lesson, source: str, cancel: threading.Event | 
             result = runner_for(language).run(
                 source, directory, test.get("stdin", ""), test.get("assertions", ""), cancel)
             if result.status != "ok":
-                return run_failure(result, language)
+                failure = run_failure(result, language)
+                failure.test_index = index + 1
+                return failure
             outputs.append(result.stdout)
             # Mastery requires the exact output, including trailing whitespace and
             # the final newline. Only CRLF platform line endings are normalized.
@@ -80,7 +82,8 @@ def check(language: str, lesson: Lesson, source: str, cancel: threading.Event | 
                                    test["stdout"], difference,
                                    [tr("strict_output_note"),
                                     tr("escaped_expected", value=repr(test["stdout"])),
-                                    tr("escaped_actual", value=repr(result.stdout))] if strict else [])
+                                     tr("escaped_actual", value=repr(result.stdout))] if strict else [],
+                                   test_index=index + 1)
     return CheckResult("success", lesson.exercise["why"], "".join(outputs))
 
 

@@ -7,12 +7,12 @@
 **A little code. A little closer.**
 
 A calm, local-first desktop school for learning to code by building real things.<br>
-Nine complete courses · real checks · offline progress · no account required.
+Nine complete courses · real checks · a gentle guide · no account required.
 
 [![Latest release](https://img.shields.io/github/v/release/tclime-sketch/CoderCraft?style=for-the-badge&label=release&color=e8b3bd&labelColor=211d24)](https://github.com/tclime-sketch/CoderCraft/releases/latest)
 ![Windows · Linux](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-e8b3bd?style=for-the-badge&labelColor=211d24)
-![Nine courses · 241 lessons](https://img.shields.io/badge/curriculum-9%20courses%20%C2%B7%20241%20lessons-e8b3bd?style=for-the-badge&labelColor=211d24)
-![Tests](https://img.shields.io/badge/tests-934%20passing-e8b3bd?style=for-the-badge&labelColor=211d24)
+![Nine courses](https://img.shields.io/badge/curriculum-9%20courses%20%C2%B7%20241%20lessons-e8b3bd?style=for-the-badge&labelColor=211d24)
+![Tests](https://img.shields.io/badge/tests-1000%2B%20passing-e8b3bd?style=for-the-badge&labelColor=211d24)
 ![Local-first](https://img.shields.io/badge/local--first-offline%20%26%20private-e8b3bd?style=for-the-badge&labelColor=211d24)
 
 </div>
@@ -31,9 +31,10 @@ Nine complete courses · real checks · offline progress · no account required.
 - **Learn by building.** Every course ends in a real project you can run, export and keep — from a Tkinter desktop app and a native Assembly calculator to a responsive portfolio site.
 - **Nine courses, one quiet workspace.** Python, C, C++, C#, Rust, HTML, CSS, JavaScript and x86-64 Assembly share the same calm, guided interface.
 - **241 lessons · 54 levels · 482 annotated examples.** Every lesson bundles clear theory, two annotated examples, common mistakes, three hints, a reference solution and automatic checks.
+- **Sable walks you through it.** When you're stuck, Sable offers ten gentle, predefined questions for the current exercise — then a redo check where you prove you got it on your own.
 - **A real endgame.** Complete the seven core courses to light the constellation, then replay anything in Mastery mode, take on a fresh weekly challenge, and climb endless ranks.
 - **Local-first by design.** No account, telemetry, AI, HTTP clients or runtime update checks. Progress lives in a local SQLite database; lessons, fonts, icons, logos, screenshots and checks are bundled with the app.
-- **Practice, not guesswork.** **Understand → Explore → Try** guides you from the idea to predicting examples to editing real starter code with immediate feedback.
+- **Made to feel calm.** Light and dark modes, smooth motion, optional UI sounds, and optional “Quiet Orbit” ambient music — all local, all opt-in where it matters.
 
 ## Gallery
 
@@ -48,35 +49,51 @@ Nine complete courses · real checks · offline progress · no account required.
   </tr>
 </table>
 
+## New in 0.8.0 — Sable, atmosphere & polish
+
+Version **0.8.0** is a comfort-and-guidance release: it makes Codercraft easier to learn in, easier to trust, and easier to come back to.
+
+| What's new | What it means |
+|---|---|
+| **Sable, “I Walk You Through”** | A small moon-snake guide opens right beside the lesson. It offers 10 predefined, progressively revealing questions for the current exercise — from a small nudge to a fully worked explanation. |
+| **Make Sure You Got It** | After the walkthrough, Sable asks you to rebuild the exercise yourself. You get 10 graded attempts with evidence-based feedback; if you need help, Sable offers 5 progressively clearer hints (the last is the most obvious). |
+| **Light & dark mode** | Switch appearance from the header or About. The theme restyles live without rebuilding your page. |
+| **Smooth motion** | Softer transitions, animated progress, and calmer UI movement. Reduced Motion is always available and disables/stops animations. |
+| **UI sounds** | Optional, short, local interface sounds (off by default). No network, no music samples — just small cues. |
+| **Quiet Orbit** | Optional original ambient background music, bundled locally and looped in-app with volume control. |
+| **UI refresh** | Cleaner library/search flow, course switching, keyboard navigation, editor status/save cues, and layout refinements across the app. |
+
+Sable is intentionally honest: its questions and hints are **authored ahead of time**, not generated at runtime. No AI, no network calls, no hidden solution leak during the redo check. See [WALKTHROUGH.md](WALKTHROUGH.md) for the full behavior.
+
 ## New in 0.7.0 — JavaScript & Assembly
 
-Version **0.7.0** adds two complete 24-lesson courses to the published Windows and Linux downloads. Existing progress, seven-course prestige unlocks, stars, Mastery journeys, weekly rewards and all earlier courses are preserved.
+Version **0.7.0** added two complete 24-lesson courses. Existing progress, seven-course prestige unlocks, stars, Mastery journeys, weekly rewards and all earlier courses are preserved.
 
-| New course | What you learn | Capstone you build |
+| Course | What you learn | Capstone you build |
 |---|---|---|
 | **JavaScript** | Console output, values, conditions, loops, functions, arrays, objects, JSON, files, CommonJS modules, callbacks, promises, `async`/`await` and classes. | **Moon Tasks** — an exportable Node.js command-line organizer with `model.cjs`, `format.cjs` and `storage.cjs`, built across four checkpoints. |
 | **Assembly (x86-64 NASM)** | Registers, `mov`, signed arithmetic, `imul`/`idiv`, flags, branches, loops, qword memory, bit masks, shifts, helpers, stack discipline, and Linux SysV / Windows x64 calling conventions. | **Moon Budget** — a native console calculator assembled with NASM and linked to a C caller, exported with build instructions for both Linux and Windows. |
 
-Both new courses ship with their own logos, syntax highlighting, exercise checks, weekly-challenge templates and exportable capstone projects. They award ordinary lesson XP and completion history but **do not add new prestige requirements**.
+Both courses ship with their own logos, syntax highlighting, exercise checks, weekly-challenge templates and exportable capstone projects. They award ordinary lesson XP and completion history but **do not add new prestige requirements**.
 
 ## Download & install
 
 [![Open the latest release](https://img.shields.io/badge/GitHub%20Releases-latest%20downloads-e8b3bd?style=for-the-badge&logo=github&logoColor=white&labelColor=211d24)](https://github.com/tclime-sketch/CoderCraft/releases/latest)
 
-The **latest release** contains both desktop builds, checksums, complete source, a nine-course curriculum backup, the README and release notes.
+The **latest release** contains desktop builds (when available), checksums, complete source, a nine-course curriculum backup, the README and release notes.
 
 | File | What it is |
 |---|---|
-| `Codercraft-0.7.0-windows-x86_64.zip` | Windows 10/11 x64 portable app (Python, Qt, Tcl/Tk and all nine courses included). |
-| `Codercraft-0.7.0-x86_64.AppImage` | Linux x86_64 desktop app (Python, Qt, Tcl/Tk and all nine courses included). |
-| `Codercraft-0.7.0-source.zip` | Complete source, tests, exercises, curriculum, assets and packaging scripts. |
-| `Codercraft-0.7.0-nine-course-curricula.zip` | Full content catalogs for review/backup — not an independently runnable update for older engines. |
+| `Codercraft-0.8.0-windows-x86_64.zip` | Windows 10/11 x64 portable app (Python, Qt, Tcl/Tk and all nine courses included). |
+| `Codercraft-0.8.0-x86_64.AppImage` | Linux x86_64 desktop app (Python, Qt, Tcl/Tk and all nine courses included). |
+| `Codercraft-0.8.0-source.zip` | Complete source, tests, exercises, curriculum, assets and packaging scripts. |
+| `Codercraft-0.8.0-nine-course-curricula.zip` | Full content catalogs for review/backup — not an independently runnable update for older engines. |
 
 Compare each platform download with its adjacent `.sha256` file.
 
 ### Windows 10/11 x64
 
-1. Download `Codercraft-0.7.0-windows-x86_64.zip` from the release.
+1. Download `Codercraft-0.8.0-windows-x86_64.zip` from the release.
 2. Extract **all** files to a writable folder.
 3. Open `Codercraft.exe` beside the `runtime` and `app` folders.
 
@@ -85,20 +102,20 @@ The portable package needs no Python or pip on the target machine, no administra
 > **Unsigned build:** SmartScreen may warn about an unrecognized publisher. No signing or external audit is claimed. Verify downloads you trust rather than treating the warning as proof of safety.
 
 ```powershell
-Get-FileHash .\Codercraft-0.7.0-windows-x86_64.zip -Algorithm SHA256
+Get-FileHash .\Codercraft-0.8.0-windows-x86_64.zip -Algorithm SHA256
 ```
 
 ### Linux x86_64
 
 ```bash
-chmod +x Codercraft-0.7.0-x86_64.AppImage
-./Codercraft-0.7.0-x86_64.AppImage
+chmod +x Codercraft-0.8.0-x86_64.AppImage
+./Codercraft-0.8.0-x86_64.AppImage
 ```
 
-No Python, pip, Qt, Tkinter or internet connection is needed at runtime. On systems without usable FUSE, run `APPIMAGE_EXTRACT_AND_RUN=1 ./Codercraft-0.7.0-x86_64.AppImage`. To check the download:
+No Python, pip, Qt, Tkinter or internet connection is needed at runtime. On systems without usable FUSE, run `APPIMAGE_EXTRACT_AND_RUN=1 ./Codercraft-0.8.0-x86_64.AppImage`. To check the download:
 
 ```bash
-sha256sum -c Codercraft-0.7.0-x86_64.AppImage.sha256
+sha256sum -c Codercraft-0.8.0-x86_64.AppImage.sha256
 ```
 
 Target: **x86_64 Linux with glibc 2.34+**, a graphical desktop and the standard graphics/font libraries. Qt's X11 backend also needs XCB/XKB libraries such as `libxcb-cursor0` and `libxkbcommon-x11-0` on Debian/Ubuntu; Wayland uses Qt's bundled Wayland plugin. Testing on one machine does not guarantee coverage for every distribution.
@@ -126,9 +143,21 @@ Lessons remain readable without optional toolchains; missing tools show clear se
 1. **Resume or choose.** Use **Continue where you left off** for a one-click return to your next exercise, or explore the nine course cards.
 2. **Follow the trail.** Each course winds through six levels. Future levels unlock one small step at a time, while Projects gives you non-linear access to checkpoints.
 3. **Understand → Explore → Try.** Preview the task, predict what each example does, run it, and compare before editing your own starter code.
-4. **Get unstuck gently.** Reveal up to three increasingly specific hints, then compare with the reference solution after the third, and explain mistakes in plain language.
-5. **Check real behavior.** Python, JavaScript, C, C++, C#, Rust and Assembly exercises are built to execute real code when their optional toolchain is present; HTML/CSS exercises are parsed structurally and never executed. Limitations are stated in the app — checks are not a full browser or accessibility audit.
-6. **Keep what you build.** Press **Run & check** (`Ctrl+Enter`), then export your final project as source — including local companion files for multi-file JavaScript, Assembly, Python and web projects — and run it independently.
+4. **Ask Sable.** Tap the snake at the bottom of a lesson to open a small in-app guide with 10 predefined questions for that exact exercise. It starts with a nudge and builds up to a fully worked explanation.
+5. **Prove you got it.** After the walkthrough, rebuild the exercise on your own. Sable can still offer 5 progressive hints during the redo, but the full worked solution stays hidden.
+6. **Check real behavior.** Python, JavaScript, C, C++, C#, Rust and Assembly exercises execute real code when their optional toolchain is present; HTML/CSS exercises are parsed structurally and never executed. Limitations are stated in the app — checks are not a full browser or accessibility audit.
+7. **Keep what you build.** Press **Run & check** (`Ctrl+Enter`), then export your final project as source — including local companion files for multi-file JavaScript, Assembly, Python and web projects — and run it independently.
+
+### Sable's walkthrough (honest by design)
+
+- **10 predefined questions per exercise** (241 guides / 2,410 questions total), authored ahead of time — no generation, no model, no network.
+- **Compact anchored panel** inside the app (not a separate window), closeable without losing lesson place.
+- **Redo check:** 10 graded attempts, evidence-based feedback, and no full solution leak.
+- **5 redo hints** available during the check, from small nudge to most obvious; revealed hints persist across attempts/restarts.
+- **After 10 failures:** re-read the lesson and pass a fresh rebuild before reopening the guide.
+- **Safe for progress:** walkthrough state is stored separately and never overwrites ordinary drafts or earned XP/completion.
+
+See [WALKTHROUGH.md](WALKTHROUGH.md) for details.
 
 ### Exportable capstones at a glance
 
@@ -187,13 +216,13 @@ XP earned after the seven-course unlock advances through **Twilight, Midnight, M
 
 ## Progress, data & safety
 
-- **Where progress lives:** Windows `%LOCALAPPDATA%\Codercraft`; Linux `$XDG_DATA_HOME/Codercraft` (normally `~/.local/share/Codercraft/progress.sqlite3`). Progress, drafts, hints, per-course completion, active course, XP, streak days and reduced-motion preference live in transactional SQLite.
+- **Where progress lives:** Windows `%LOCALAPPDATA%\Codercraft`; Linux `$XDG_DATA_HOME/Codercraft` (normally `~/.local/share/Codercraft/progress.sqlite3`). Progress, drafts, hints, per-course completion, active course, XP, streak days, appearance preferences and walkthrough state live in transactional SQLite.
 - **Backups:** Close the app and back up the entire `Codercraft` data folder, including any SQLite journal files. The app never writes progress into its installation.
 - **Preserved history:** Ordinary checks never award repeat XP; bonuses use their own transactional idempotent ledger. A streak reflects new ordinary completions or successful Mastery/weekly activity on consecutive local days. Reopening yesterday's work doesn't rewrite history.
-- **Existing data:** Earlier data directories migrate automatically to `Codercraft` on first launch, preserving progress and custom packs. If both old and new directories exist, the new one is used without merging or overwriting either. The additive v1 → v2 database migration preserves every ordinary lesson row and creates `progress-v1-backup.sqlite3`; no completion, XP, draft or hint counter is reset.
+- **Existing data:** Earlier data directories migrate automatically to `Codercraft` on first launch, preserving progress and custom packs. If both old and new directories exist, the new one is used without merging or overwriting either. Additive database migrations preserve ordinary lesson rows and create backups; no completion, XP, draft or hint counter is reset.
 - **No network runtime:** No accounts, telemetry, AI, HTTP clients or update checks. Fonts, icons, lessons, validation and diagnostics are local.
 - **Code runs with your permissions, not inside a security sandbox.** Temporary folders and timeouts do not prevent code from reading or changing files, starting processes or using the network. Only run code you trust. Python/native runs are limited to 10 seconds; compilation to 45 seconds per test; output to 256 KiB; exercise source to 512 KiB. Cancellation and POSIX process-group termination clean up child processes; Windows uses `taskkill`. HTML/CSS are never executed.
-- **Motion:** Decorative UI uses no persistent animation timer. Static stars and haze use vector painting; hover, fades and the current step's short pulse use brief Qt animations. A visible active Mastery attempt updates its countdown once per second and stops on navigation or completion. Reduced motion is available in About; glass is layered RGBA with no native compositor blur requirement.
+- **Motion & sound:** Decorative motion uses brief Qt animations; Reduced Motion disables/stops animations. UI sounds and ambient music are opt-in, local, and can be turned off at any time.
 
 ## Run from source
 
@@ -216,10 +245,10 @@ python -m pytest -q
 QT_QPA_PLATFORM=offscreen python main.py --smoke-test --screenshot home.png
 ```
 
-**934 tests passed** before the 0.7.0 release. Tests cover every reference solution and example, unfinished starters, malformed data, course discovery, missing tools, compile failures, timeouts, cancellation, output flooding, syntax/source checks, HTML/CSS rules, progress/streaks, prestige, Mastery, weekly variations, packaging and GUI flows. Local AppImage verification also executes all 241 reference solutions and 482 annotated examples on Linux for installed toolchains, including JavaScript and Assembly.
+The suite covers reference solutions and examples, unfinished starters, malformed data, course discovery, missing tools, compile failures, timeouts, cancellation, output flooding, syntax/source checks, HTML/CSS rules, progress/streaks, prestige, Mastery, weekly variations, walkthroughs, UI behavior, packaging and GUI flows.
 
 <details>
-<summary><strong>Build both desktop editions and verify artifacts</strong></summary>
+<summary><strong>Build desktop editions and verify artifacts</strong></summary>
 
 ### Windows portable edition
 
@@ -238,12 +267,10 @@ On x86_64 Linux with Python 3.12+:
 
 ```bash
 python3 packaging/build_appimage.py
-python3 packaging/verify_appimage.py dist/Codercraft-0.7.0-x86_64.AppImage
+python3 packaging/verify_appimage.py dist/Codercraft-0.8.0-x86_64.AppImage
 ```
 
-Build-time internet access downloads checksum-verified standalone CPython, AppImage tooling and pinned Python dependencies; **the app itself makes no network requests**. Build tools run with extraction mode and don't require FUSE. `.build/` holds the build runtime; `dist/` holds artifacts and checksums. The builder refuses a changed upstream checksum rather than trusting it. Store-specific AppStream validation is skipped until a real homepage exists; none is fabricated.
-
-GitHub Actions builds Linux and Windows independently on every `v*` version tag. On success it publishes one release containing both platforms, checksums, source, curriculum backup, README and release notes — only after both builds and packaged checks pass. The Linux artifact is `dist/Codercraft-0.7.0-x86_64.AppImage`.
+Build-time internet access downloads checksum-verified standalone CPython, AppImage tooling and pinned Python dependencies; **the app itself makes no network requests**. Build tools run with extraction mode and don't require FUSE. `.build/` holds the build runtime; `dist/` holds artifacts and checksums. The builder refuses a changed upstream checksum rather than trusting it.
 
 </details>
 
@@ -257,6 +284,7 @@ core/
   models.py                Course/lesson/result data objects
   runners/                 Python, C, C++, C#, Rust, markup, JS, NASM, processes
   checker.py               Source rules, tests, stdout diff
+  walkthrough.py           Static Sable guides and evidence-based redo diagnostics
   source_checks.py         Python AST and comment-aware source requirements
   source_export.py         Safe project ZIP exports with authored companions
   markup_checks.py         HTML structure and parsed CSS requirements
@@ -269,13 +297,16 @@ ui/
   home.py, learn.py        Resume dashboard and winding course trail
   level.py                 Vertical lesson stepper with direct next actions
   lesson.py, exercise.py   Core reading/practice loop
+  walkthrough.py           Sable's anchored in-app guide panel
   projects.py, progress.py Project checkpoints and learning history
   about.py, setup_guide.py Local help
   celebration.py           Full-moon finishing moment
   main_window.py           Navigation and background workers
-  widgets/                 Cards, vector moon, editor, feedback, motion
-assets/                    Original vector icon, fonts, language logos, screenshots
-data/lessons/<course>/     Course manifests, weekly templates and lesson JSON
+  appearance.py            Light/dark theme resolution and live restyling
+  sounds.py, music.py      Optional local UI sounds and ambient music
+  widgets/                 Cards, moon, snake, editor, feedback, motion
+assets/                    Original icon, fonts, logos, screenshots, music, sounds
+data/lessons/<course>/     Course manifests, lesson JSON, weekly templates, guides
 tests/                     Engine, curriculum, subprocess, packaging and UI tests
 packaging/                 AppImage/Windows builders, verifiers, course authoring
 ```
@@ -332,34 +363,18 @@ A complete minimal lesson, `hello.json`:
 }
 ```
 
-Author the other three lessons with distinct IDs and genuine exercises, or embed complete lesson objects in the manifest's `lessons` array (the same validation applies). Don't mix renamed IDs into an existing course. Standard courses have six levels of 4–8 lessons each; theory is limited to roughly 200 words and examples must number 2–3. An optional lesson `project` string places it in Projects, and exercise `export_name`/`companion_files` define portable ZIP exports.
-
-Weekly-compatible courses may provide `weekly.json` beside their lessons:
-
-```json
-{"templates": [{"lesson": "for-loops", "generator": "range_sum"}]}
-```
-
-The referenced lesson must already implement the generator's contract. Audited generators: `range_sum`, `study_planner`, `unique_words`, `threshold_count`, `assembly_sum`, `html_outline` and `css_spacing`. Look at the shipped templates for exact contracts. Generation reuses starter, solution, rules and hints; markup variation updates instructions, answer and structural rules together. New generators need a reviewed oracle; arbitrary template code is never executed to compute answers.
-
-Checks:
-
-- `{"type":"ast","node":"For","description":"a for loop"}` requires a real Python AST node, not text in a comment.
-- `{"type":"regex","pattern":"\\bfor\\s*\\(","description":"a for loop"}` checks comment/string-stripped C-family source.
-- Tests supply `stdin` and exact `stdout`; platform newlines and a final newline are normalized, but meaningful spaces remain significant.
-- Python assertions import the learner module as `learner`; use the main guard to avoid opening a GUI during import.
-- C/C++ `assertions` are native statements run in a separate translation unit that includes the learner's source with its demo `main` renamed. C#'s generated checkpoint class calls public helpers (`Expect(Program.Answer()==7);`); Rust wrappers include the source so private helpers remain testable.
-- Assembly assertions call `solve(a, b)` directly in a generated C harness linked to your NASM function.
-- HTML rules support tags/attributes/text/nesting/labels/unique IDs/fragment targets/heading order; CSS rules match parsed properties, values, selectors and at-rule contexts. These are instructional checks, not browser rendering or accessibility certification.
-
-All interface copy belongs in `strings.py`; curriculum copy belongs in the course JSON so future interface locales won't require layout edits.
+Executable course tests can include `stdin`, `stdout`, `source`, `files` and `assertions` (also `sketch`/`sketch_png` for Python). HTML structure is checked in order and self-closing forms are normalized. CSS rule blocks use the same `{ ... }` format as the bundled course. Reference solutions and examples must pass the course's own checks. Re-validate after every edit.
 
 </details>
 
-## Design & licenses
+## Contributing & license
 
-Codercraft's visual language is an original QWidget implementation inspired by the dark rose-glass surfaces, 26px rounded panels, top-edge shine, pill navigation, tonal groups and short motion of DarkShadowShell's QML (`Card.qml`, `WPal.qml`, `Rail.qml`, `Theme.qml`, `HomePage.qml`). Its moon art and implementation are original. The app icon is an original engraved tortoise on a rose tile, styled after the ArtCraft Craft Apps icon lineup (<https://getartcraft.com/apps>): a flat rounded-square color field with a black-and-white copperplate-style animal engraving. Palette and layout details are documented in `UPDATE_0.3.md` and `config.py`.
+- Open a **Course / Lesson issue** for bugs in lessons, hints, checks, examples, diagnostics or packaging.
+- Keep lessons short, concrete and beginner-friendly. Every new/changed reference solution and example must pass local checks.
+- External tools are optional; missing tools should produce clear guidance, not crashes.
+- No proprietary art assets, trademarked logos or external services. HTML/CSS remain structural; export checks remain honest.
 
-Bundled language logos in `assets/languages/` (except the original Assembly chip badge) come from Devicon v2.17.0; see `THIRD_PARTY_NOTICES.md` and `assets/languages/LICENSE`. Bundled fonts (Google Sans Code, Google Sans Flex) include their OFL licenses under `assets/fonts/`. PySide6/Qt are dynamically linked and distributed under their applicable LGPL/GPL/commercial terms; preserve bundled notices when redistributing.
+Licensed under **GPL-3.0-or-later** (`SPDX-License-Identifier: GPL-3.0-or-later`). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for bundled fonts, the app icon and desktop/AppImage components. Codercraft is not affiliated with Python, Rust, Microsoft, Oracle, the C++ Standards Committee, the Qt Company, or any other language/tool vendor.
 
-Historical release notes: [`UPDATE_0.7.md`](UPDATE_0.7.md) · `UPDATE_0.6.md` · `UPDATE_0.5.md` · `UPDATE_0.4.md` · `UPDATE_0.3.md`.
+---
+<div align="center"><sub>Made with care for people who like learning in small, quiet steps.</sub></div>

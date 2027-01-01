@@ -22,6 +22,7 @@ class ProgressStore:
         path = self.directory / "progress.sqlite3"
         existed = path.exists()
         self.db = sqlite3.connect(path, timeout=5)
+        self.session_id = uuid.uuid4().hex
         self.db.execute("PRAGMA journal_mode=WAL")
         version = self.db.execute("PRAGMA user_version").fetchone()[0]
         if version > 2:
@@ -67,6 +68,15 @@ class ProgressStore:
             CREATE TABLE IF NOT EXISTS weekly_challenges(
                 week TEXT PRIMARY KEY, course TEXT NOT NULL, lesson TEXT NOT NULL,
                 payload TEXT NOT NULL, completed TEXT, draft TEXT, hints INTEGER NOT NULL DEFAULT 0);
+            CREATE TABLE IF NOT EXISTS walkthroughs(
+                course TEXT NOT NULL, lesson TEXT NOT NULL, content_key TEXT NOT NULL,
+                phase TEXT NOT NULL, question INTEGER NOT NULL DEFAULT 0,
+                attempts INTEGER NOT NULL DEFAULT 0, draft TEXT NOT NULL DEFAULT '',
+                pending TEXT, owner TEXT, feedback TEXT NOT NULL DEFAULT '{}',
+                PRIMARY KEY(course,lesson));
+            CREATE TABLE IF NOT EXISTS walkthrough_hints(
+                course TEXT NOT NULL, lesson TEXT NOT NULL, revealed INTEGER NOT NULL DEFAULT 0,
+                PRIMARY KEY(course,lesson));
             PRAGMA user_version=2;
             COMMIT;
         """)
@@ -84,6 +94,9 @@ class ProgressStore:
             "SELECT lesson FROM lessons WHERE course=? AND completed IS NOT NULL", (course,))}
 
     def complete(self, course: str, lesson: str, today: date | None = None) -> bool:
+        guide = self.walkthrough(course, lesson)
+        if guide and guide["phase"] in {"guide", "check", "reread", "practice"}:
+            return False
         day = (today or date.today()).isoformat()
         with self.db:
             self.db.execute("INSERT OR IGNORE INTO lessons(course,lesson) VALUES(?,?)", (course, lesson))
@@ -92,7 +105,123 @@ class ProgressStore:
                 (day, course, lesson))
             if cursor.rowcount:
                 self.db.execute("INSERT OR IGNORE INTO activity VALUES(?)", (day,))
-            return bool(cursor.rowcount)
+        return bool(cursor.rowcount)
+
+    def walkthrough(self, course, lesson):
+        names = ("content_key", "phase", "question", "attempts", "draft", "pending", "owner", "feedback")
+        row = self.db.execute(
+            "SELECT content_key,phase,question,attempts,draft,pending,owner,feedback "
+            "FROM walkthroughs WHERE course=? AND lesson=?", (course, lesson)).fetchone()
+        if not row:
+            return None
+        state = dict(zip(names, row))
+        # A previous process did not finish grading. Refund only its ungraded
+        # reservation; confirmed failures and recovery locks stay persisted.
+        if state["pending"] and state["owner"] != self.session_id:
+            with self.db:
+                self.db.execute("UPDATE walkthroughs SET attempts=MAX(0,attempts-1),pending=NULL,owner=NULL "
+                                "WHERE course=? AND lesson=? AND pending=?",
+                                (course, lesson, state["pending"]))
+            return self.walkthrough(course, lesson)
+        state["feedback"] = json.loads(state["feedback"])
+        hints = self.db.execute("SELECT revealed FROM walkthrough_hints WHERE course=? AND lesson=?",
+                                (course, lesson)).fetchone()
+        state["check_hints"] = hints[0] if hints else 0
+        return state
+
+    def start_walkthrough(self, course, lesson, key, starter):
+        state = self.walkthrough(course, lesson)
+        if state and state["content_key"] == key:
+            if state["phase"] in {"reread", "practice"}:
+                raise ValueError("Re-read and rebuild before reopening the guide")
+            if state["phase"] in {"guide", "check"}:
+                return state
+        with self.db:
+            self.db.execute("""
+                INSERT INTO walkthroughs(course,lesson,content_key,phase,draft)
+                VALUES(?,?,?,'guide',?)
+                ON CONFLICT(course,lesson) DO UPDATE SET
+                    content_key=excluded.content_key,phase='guide',question=0,
+                    attempts=0,draft=excluded.draft,pending=NULL,owner=NULL,feedback='{}'
+            """, (course, lesson, key, starter))
+            self.db.execute("DELETE FROM walkthrough_hints WHERE course=? AND lesson=?", (course, lesson))
+        return self.walkthrough(course, lesson)
+
+    def walkthrough_question(self, course, lesson, question):
+        state = self.walkthrough(course, lesson)
+        if (not state or state["phase"] != "guide" or not 1 <= question <= 10
+                or question > state["question"] + 1):
+            raise ValueError("Questions must be opened in order")
+        with self.db:
+            self.db.execute("UPDATE walkthroughs SET question=MAX(question,?) WHERE course=? AND lesson=?",
+                            (question, course, lesson))
+        return self.walkthrough(course, lesson)
+
+    def start_walkthrough_check(self, course, lesson, starter):
+        state = self.walkthrough(course, lesson)
+        if not state or state["phase"] != "guide" or state["question"] != 10:
+            raise ValueError("Finish the ten questions first")
+        with self.db:
+            self.db.execute("UPDATE walkthroughs SET phase='check',draft=?,feedback='{}' "
+                            "WHERE course=? AND lesson=?", (starter, course, lesson))
+            self.db.execute("DELETE FROM walkthrough_hints WHERE course=? AND lesson=?", (course, lesson))
+        return self.walkthrough(course, lesson)
+
+    def walkthrough_hint(self, course, lesson, number):
+        state = self.walkthrough(course, lesson)
+        if (not state or state["phase"] != "check" or state["pending"]
+                or not 1 <= number <= 5 or number > state["check_hints"] + 1):
+            raise ValueError("Five check hints must be opened in order")
+        with self.db:
+            self.db.execute("""
+                INSERT INTO walkthrough_hints(course,lesson,revealed) VALUES(?,?,?)
+                ON CONFLICT(course,lesson) DO UPDATE SET revealed=MAX(revealed,excluded.revealed)
+            """, (course, lesson, number))
+        return self.walkthrough(course, lesson)
+
+    def save_walkthrough_draft(self, course, lesson, draft):
+        with self.db:
+            self.db.execute("UPDATE walkthroughs SET draft=? WHERE course=? AND lesson=? "
+                            "AND phase IN ('check','practice')", (draft, course, lesson))
+
+    def reserve_walkthrough_attempt(self, course, lesson):
+        token = uuid.uuid4().hex
+        with self.db:
+            changed = self.db.execute(
+                "UPDATE walkthroughs SET attempts=attempts+1,pending=?,owner=? "
+                "WHERE course=? AND lesson=? AND phase='check' AND attempts<10 AND pending IS NULL",
+                (token, self.session_id, course, lesson))
+            if changed.rowcount != 1:
+                raise ValueError("No independent-check attempt is available")
+        return token
+
+    def finish_walkthrough_attempt(self, course, lesson, token, status, feedback):
+        from core.walkthrough import UNCHARGED
+        state = self.walkthrough(course, lesson)
+        if not state or state["pending"] != token or state["phase"] != "check":
+            return None  # Late or duplicate callback cannot spend another attempt.
+        attempts = state["attempts"] - int(status in UNCHARGED)
+        phase = "passed" if status == "success" else "reread" if attempts >= 10 else "check"
+        with self.db:
+            self.db.execute(
+                "UPDATE walkthroughs SET phase=?,attempts=?,pending=NULL,owner=NULL,feedback=? "
+                "WHERE course=? AND lesson=? AND pending=?",
+                (phase, attempts, json.dumps(feedback), course, lesson, token))
+        return self.walkthrough(course, lesson)
+
+    def acknowledge_walkthrough_read(self, course, lesson, starter):
+        state = self.walkthrough(course, lesson)
+        if not state or state["phase"] != "reread":
+            raise ValueError("A re-read is not pending")
+        with self.db:
+            self.db.execute("UPDATE walkthroughs SET phase='practice',draft=?,feedback='{}' "
+                            "WHERE course=? AND lesson=?", (starter, course, lesson))
+
+    def finish_walkthrough_practice(self, course, lesson):
+        with self.db:
+            changed = self.db.execute("UPDATE walkthroughs SET phase='ready',feedback='{}' "
+                                      "WHERE course=? AND lesson=? AND phase='practice'", (course, lesson))
+        return changed.rowcount == 1
 
     def draft(self, course: str, lesson: str) -> tuple[str | None, int]:
         row = self.db.execute("SELECT draft,hints FROM lessons WHERE course=? AND lesson=?", (course, lesson)).fetchone()

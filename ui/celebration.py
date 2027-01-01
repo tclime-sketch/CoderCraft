@@ -4,13 +4,14 @@ from config import MUTED, BG
 from strings import tr
 from ui.theme import label, button, column, eyebrow
 from ui.widgets.moon import Moon
+from ui.appearance import set_style
 
 
 class Celebration(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setWindowTitle(tr("app"))
-        self.setStyleSheet(f"QDialog {{ background: {BG}; }}")
+        set_style(self, f"QDialog {{ background: {BG}; }}")
         box = column(self, 60, 22)
         box.addStretch()
         box.addWidget(eyebrow(tr("full_moon").upper()), alignment=Qt.AlignmentFlag.AlignCenter)

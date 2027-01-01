@@ -1,0 +1,2094 @@
+{
+  "version": 1,
+  "language": "html",
+  "lessons": {
+    "document": {
+      "content_key": "75eed5f8757884ce87538007e9abb150ebcad79654f530b92cce16e4a74c0fa7",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Give a page its document structure”?",
+          "answer": "Keep visible content inside body.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Create a full HTML document with doctype, html lang=en, head containing title Moon Notes and meta charset=utf-8, and body containing h1 Hello, moon!.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "HTML describes meaning and structure, not a series of drawing commands. A browser reads elements and attributes to build a document tree. Most elements have opening and closing tags; void elements such as meta and img don't contain children.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Put title and charset inside head.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• the HTML doctype\n• html with lang=en\n• title inside head\n• title containing Moon Notes\n• meta with charset=utf-8\n• h1 inside body\n• h1 containing Hello, moon!\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Use h1 for the visible greeting, not another title element.\n\nYour page has a clear document skeleton and language metadata.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't place visible page content inside head.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nUse h1 for the visible greeting, not another title element.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Moon Notes</title>\n\n</head>\n<body>"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Your page has a clear document skeleton and language metadata.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Moon Notes</title>\n\n</head>\n<body>\n<h1>Hello, moon!</h1>\n</body>\n</html>\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Keep visible content inside body.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: the HTML doctype; html with lang=en; title inside head; title containing Moon Notes; meta with charset=utf-8; h1 inside body; h1 containing Hello, moon!",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Put title and charset inside head.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nDon't place visible page content inside head.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Use h1 for the visible greeting, not another title element.\n\nYour page has a clear document skeleton and language metadata.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "headings": {
+      "content_key": "a9e0c0466924bd5e54215c18fcefca51974e7e894faa750531b4b7510f8531ac",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Headings describe an outline”?",
+          "answer": "Start with one h1.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Write h1 Moon Notes, h2 Tonight, a paragraph about reading, and h3 One small step. Keep that heading order.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Use h1 for the main subject, h2 for its sections, and h3 for subsections. Choose by hierarchy rather than by font size; CSS can adjust appearance later. Paragraphs use p and remain separate structural blocks.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Tonight is a section, so use h2.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• h1 containing Moon Notes\n• h2 containing Tonight\n• p containing read\n• h3 containing One small step\n• headings beginning at h1 without upward level skips\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<h1>Moon Notes</h1><h2>Tonight</h2><p>Read one chapter.</p><h3>One small step</h3>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "A subsection below it uses h3.\n\nThe page outline expresses relationships independently of styling.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't use headings merely to make text larger.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nA subsection below it uses h3.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The page outline expresses relationships independently of styling.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<h1>Moon Notes</h1><h2>Tonight</h2><p>Read one chapter.</p><h3>One small step</h3>"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Start with one h1.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: h1 containing Moon Notes; h2 containing Tonight; p containing read; h3 containing One small step; headings beginning at h1 without upward level skips",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Tonight is a section, so use h2.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nDon't use headings merely to make text larger.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "A subsection below it uses h3.\n\nThe page outline expresses relationships independently of styling.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "text": {
+      "content_key": "970508c8d31910a8a68dfca86664b0c6835fc67359382c6b0c35657ff9fc563d",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Emphasis has meaning”?",
+          "answer": "Keep both inline elements inside p.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Write a paragraph containing strong Save first. and em small steps. Include both inside the paragraph.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "strong indicates importance; em indicates stress emphasis. They aren't simply instructions for bold and italic decoration. Use CSS for appearance without meaning.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use strong for importance.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• strong inside p\n• em inside p\n• strong containing Save first.\n• em containing small steps\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<p><strong>Save first.</strong> Learn through <em>small steps</em>.</p>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Use em around the requested stressed phrase.\n\nThe markup communicates why words matter, not just how they might look.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't replace all meaningful paragraphs with repeated br elements.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nUse em around the requested stressed phrase.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The markup communicates why words matter, not just how they might look.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<p><strong>Save first.</strong> Learn through <em>small steps</em>.</p>"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Keep both inline elements inside p.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: strong inside p; em inside p; strong containing Save first.; em containing small steps",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use strong for importance.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nDon't replace all meaningful paragraphs with repeated br elements.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Use em around the requested stressed phrase.\n\nThe markup communicates why words matter, not just how they might look.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "entities": {
+      "content_key": "661311610b874746cc0eead035cf2779a53bb3f560bfc2ed18ada3b477395873",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Text that looks like markup”?",
+          "answer": "Escape angle brackets inside code.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Create a pre containing code that displays the literal text <h1>Moon</h1>. Add a paragraph displaying Tea & books using an escaped ampersand.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Certain characters need escaping in HTML text: &lt; represents <, &gt; represents >, and &amp; represents &. A code element identifies a short code fragment; pre preserves formatting for a larger block.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use &lt; and &gt; rather than real h1 tags.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• code inside pre\n• code containing <h1>Moon</h1>\n• p containing Tea & books\n• an escaped ampersand\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<pre><code>&lt;h1&gt;Moon&lt;/h1&gt;</code></pre><p>Tea &amp; books</p>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Use &amp; in the paragraph.\n\nThe document displays sample syntax rather than accidentally interpreting it.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Comments don't protect confidential information.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nUse &amp; in the paragraph.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The document displays sample syntax rather than accidentally interpreting it.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<pre><code>&lt;h1&gt;Moon&lt;/h1&gt;</code></pre><p>Tea &amp; books</p>"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Escape angle brackets inside code.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: code inside pre; code containing <h1>Moon</h1>; p containing Tea & books; an escaped ampersand",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use &lt; and &gt; rather than real h1 tags.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nComments don't protect confidential information.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Use &amp; in the paragraph.\n\nThe document displays sample syntax rather than accidentally interpreting it.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "links": {
+      "content_key": "b7c2fd734e33ba255f990faa3f63a908340019fdef7ddfd116129f11bc3eb386",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Links need a destination and a purpose”?",
+          "answer": "A link needs href.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Add a link to about.html reading About the studio, plus a link to #notes reading Read the notes and a section id=notes containing h2 Notes.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "a creates a hyperlink when it has href. Link text should describe the destination, not merely say click here. A relative path such as about.html points to a neighboring file; #notes points to an element with id=notes on the same page.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "The fragment omits the # in the target's id.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• a with href=about.html\n• a containing About the studio\n• a with href=#notes\n• section with id=notes\n• h2 inside section\n• nonempty links with valid same-page targets\n• unique, nonempty IDs\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<a href=\"about.html\">About the studio</a><a href=\"#notes\">Read the notes</a><section id=\"notes\"><h2>Notes</h2></section>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Give the section a heading.\n\nBoth local navigation and same-page navigation have meaningful targets.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "An href of # alone isn't a useful finished destination.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nGive the section a heading.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Both local navigation and same-page navigation have meaningful targets.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<a href=\"about.html\">About the studio</a><a href=\"#notes\">Read the notes</a><section id=\"notes\"><h2>Notes</h2></section>"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "A link needs href.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: a with href=about.html; a containing About the studio; a with href=#notes; section with id=notes; h2 inside section; nonempty links with valid same-page targets; unique, nonempty IDs",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "The fragment omits the # in the target's id.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nAn href of # alone isn't a useful finished destination.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Give the section a heading.\n\nBoth local navigation and same-page navigation have meaningful targets.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "lists": {
+      "content_key": "ebfdca2c7de79ce35b31b2c8579f21580ace85f6f0f70cb38129175bb3eac349",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Choose whether order matters”?",
+          "answer": "Each entry belongs inside li.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Create an ordered list with Read, Build, Review, and an unordered list with Offline and Accessible.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "ul is an unordered collection and ol is an ordered sequence. Both contain li items. Choose according to meaning: steps depend on order; a collection of features may not.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use ol for the learning sequence.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• li inside ol\n• li inside ul\n• at least 5 li element(s)\n• ol containing Read\n• ol containing Review\n• ul containing Offline\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<ol><li>Read</li><li>Build</li><li>Review</li></ol><ul><li>Offline</li><li>Accessible</li></ul>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Use ul for the two features.\n\nThe structure tells readers whether the order is meaningful.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't put bare text directly into a list instead of li elements.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nUse ul for the two features.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The structure tells readers whether the order is meaningful.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<ol><li>Read</li><li>Build</li><li>Review</li></ol><ul><li>Offline</li><li>Accessible</li></ul>"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Each entry belongs inside li.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: li inside ol; li inside ul; at least 5 li element(s); ol containing Read; ol containing Review; ul containing Offline",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use ol for the learning sequence.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nDon't put bare text directly into a list instead of li elements.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Use ul for the two features.\n\nThe structure tells readers whether the order is meaningful.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "images": {
+      "content_key": "12bba2f09da77a9ef811e305a749caa44b9cb2a96e7c9e508997b3ef170007ac",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Images need a text alternative”?",
+          "answer": "img is void: no closing img is needed.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Add figure containing img src=assets/moon.svg, alt=Rose crescent moon, width=240, height=160, followed by figcaption A quiet evening.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "img embeds an image through src. alt describes its purpose when the image can't be seen. A purely decorative image can have alt=\"\", but a meaningful image needs useful text.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Place both the image and caption in figure.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• img inside figure\n• img with src=assets/moon.svg\n• img with alt=Rose crescent moon\n• img with width=240\n• img with height=160\n• figcaption containing A quiet evening.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<figure><img src=\"assets/moon.svg\" alt=\"Rose crescent moon\" width=\"240\" height=\"160\"><figcaption>A quiet evening.</figcaption></figure>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Use the supplied relative path and meaningful alt.\n\nThe image's purpose remains available without seeing it.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't use a file name as the only description of a meaningful image.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nUse the supplied relative path and meaningful alt.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The image's purpose remains available without seeing it.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<figure><img src=\"assets/moon.svg\" alt=\"Rose crescent moon\" width=\"240\" height=\"160\"><figcaption>A quiet evening.</figcaption></figure>"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "img is void: no closing img is needed.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: img inside figure; img with src=assets/moon.svg; img with alt=Rose crescent moon; img with width=240; img with height=160; figcaption containing A quiet evening.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Place both the image and caption in figure.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nDon't use a file name as the only description of a meaningful image.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Use the supplied relative path and meaningful alt.\n\nThe image's purpose remains available without seeing it.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "paths": {
+      "content_key": "2b716314722158fd630a053cb95c9972cd5273ad5238b20a3cd6d8d305f2056a",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “A tiny site, not a pile of broken links”?",
+          "answer": "All three files are siblings.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Create nav aria-label=Main with links to index.html, about.html, and contact.html using Home, About, Contact as text.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A relative path resolves from the current document's location. about.html is a sibling, assets/moon.svg enters a child folder, and ../index.html goes to a parent. Case-sensitive filesystems distinguish About.html from about.html.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Keep their lowercase names consistent.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• nav with aria-label=Main\n• a inside nav\n• at least 3 a element(s)\n• a with href=index.html\n• a with href=about.html\n• a with href=contact.html\n• a containing Contact\n• nonempty links with valid same-page targets\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Put the anchors inside the nav region.\n\nThe same navigation can be shared across every exported page.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "An absolute path from your computer won't work on another learner's machine.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nPut the anchors inside the nav region.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The same navigation can be shared across every exported page.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav>"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "All three files are siblings.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: nav with aria-label=Main; a inside nav; at least 3 a element(s); a with href=index.html; a with href=about.html; a with href=contact.html; a containing Contact; nonempty links with valid same-page targets",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Keep their lowercase names consistent.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nAn absolute path from your computer won't work on another learner's machine.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Put the anchors inside the nav region.\n\nThe same navigation can be shared across every exported page.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "landmarks": {
+      "content_key": "b735e6da2295a285e3ce89db45a67376f88db1bb8225f19ce9a69f95c70c8639",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “A page readers can navigate”?",
+          "answer": "Use one main for the primary content.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Write header with Moon Studio, main with h1 Welcome and section containing h2 Projects, then footer with Made locally.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "header introduces a page or section, nav identifies major navigation, main holds the dominant content, and footer provides related closing information. A page normally has one main landmark.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Give the project section a heading.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• header containing Moon Studio\n• h1 inside main\n• h1 containing Welcome\n• section inside main\n• h2 inside section\n• h2 containing Projects\n• footer containing Made locally.\n• headings beginning at h1 without upward level skips\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<header><p>Moon Studio</p></header><main><h1>Welcome</h1><section><h2>Projects</h2></section></main><footer><p>Made locally.</p></footer>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Keep closing information in footer.\n\nReaders get useful landmark and heading navigation before any CSS exists.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A div soup loses meaning that native elements already provide.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nKeep closing information in footer.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Readers get useful landmark and heading navigation before any CSS exists.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<header><p>Moon Studio</p></header><main><h1>Welcome</h1><section><h2>Projects</h2></section></main><footer><p>Made locally.</p></footer>"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Use one main for the primary content.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: header containing Moon Studio; h1 inside main; h1 containing Welcome; section inside main; h2 inside section; h2 containing Projects; footer containing Made locally.; headings beginning at h1 without upward level skips",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Give the project section a heading.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nA div soup loses meaning that native elements already provide.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Keep closing information in footer.\n\nReaders get useful landmark and heading navigation before any CSS exists.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "articles": {
+      "content_key": "9a32dc10be102c7e05bd60402f2d31a28fab52d2b6b310f25759f91dbd727409",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Content that stands on its own”?",
+          "answer": "Projects is a section below the page's h1.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Create h1 Studio, then section with h2 Projects and two articles headed h3 Moon Notes and h3 Night Planner. Each article needs a paragraph.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "article suits a self-contained item such as a project card or blog post. section is a thematic group; aside provides tangentially related information. The choice depends on meaning, not appearance.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Each card gets its own article.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• at least 2 article element(s)\n• at least 2 p element(s)\n• article inside section\n• h3 containing Moon Notes\n• h3 containing Night Planner\n• headings beginning at h1 without upward level skips\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<h1>Studio</h1><section><h2>Projects</h2><article><h3>Moon Notes</h3><p>A local notebook.</p></article><article><h3>Night Planner</h3><p>A calm evening plan.</p></article></section>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Use h3 beneath h2.\n\nThe cards remain understandable when read independently.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't use article merely as a generic styling hook.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nUse h3 beneath h2.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The cards remain understandable when read independently.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<h1>Studio</h1><section><h2>Projects</h2><article><h3>Moon Notes</h3><p>A local notebook.</p></article><article><h3>Night Planner</h3><p>A calm evening plan.</p></article></section>"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Projects is a section below the page's h1.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: at least 2 article element(s); at least 2 p element(s); article inside section; h3 containing Moon Notes; h3 containing Night Planner; headings beginning at h1 without upward level skips",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Each card gets its own article.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nDon't use article merely as a generic styling hook.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Use h3 beneath h2.\n\nThe cards remain understandable when read independently.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "tables": {
+      "content_key": "79d7fa1f30cecb9473d1d2909aa16b9e3b8fad961ec4480b17e4744aa5dd6a76",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Tabular relationships, not page layout”?",
+          "answer": "Use caption inside table.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Build a Sessions table with caption, thead containing two th scope=col labels Day and Minutes, and tbody with a Monday / 10 data row.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "table represents data arranged in rows and columns. caption names the table, tr groups a row, th labels headers, and td contains data. scope=\"col\" or scope=\"row\" clarifies which cells a simple header describes.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Headers use th rather than td.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• caption containing Sessions\n• th inside thead\n• at least 2 th element(s)\n• th with scope=col\n• td inside tbody\n• at least 2 td element(s)\n• td containing Monday\n• th containing Minutes\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<table><caption>Sessions</caption><thead><tr><th scope=\"col\">Day</th><th scope=\"col\">Minutes</th></tr></thead><tbody><tr><td>Monday</td><td>10</td></tr></tbody></table>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Put the data row inside tbody.\n\nHeader and data relationships remain explicit without visual styling.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Never use tables just to position page columns.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nPut the data row inside tbody.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Header and data relationships remain explicit without visual styling.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<table><caption>Sessions</caption><thead><tr><th scope=\"col\">Day</th><th scope=\"col\">Minutes</th></tr></thead><tbody><tr><td>Monday</td><td>10</td></tr></tbody></table>"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Use caption inside table.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: caption containing Sessions; th inside thead; at least 2 th element(s); th with scope=col; td inside tbody; at least 2 td element(s); td containing Monday; th containing Minutes",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Headers use th rather than td.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nNever use tables just to position page columns.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Put the data row inside tbody.\n\nHeader and data relationships remain explicit without visual styling.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "details": {
+      "content_key": "291b204ba34262fb07514fe2b7256ddf0766bc8a7b76e8824adbc0b49389862a",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Native disclosure without a script”?",
+          "answer": "Boolean attributes only need to be present.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Create details open with summary Offline use and paragraph All files are local.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "details creates a disclosure widget; its first summary is the visible control. A browser handles its keyboard and pointer behavior without JavaScript. The open attribute makes it expanded initially.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Put summary first inside details.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• details with open\n• summary inside details\n• summary containing Offline use\n• p containing All files are local.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<details open><summary>Offline use</summary><p>All files are local.</p></details>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "The paragraph is the supplementary content.\n\nThe browser supplies a keyboard-operable disclosure without an external dependency.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A generic clickable div isn't automatically an accessible disclosure.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nThe paragraph is the supplementary content.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The browser supplies a keyboard-operable disclosure without an external dependency.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<details open><summary>Offline use</summary><p>All files are local.</p></details>"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Boolean attributes only need to be present.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: details with open; summary inside details; summary containing Offline use; p containing All files are local.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Put summary first inside details.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nA generic clickable div isn't automatically an accessible disclosure.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "The paragraph is the supplementary content.\n\nThe browser supplies a keyboard-operable disclosure without an external dependency.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "labels": {
+      "content_key": "21729b37f63f13d6758998c4c8b500546e429be18ca050d2b1eba1a5faf5be98",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Every input deserves a name”?",
+          "answer": "Use distinct IDs.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Create a form with labeled input id=name name=name autocomplete=name and labeled input id=email name=email type=email. Every data-entry control must have a label.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A label associates visible text with a form control. Its for must exactly match the input's unique id, or it can wrap the control. name identifies submitted data; id identifies a document element. They serve different purposes.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Each label's for matches a control ID.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• at least 2 input element(s)\n• input with id=name\n• input with name=name\n• input with autocomplete=name\n• input with id=email\n• input with type=email\n• a label for every data-entry control\n• unique, nonempty IDs\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<form><label for=\"name\">Name</label><input id=\"name\" name=\"name\" autocomplete=\"name\"><label for=\"email\">Email</label><input id=\"email\" name=\"email\" type=\"email\"></form>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Don't replace the label with placeholder.\n\nThe fields have persistent, programmatically associated names.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "id alone doesn't name submitted form data.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nDon't replace the label with placeholder.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The fields have persistent, programmatically associated names.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<form><label for=\"name\">Name</label><input id=\"name\" name=\"name\" autocomplete=\"name\"><label for=\"email\">Email</label><input id=\"email\" name=\"email\" type=\"email\"></form>"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Use distinct IDs.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: at least 2 input element(s); input with id=name; input with name=name; input with autocomplete=name; input with id=email; input with type=email; a label for every data-entry control; unique, nonempty IDs",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Each label's for matches a control ID.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nid alone doesn't name submitted form data.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Don't replace the label with placeholder.\n\nThe fields have persistent, programmatically associated names.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "input-types": {
+      "content_key": "2e507db571a28ca491c14eaa93bcdec189b20c03b5bba071d8454c1326fb4041",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Let native constraints help”?",
+          "answer": "Use type=number.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Create labeled input id=minutes name=minutes type=number min=0 max=60 step=5 required. Keep its label visible.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "required marks a mandatory control. type=email checks a basic email shape; min, max, and step guide numeric input. autocomplete can help users fill familiar personal fields.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Set the three numeric constraints explicitly.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• input with id=minutes\n• input with type=number\n• input with min=0\n• input with max=60\n• input with step=5\n• input with required\n• a label for every data-entry control\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<label for=\"minutes\">Minutes</label><input id=\"minutes\" name=\"minutes\" type=\"number\" min=\"0\" max=\"60\" step=\"5\" required>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "required is boolean: its presence enables it.\n\nThe input communicates its allowed range without custom scripts.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Browser validation isn't a substitute for server-side validation in a real app.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nrequired is boolean: its presence enables it.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The input communicates its allowed range without custom scripts.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<label for=\"minutes\">Minutes</label><input id=\"minutes\" name=\"minutes\" type=\"number\" min=\"0\" max=\"60\" step=\"5\" required>"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Use type=number.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: input with id=minutes; input with type=number; input with min=0; input with max=60; input with step=5; input with required; a label for every data-entry control",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Set the three numeric constraints explicitly.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nBrowser validation isn't a substitute for server-side validation in a real app.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "required is boolean: its presence enables it.\n\nThe input communicates its allowed range without custom scripts.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "choices": {
+      "content_key": "86acdbc3cbdcdfc55bda3e4bb27eae27d0e3e95f27f28d9553cf88c5b3635c4c",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Group related choices”?",
+          "answer": "Put both controls inside fieldset.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Create fieldset with legend Your note, a labeled select id=topic name=topic containing Study and Project options, and a labeled textarea id=message name=message rows=4.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "select offers choices through option children. textarea holds multiline text. fieldset groups related controls, and legend names that group.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Each still needs its own label.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• legend containing Your note\n• select inside fieldset\n• at least 2 option element(s)\n• option containing Study\n• option containing Project\n• textarea with rows=4\n• a label for every data-entry control\n• unique, nonempty IDs\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<fieldset><legend>Your note</legend><label for=\"topic\">Topic</label><select id=\"topic\" name=\"topic\"><option value=\"study\">Study</option><option value=\"project\">Project</option></select><label for=\"message\">Message</label><textarea id=\"message\" name=\"message\" rows=\"4\"></textarea></fieldset>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Options belong inside select.\n\nThe controls have both group context and individual accessible names.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A legend doesn't label every control by itself.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nOptions belong inside select.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The controls have both group context and individual accessible names.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<fieldset><legend>Your note</legend><label for=\"topic\">Topic</label><select id=\"topic\" name=\"topic\"><option value=\"study\">Study</option><option value=\"project\">Project</option></select><label for=\"message\">Message</label><textarea id=\"message\" name=\"message\" rows=\"4\"></textarea></fieldset>"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Put both controls inside fieldset.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: legend containing Your note; select inside fieldset; at least 2 option element(s); option containing Study; option containing Project; textarea with rows=4; a label for every data-entry control; unique, nonempty IDs",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Each still needs its own label.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nA legend doesn't label every control by itself.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Options belong inside select.\n\nThe controls have both group context and individual accessible names.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "form-demo": {
+      "content_key": "3e5200832ed60e2961a84ab60e46cd248527cc770a85afcbc1430c48324d41e2",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Be honest about an offline form”?",
+          "answer": "Keep the disclosure visible.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Create p id=demo-note saying No data is sent or saved. Add form aria-describedby=demo-note containing a labeled name input and button type=button reading Demo only.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A button's type matters: submit triggers form submission, reset clears controls, and button performs no default submission. A button without type inside a form normally submits.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Point aria-describedby at its ID.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• p with id=demo-note\n• p containing No data is sent or saved.\n• form with aria-describedby=demo-note\n• button inside form\n• button with type=button\n• button containing Demo only\n• a label for every data-entry control\n• unique, nonempty IDs\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<p id=\"demo-note\">No data is sent or saved.</p><form aria-describedby=\"demo-note\"><label for=\"name\">Name</label><input id=\"name\" name=\"name\"><button type=\"button\">Demo only</button></form>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Use type=button to avoid default submission.\n\nThe interface makes its limitations explicit instead of falsely confirming a message.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't claim that HTML alone delivered or persisted a form submission.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nUse type=button to avoid default submission.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The interface makes its limitations explicit instead of falsely confirming a message.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<p id=\"demo-note\">No data is sent or saved.</p><form aria-describedby=\"demo-note\"><label for=\"name\">Name</label><input id=\"name\" name=\"name\"><button type=\"button\">Demo only</button></form>"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Keep the disclosure visible.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: p with id=demo-note; p containing No data is sent or saved.; form with aria-describedby=demo-note; button inside form; button with type=button; button containing Demo only; a label for every data-entry control; unique, nonempty IDs",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Point aria-describedby at its ID.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nDon't claim that HTML alone delivered or persisted a form submission.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Use type=button to avoid default submission.\n\nThe interface makes its limitations explicit instead of falsely confirming a message.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "metadata": {
+      "content_key": "e43845ea4fa1c9af2ecddbacb81663ea966162da22c87d47f436236bf1c9a621",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “A portable, readable document”?",
+          "answer": "Keep metadata in head.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Create a complete About · Moon Studio document with lang=en, utf-8, viewport content=width=device-width, initial-scale=1, local styles.css, and h1 About.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "charset=utf-8 declares text encoding. A viewport meta tag lets mobile browsers use the device width rather than a legacy wide desktop viewport. lang helps speech tools and translation.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use the exact viewport content.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• html with lang=en\n• meta with charset=utf-8\n• meta with name=viewport\n• meta with content=width=device-width, initial-scale=1\n• link with rel=stylesheet\n• link with href=styles.css\n• title containing About · Moon Studio\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Link the neighboring stylesheet with rel=stylesheet.\n\nYour document travels with its local styles and declares encoding, language, and viewport.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A viewport tag doesn't itself create a responsive layout; CSS must still cooperate.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nLink the neighboring stylesheet with rel=stylesheet.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>About · Moon Studio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Your document travels with its local styles and declares encoding, language, and viewport.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>About · Moon Studio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<h1>About</h1>\n</body>\n</html>\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Keep metadata in head.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: html with lang=en; meta with charset=utf-8; meta with name=viewport; meta with content=width=device-width, initial-scale=1; link with rel=stylesheet; link with href=styles.css; title containing About · Moon Studio",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use the exact viewport content.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nA viewport tag doesn't itself create a responsive layout; CSS must still cooperate.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Link the neighboring stylesheet with rel=stylesheet.\n\nYour document travels with its local styles and declares encoding, language, and viewport.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "skip-link": {
+      "content_key": "7c57800532156ba508633ab7fc468d337b1615bcb8573b1cbe9e3924b03f3b3f",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Offer a keyboard shortcut to content”?",
+          "answer": "Make the skip link the first interactive element.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Write a Skip to content link href=#content before nav containing Home, then main id=content with h1 Welcome. Ensure all fragments resolve and IDs are unique.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A skip link near the start of the body lets keyboard users bypass repeated navigation. It targets a real main ID and must become visible when focused; the CSS course supplies that styling.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "The target is main's id.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• a with href=#content\n• a containing Skip to content\n• a inside nav\n• main with id=content\n• h1 containing Welcome\n• nonempty links with valid same-page targets\n• unique, nonempty IDs\n• skip link before navigation\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<a href=\"#content\">Skip to content</a><nav><a href=\"index.html\">Home</a></nav><main id=\"content\"><h1>Welcome</h1></main>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Use a real href rather than a scripted click.\n\nRepeated navigation can be bypassed with native keyboard behavior.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Never remove focus outlines without supplying an equally visible replacement.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nUse a real href rather than a scripted click.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Repeated navigation can be bypassed with native keyboard behavior.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<a href=\"#content\">Skip to content</a><nav><a href=\"index.html\">Home</a></nav><main id=\"content\"><h1>Welcome</h1></main>"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Make the skip link the first interactive element.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: a with href=#content; a containing Skip to content; a inside nav; main with id=content; h1 containing Welcome; nonempty links with valid same-page targets; unique, nonempty IDs; skip link before navigation",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "The target is main's id.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nNever remove focus outlines without supplying an equally visible replacement.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Use a real href rather than a scripted click.\n\nRepeated navigation can be bypassed with native keyboard behavior.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "media": {
+      "content_key": "d326d0655ebced6f37ff47b113d115d50d3f3cc53a7baa532a598e04ab8bd4e2",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Media needs an alternative too”?",
+          "answer": "source and track are void elements.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Create video controls with source src=tour.mp4 type=video/mp4, track kind=captions src=captions.vtt srclang=en label=English, and a paragraph saying Read the transcript. No media file is required for this structural checkpoint.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "video can provide native controls, a poster image, and source alternatives. Captions are supplied with track, usually in WebVTT format. Audio needs a transcript, and essential visual information may need description.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Captions need a language and local file reference.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• video with controls\n• source inside video\n• source with src=tour.mp4\n• source with type=video/mp4\n• track inside video\n• track with kind=captions\n• track with src=captions.vtt\n• track with srclang=en\n• p containing Read the transcript.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<video controls><source src=\"tour.mp4\" type=\"video/mp4\"><track kind=\"captions\" src=\"captions.vtt\" srclang=\"en\" label=\"English\"><p>Read the transcript.</p></video>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Keep fallback text inside video.\n\nThe structure includes native controls and an explicit alternative-media plan.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Referencing a caption file doesn't prove it exists or that its captions are accurate.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nKeep fallback text inside video.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The structure includes native controls and an explicit alternative-media plan.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<video controls><source src=\"tour.mp4\" type=\"video/mp4\"><track kind=\"captions\" src=\"captions.vtt\" srclang=\"en\" label=\"English\"><p>Read the transcript.</p></video>"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "source and track are void elements.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: video with controls; source inside video; source with src=tour.mp4; source with type=video/mp4; track inside video; track with kind=captions; track with src=captions.vtt; track with srclang=en; p containing Read the transcript.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Captions need a language and local file reference.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nReferencing a caption file doesn't prove it exists or that its captions are accurate.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Keep fallback text inside video.\n\nThe structure includes native controls and an explicit alternative-media plan.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "audit": {
+      "content_key": "3290b39d129ecc6c1dd229b9d97051e2a6bbbea48747f810543c3a69017f1e5e",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Review more than a passing rule”?",
+          "answer": "Make the checks separate li items.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Write h1 Launch checklist and an unordered list with Keyboard, Local links, Narrow layout, and Text alternatives. Add an anchor to about.html reading About the studio.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A local checker can verify expected elements and attributes, but it can't prove a site's usability, contrast, content quality, or every browser behavior. Treat passing tests as evidence, not a certificate.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Include both visual and nonvisual concerns.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• h1 containing Launch checklist\n• at least 4 li element(s)\n• ul containing Keyboard\n• ul containing Local links\n• ul containing Narrow layout\n• ul containing Text alternatives\n• a with href=about.html\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<h1>Launch checklist</h1><ul><li>Keyboard</li><li>Local links</li><li>Narrow layout</li><li>Text alternatives</li></ul><a href=\"about.html\">About the studio</a>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Use a meaningful link destination.\n\nYou now have a repeatable manual review plan alongside automated structural checks.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A passed parser check isn't proof of full HTML conformance or accessibility.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nUse a meaningful link destination.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "You now have a repeatable manual review plan alongside automated structural checks.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<h1>Launch checklist</h1><ul><li>Keyboard</li><li>Local links</li><li>Narrow layout</li><li>Text alternatives</li></ul><a href=\"about.html\">About the studio</a>"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Make the checks separate li items.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: h1 containing Launch checklist; at least 4 li element(s); ul containing Keyboard; ul containing Local links; ul containing Narrow layout; ul containing Text alternatives; a with href=about.html",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Include both visual and nonvisual concerns.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nA passed parser check isn't proof of full HTML conformance or accessibility.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Use a meaningful link destination.\n\nYou now have a repeatable manual review plan alongside automated structural checks.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "site-plan": {
+      "content_key": "cd92877a617f05e7485b026a6807ccc6b60fe91f056a0f372403fe636af930ef",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Studio · map the pages”?",
+          "answer": "Keep filenames lowercase.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Build a planning page with h1 Moon Studio sitemap, nav aria-label=Main linking index.html, about.html, contact.html, and a three-item purpose list.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A small site needs a deliberate information structure. Our portfolio has Home, About, and Contact pages, one shared local stylesheet, and a bundled SVG illustration. Every page uses the same navigation and a distinct title/h1.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Group primary links in nav.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• h1 containing Moon Studio sitemap\n• nav with aria-label=Main\n• a with href=index.html\n• a with href=about.html\n• a with href=contact.html\n• at least 3 li element(s)\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<h1>Moon Studio sitemap</h1><nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav><ul><li>Welcome</li><li>Our approach</li><li>Offline contact demo</li></ul>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Give each page a distinct purpose.\n\nA clear site map prevents accidental dead ends as pages are added.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't invent destinations that aren't included in your eventual export.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nGive each page a distinct purpose.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "A clear site map prevents accidental dead ends as pages are added.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<h1>Moon Studio sitemap</h1><nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav><ul><li>Welcome</li><li>Our approach</li><li>Offline contact demo</li></ul>"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Keep filenames lowercase.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: h1 containing Moon Studio sitemap; nav with aria-label=Main; a with href=index.html; a with href=about.html; a with href=contact.html; at least 3 li element(s)",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Group primary links in nav.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nDon't invent destinations that aren't included in your eventual export.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Give each page a distinct purpose.\n\nA clear site map prevents accidental dead ends as pages are added.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "studio-home": {
+      "content_key": "9fb17cd0e5bdcb996aae7d5dca42e84c4ce7a8ea3439a1c7cdba853ed8153398",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Studio · a semantic homepage”?",
+          "answer": "Use the supplied shared page shell.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Complete a full Home · Moon Studio page with viewport/charset/lang, local styles.css, shared three-page nav, skip link to main id=content, h1 Small projects, bright ideas, a figure with local assets/moon.svg and nonempty alt, and a Projects section with two articles headed Moon Notes and Night Planner. Include footer Works offline.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Build content before visual polish. The homepage introduces the studio, then groups two independently meaningful project articles beneath a Projects heading. A skip link and shared navigation make the repeated structure manageable.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Projects is h2; each project card uses h3.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• html with lang=en\n• title containing Home · Moon Studio\n• meta with name=viewport\n• link with href=styles.css\n• main with id=content\n• h1 containing Small projects, bright ideas\n• at least 2 article element(s)\n• h3 containing Moon Notes\n• h3 containing Night Planner\n• img with src=assets/moon.svg\n• img with alt=Rose crescent moon against a charcoal sky\n• footer containing Works offline\n• headings beginning at h1 without upward level skips\n• nonempty links with valid same-page targets\n• unique, nonempty IDs\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Make image paths and skip targets match the exported files.\n\nThe homepage's semantics work independently of its bundled visual design.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't rely on the image alone to name a project.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nMake image paths and skip targets match the exported files.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Home · Moon Studio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<a class=\"skip\" href=\"#content\">Skip to content</a>\n<header><p>Moon Studio</p><nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav></header><main id=\"content\"><h1>Small projects, bright ideas</h1><p>Welcome to Moon Studio, a portfolio that works offline.</p>\n<figure><img src=\"assets/moon.svg\" alt=\"Rose crescent moon against a charcoal sky\" width=\"240\" height=\"160\"><figcaption>A small beginning.</figcaption></figure>"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The homepage's semantics work independently of its bundled visual design.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Home · Moon Studio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<a class=\"skip\" href=\"#content\">Skip to content</a>\n<header><p>Moon Studio</p><nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav></header><main id=\"content\"><h1>Small projects, bright ideas</h1><p>Welcome to Moon Studio, a portfolio that works offline.</p>\n<figure><img src=\"assets/moon.svg\" alt=\"Rose crescent moon against a charcoal sky\" width=\"240\" height=\"160\"><figcaption>A small beginning.</figcaption></figure>\n<section aria-labelledby=\"projects\"><h2 id=\"projects\">Projects</h2><div class=\"cards\"><article><h3>Moon Notes</h3><p>A quiet writing space.</p></article><article><h3>Night Planner</h3><p>One small step at a time.</p></article></div></section>\n<p><a href=\"about.html\">Meet the studio</a></p></main><footer><p>Made with care. Works offline.</p></footer>\n</body>\n</html>\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Use the supplied shared page shell.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: html with lang=en; title containing Home · Moon Studio; meta with name=viewport; link with href=styles.css; main with id=content; h1 containing Small projects, bright ideas; at least 2 article element(s); h3 containing Moon Notes; h3 containing Night Planner; img with src=assets/moon.svg; img with alt=Rose crescent moon against a charcoal sky; footer containing Works offline; headings beginning at h1 without upward level skips; nonempty links with valid same-page targets; unique, nonempty IDs",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Projects is h2; each project card uses h3.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nDon't rely on the image alone to name a project.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Make image paths and skip targets match the exported files.\n\nThe homepage's semantics work independently of its bundled visual design.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "studio-about": {
+      "content_key": "dfe50119c4e9b7f29713ed6e9fb223d084ab0ab4d673cc248dffdd758965527c",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Studio · a distinct About page”?",
+          "answer": "Keep the shared shell.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Create About · Moon Studio with shared nav to all three pages, main id=content, h1 About Moon Studio, an explanatory paragraph, and h2 Our approach above a list containing Small steps, Accessible pages, Offline first. Keep lang, viewport, local stylesheet, and footer.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A second page should add information rather than repeat the homepage. Explain the studio's approach with a clear section and a concise list. Preserve the shared navigation, skip target, stylesheet, and footer.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Explain the approach with actual content.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• title containing About · Moon Studio\n• html with lang=en\n• meta with name=viewport\n• link with href=styles.css\n• h1 containing About Moon Studio\n• p inside main\n• h2 containing Our approach\n• at least 3 li element(s)\n• ul containing Small steps\n• ul containing Accessible pages\n• ul containing Offline first\n• a with href=contact.html\n• nonempty links with valid same-page targets\n• headings beginning at h1 without upward level skips\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Match the list's three principles.\n\nThe site now has a distinct, navigable second page.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A different filename with identical content doesn't make a useful new page.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nMatch the list's three principles.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>About · Moon Studio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The site now has a distinct, navigable second page.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>About · Moon Studio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<a class=\"skip\" href=\"#content\">Skip to content</a>\n<header><p>Moon Studio</p><nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav></header><main id=\"content\"><h1>About Moon Studio</h1><p>A quiet place for thoughtful local projects.</p><section><h2>Our approach</h2><ul><li>Small steps</li><li>Accessible pages</li><li>Offline first</li></ul></section></main><footer><p>Made with care. Works offline.</p></footer>\n</body>\n</html>\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Keep the shared shell.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: title containing About · Moon Studio; html with lang=en; meta with name=viewport; link with href=styles.css; h1 containing About Moon Studio; p inside main; h2 containing Our approach; at least 3 li element(s); ul containing Small steps; ul containing Accessible pages; ul containing Offline first; a with href=contact.html; nonempty links with valid same-page targets; headings beginning at h1 without upward level skips",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Explain the approach with actual content.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nA different filename with identical content doesn't make a useful new page.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Match the list's three principles.\n\nThe site now has a distinct, navigable second page.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "moon-studio": {
+      "content_key": "980e9b96ee0eb31a2f8a564b5fed69204a89006390a6f6d82f36c1eb962e293c",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Studio · export the complete site”?",
+          "answer": "Give every field its own persistent label and name.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Finish Contact · Moon Studio with shared three-page navigation, skip link/main id=content, h1 Contact Moon Studio, p id=demo-note explicitly saying this form does not send or store a message, form aria-describedby=demo-note, labeled required name, email(type=email), and message(textarea rows=5) controls, and button type=button saying Demo only. Export the complete offline site.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Finish the Contact page with labeled fields and an honest offline-demo notice. The button intentionally does not submit. No hidden endpoint, script, or network connection is included.\n\nBuild the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use the visible notice's ID in aria-describedby.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output ''.\n\nRequired structure:\n• title containing Contact · Moon Studio\n• html with lang=en\n• meta with name=viewport\n• link with href=styles.css\n• h1 containing Contact Moon Studio\n• main with id=content\n• p with id=demo-note\n• p containing does not send or store a message\n• form with aria-describedby=demo-note\n• at least 2 input element(s)\n• input with name=name\n• input with name=email\n• input with type=email\n• input with required\n• textarea with name=message\n• textarea with rows=5\n• textarea with required\n• button with type=button\n• button containing Demo only\n• a with href=index.html\n• a with href=about.html\n• a with href=contact.html\n• a label for every data-entry control\n• unique, nonempty IDs\n• nonempty links with valid same-page targets\n• headings beginning at h1 without upward level skips\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Keep the button non-submitting, then export and inspect all local pages.\n\nYou built a complete offline multi-page website with navigation, semantic content, accessible form structure, and bundled local assets.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Never falsely confirm that a static demonstration sent or saved personal data.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nKeep the button non-submitting, then export and inspect all local pages.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Contact · Moon Studio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<a class=\"skip\" href=\"#content\">Skip to content</a>\n<header><p>Moon Studio</p><nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav></header><main id=\"content\"><h1>Contact Moon Studio</h1><p id=\"demo-note\">Offline demonstration: this form does not send or store a message.</p>\n<form aria-describedby=\"demo-note\"><label for=\"name\">Name</label><input id=\"name\" name=\"name\" autocomplete=\"name\" required>"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "You built a complete offline multi-page website with navigation, semantic content, accessible form structure, and bundled local assets.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Contact · Moon Studio</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n<a class=\"skip\" href=\"#content\">Skip to content</a>\n<header><p>Moon Studio</p><nav aria-label=\"Main\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a><a href=\"contact.html\">Contact</a></nav></header><main id=\"content\"><h1>Contact Moon Studio</h1><p id=\"demo-note\">Offline demonstration: this form does not send or store a message.</p>\n<form aria-describedby=\"demo-note\"><label for=\"name\">Name</label><input id=\"name\" name=\"name\" autocomplete=\"name\" required>\n<label for=\"email\">Email</label><input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"email\" required>\n<label for=\"message\">Message</label><textarea id=\"message\" name=\"message\" rows=\"5\" required></textarea>\n<button type=\"button\">Demo only · nothing is sent</button></form></main><footer><p>Made with care. Works offline.</p></footer>\n</body>\n</html>\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Give every field its own persistent label and name.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Build the required document relationships, then inspect attributes, text, labels and link targets. A visual resemblance alone does not satisfy structure.\n\nRequired structure: title containing Contact · Moon Studio; html with lang=en; meta with name=viewport; link with href=styles.css; h1 containing Contact Moon Studio; main with id=content; p with id=demo-note; p containing does not send or store a message; form with aria-describedby=demo-note; at least 2 input element(s); input with name=name; input with name=email; input with type=email; input with required; textarea with name=message; textarea with rows=5; textarea with required; button with type=button; button containing Demo only; a with href=index.html; a with href=about.html; a with href=contact.html; a label for every data-entry control; unique, nonempty IDs; nonempty links with valid same-page targets; headings beginning at h1 without upward level skips",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use the visible notice's ID in aria-describedby.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is ''.\n\nNever falsely confirm that a static demonstration sent or saved personal data.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Keep the button non-submitting, then export and inspect all local pages.\n\nYou built a complete offline multi-page website with navigation, semantic content, accessible form structure, and bundled local assets.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    }
+  }
+}

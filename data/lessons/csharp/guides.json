@@ -1,0 +1,2094 @@
+{
+  "version": 1,
+  "language": "csharp",
+  "lessons": {
+    "hello": {
+      "content_key": "7f463f219766d561f6800ef2260d6ef675d2316174a1ab725b7a852f297aee5e",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “A first message from C#”?",
+          "answer": "Keep the provided Main method.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Display Hello, moon! then I am learning C#. on separate lines.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "C# runs on .NET (or a compatible Mono installation). Codercraft compiles locally, never downloads NuGet packages, and shows setup guidance if the optional compiler is absent.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Call Console.WriteLine for each line.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output 'Hello, moon!\\nI am learning C#.\\n'.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Match the requested punctuation exactly.\n\nThe .NET entry point writes two lines in order.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "C# is case-sensitive: Console and WriteLine need their capital letters.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nMatch the requested punctuation exactly.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The .NET entry point writes two lines in order.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nConsole.WriteLine(\"Hello, moon!\");Console.WriteLine(\"I am learning C#.\");\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Keep the provided Main method.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Call Console.WriteLine for each line.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is 'Hello, moon!\\nI am learning C#.\\n'.\n\nC# is case-sensitive: Console and WriteLine need their capital letters.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Match the requested punctuation exactly.\n\nThe .NET entry point writes two lines in order.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "variables": {
+      "content_key": "b8fb6626bcfe06475561ed4eab581602fcc10c2729a838641cdfc3580af519e5",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Typed values and readable messages”?",
+          "answer": "Return text, rather than printing inside Summary.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement public static string Summary(string name,int lessons), returning NAME completed N lessons. including its final period.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Declare int for whole numbers, bool for true/false, and string for text. Initialize local variables before reading them. var infers a fixed compile-time type; it doesn't turn the variable into dynamically typed data.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use an interpolated string.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Insert {name} and {lessons} into the requested sentence.\n\nA typed reusable method produces messages for different callers.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "An interpolation needs $ before the opening quote.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nInsert {name} and {lessons} into the requested sentence.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static string Summary(string name,int lessons){return $\"{name} completed {lessons} lessons.\";}\npublic static void Main(string[] args){"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "A typed reusable method produces messages for different callers.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static string Summary(string name,int lessons){return $\"{name} completed {lessons} lessons.\";}\npublic static void Main(string[] args){\n\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Return text, rather than printing inside Summary.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use an interpolated string.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nAn interpolation needs $ before the opening quote.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Insert {name} and {lessons} into the requested sentence.\n\nA typed reusable method produces messages for different callers.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "arithmetic": {
+      "content_key": "4422406d7a2734564f728245670e52f6eec05631e1b55d9ebabfbb66f22f9cb6",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Complete groups and leftovers”?",
+          "answer": "Guard the negative range.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement Sessions(int minutes), returning zero for negative input and otherwise complete five-minute sessions.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Integer / truncates the quotient and % returns a remainder. A floating-point or decimal operand changes division's type. Casting after integer division can't restore an already discarded fraction.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use integer division by five.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return the calculation, not a formatted message.\n\nThe calculation has an explicit invalid-range policy.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't divide by zero or assume floating-point values are exact decimal money.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn the calculation, not a formatted message.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static int Sessions(int minutes){return minutes<0?0:minutes/5;}\npublic static void Main(string[] args){"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The calculation has an explicit invalid-range policy.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static int Sessions(int minutes){return minutes<0?0:minutes/5;}\npublic static void Main(string[] args){\n\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Guard the negative range.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use integer division by five.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDon't divide by zero or assume floating-point values are exact decimal money.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return the calculation, not a formatted message.\n\nThe calculation has an explicit invalid-range policy.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "input": {
+      "content_key": "0e3a54541b00e84bf02cc896babe3ced298c21fa4972ab98c6cdd690b67d02e5",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Input without conversion exceptions”?",
+          "answer": "Declare an int for the out result.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Read one line. If int.TryParse succeeds, print Minutes: N; otherwise print Please enter a number.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Console.ReadLine returns the next line, or null at EOF. int.TryParse converts a complete valid integer and reports success through bool, placing the value in an out parameter.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use if(int.TryParse(...,out n)).",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input '12\\n'; expected output 'Minutes: 12\\n'.\nCheck 2: input 'moon\\n'; expected output 'Please enter a number.\\n'.\nCheck 3: input ''; expected output 'Please enter a number.\\n'.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Handle the false branch with the exact friendly message.\n\nExpected invalid input never becomes an unhandled conversion exception.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "ReadLine can return null; TryParse handles that as a failed conversion.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nHandle the false branch with the exact friendly message.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Expected invalid input never becomes an unhandled conversion exception.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nint n;if(int.TryParse(Console.ReadLine(),out n))Console.WriteLine($\"Minutes: {n}\");else Console.WriteLine(\"Please enter a number.\");\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Declare an int for the out result.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use if(int.TryParse(...,out n)).",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '12\\n', the required output is 'Minutes: 12\\n'.\n\nFor input 'moon\\n', the required output is 'Please enter a number.\\n'.\n\nReadLine can return null; TryParse handles that as a failed conversion.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Handle the false branch with the exact friendly message.\n\nExpected invalid input never becomes an unhandled conversion exception.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "conditions": {
+      "content_key": "ce9fa0eb9516ce372e89590162f7bf3e21c4234a891852a1eb1a0fa721e0e7cc",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Make one deliberate choice”?",
+          "answer": "Check the largest threshold first.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement Plan(int minutes): at least 15 returns Full lesson; at least 5 returns Quick review; otherwise Rest tonight.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "if requires a bool condition. Comparisons include == and >=; &&, ||, and ! combine boolean values. Logical operators short-circuit. Assignment = is not an equality test.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use >= to include exact boundaries.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return the small-range message last.\n\nOrdered conditions partition input into clear outcomes.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A semicolon immediately after if creates an empty controlled statement.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn the small-range message last.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static string Plan(int minutes){if(minutes>=15)return \"Full lesson\";if(minutes>=5)return \"Quick review\";return \"Rest tonight.\";}\npublic static void Main(string[] args){"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Ordered conditions partition input into clear outcomes.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static string Plan(int minutes){if(minutes>=15)return \"Full lesson\";if(minutes>=5)return \"Quick review\";return \"Rest tonight.\";}\npublic static void Main(string[] args){\n\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Check the largest threshold first.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use >= to include exact boundaries.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nA semicolon immediately after if creates an empty controlled statement.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return the small-range message last.\n\nOrdered conditions partition input into clear outcomes.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "for-loops": {
+      "content_key": "972290265c7e02892e865b741a5a6d25bd312acc9287f822f706ecf9bd1bc589",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Accumulate a little at a time”?",
+          "answer": "Keep total outside the loop.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Read n from 0 to 80. Use a for loop to sum 1 through n and print the total once.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A for loop groups initialization, condition, and update. for(int i=1;i<=n;i++) visits 1 through n. Declare an accumulator outside the loop so it retains earlier additions.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Visit i=1 through i<=n.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input '4\\n'; expected output '10\\n'.\nCheck 2: input '0\\n'; expected output '0\\n'.\nCheck 3: input '80\\n'; expected output '3240\\n'.\n\nRequired structure:\n• a for loop\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Print after all additions.\n\nEach included number contributes once, and the empty case remains zero.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Resetting total inside the loop loses previous work.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nPrint after all additions.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Each included number contributes once, and the empty case remains zero.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nint n;if(!int.TryParse(Console.ReadLine(),out n))return;int total=0;for(int i=1;i<=n;i++)total+=i;Console.WriteLine(total);\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Keep total outside the loop.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.\n\nRequired structure: a for loop",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Visit i=1 through i<=n.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '4\\n', the required output is '10\\n'.\n\nFor input '0\\n', the required output is '0\\n'.\n\nResetting total inside the loop loses previous work.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Print after all additions.\n\nEach included number contributes once, and the empty case remains zero.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "switch": {
+      "content_key": "91b75e5ca698dfa6ce173251bff0c74fae719e4864784e5c646e3e346e216188",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “A readable menu”?",
+          "answer": "Add a section for each known number.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement Menu(int choice) using switch: 1 returns Read, 2 returns Build, default returns Unknown choice.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "switch maps a value to constant cases. Use break or return to end a case; C# prevents ordinary accidental fallthrough between nonempty sections. A default handles unsupported values.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "A return can finish each case.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• a switch menu\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Include default.\n\nThe method has a predictable response for unsupported choices.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't omit the fallback path.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nInclude default.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static string Menu(int choice){switch(choice){case 1:return \"Read\";case 2:return \"Build\";default:return \"Unknown choice.\";}}\npublic static void Main(string[] args){"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The method has a predictable response for unsupported choices.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static string Menu(int choice){switch(choice){case 1:return \"Read\";case 2:return \"Build\";default:return \"Unknown choice.\";}}\npublic static void Main(string[] args){\n\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Add a section for each known number.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.\n\nRequired structure: a switch menu",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "A return can finish each case.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDon't omit the fallback path.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Include default.\n\nThe method has a predictable response for unsupported choices.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "study-planner": {
+      "content_key": "80ec22a8a291277ec964e4ee6d8fa0315be7d55e08351046ac0484f065a44bee",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Mini-project: an evening plan”?",
+          "answer": "Both variables change during planning.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Read a budget from 0 to 120. Use while to spend five minutes per session. Print Sessions: N and Remaining: M; add Rest is welcome. if there are no sessions.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Combine input, a loop, and a summary. Each full session consumes five minutes. Track remaining minutes and sessions separately, and test zero, just below five, exactly five, and an ordinary value.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Subtract five and increase the count per iteration.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input '12\\n'; expected output 'Sessions: 2\\nRemaining: 2\\n'.\nCheck 2: input '5\\n'; expected output 'Sessions: 1\\nRemaining: 0\\n'.\nCheck 3: input '0\\n'; expected output 'Sessions: 0\\nRemaining: 0\\nRest is welcome.\\n'.\n\nRequired structure:\n• a bounded while loop\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Print the final summary outside the loop.\n\nThe loop handles exact and empty budgets without a special-case calculation.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Using >5 would miss exactly five minutes.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nPrint the final summary outside the loop.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The loop handles exact and empty budgets without a special-case calculation.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\n\npublic static void Main(string[] args){\nint budget;if(!int.TryParse(Console.ReadLine(),out budget))return;int sessions=0;while(budget>=5){budget-=5;sessions++;}Console.WriteLine($\"Sessions: {sessions}\\nRemaining: {budget}\");if(sessions==0)Console.WriteLine(\"Rest is welcome.\");\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Both variables change during planning.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.\n\nRequired structure: a bounded while loop",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Subtract five and increase the count per iteration.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '12\\n', the required output is 'Sessions: 2\\nRemaining: 2\\n'.\n\nFor input '5\\n', the required output is 'Sessions: 1\\nRemaining: 0\\n'.\n\nUsing >5 would miss exactly five minutes.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Print the final summary outside the loop.\n\nThe loop handles exact and empty budgets without a special-case calculation.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "strings": {
+      "content_key": "b377638088a1701f551b9dcf8fe56cd2211063e195acfc7edea1d0e338bb3c83",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Immutable text and clear comparison”?",
+          "answer": "Handle null first.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement CleanTitle(string text). Return empty text for null; otherwise return Trim() without changing the caller's string.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A C# string is immutable: operations like Trim and Replace return another string instead of changing the original. == compares string contents, not object identity.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Trim returns a new result.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return the normalized text.\n\nThe helper normalizes input without a hidden mutation.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Calling Trim without using its return value doesn't trim the original.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn the normalized text.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static string CleanTitle(string text){return text==null?\"\":text.Trim();}\npublic static void Main(string[] args){"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The helper normalizes input without a hidden mutation.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static string CleanTitle(string text){return text==null?\"\":text.Trim();}\npublic static void Main(string[] args){\n\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Handle null first.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Trim returns a new result.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nCalling Trim without using its return value doesn't trim the original.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return the normalized text.\n\nThe helper normalizes input without a hidden mutation.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "lists": {
+      "content_key": "0f8dc31b5d32bb4cb0cad8320c84985fc52b4c9ac4bb40a1057ffc32c0874bee",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “A list that grows with your data”?",
+          "answer": "Keep a running total.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement PositiveSum(List<int> values), summing only positive entries. Inputs and total fit int; an empty list returns zero.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "List<T> owns an ordered growable collection. Add appends, Count reports active items, and RemoveAt deletes by index. Arrays have fixed length; lists suit a changing task collection.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Visit each value with foreach.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Only add values greater than zero.\n\nThe list's length doesn't need to be guessed or manually tracked.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Use i<Count rather than i<=Count if you choose indexing.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nOnly add values greater than zero.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static int PositiveSum(List<int> values){int total=0;foreach(int value in values)if(value>0)total+=value;return total;}\npublic static void Main(string[] args){"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The list's length doesn't need to be guessed or manually tracked.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static int PositiveSum(List<int> values){int total=0;foreach(int value in values)if(value>0)total+=value;return total;}\npublic static void Main(string[] args){\n\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Keep a running total.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Visit each value with foreach.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nUse i<Count rather than i<=Count if you choose indexing.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Only add values greater than zero.\n\nThe list's length doesn't need to be guessed or manually tracked.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "dictionaries": {
+      "content_key": "8aa4175bee8d8101030ee458d666b18ef6d3fdfdc8c75c9e5280a18d3e1e849a",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Look up a value by its key”?",
+          "answer": "Declare an output integer.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement XpFor(Dictionary<string,int> xp,string name), using TryGetValue and returning zero when absent.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Dictionary<TKey,TValue> associates keys with values. The indexer throws for an absent key on reads; TryGetValue combines lookup and absence handling. Don't assume dictionary iteration has a meaningful sorted order.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use TryGetValue, not the indexer.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return zero on false without inserting.\n\nRead-only lookup has a clear absent-key policy.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "An unknown dictionary key isn't safe to read using the indexer.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn zero on false without inserting.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static int XpFor(Dictionary<string,int> xp,string name){int n;return xp.TryGetValue(name,out n)?n:0;}\npublic static void Main(string[] args){"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Read-only lookup has a clear absent-key policy.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static int XpFor(Dictionary<string,int> xp,string name){int n;return xp.TryGetValue(name,out n)?n:0;}\npublic static void Main(string[] args){\n\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Declare an output integer.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use TryGetValue, not the indexer.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nAn unknown dictionary key isn't safe to read using the indexer.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return zero on false without inserting.\n\nRead-only lookup has a clear absent-key policy.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "linq": {
+      "content_key": "1f806831e2bffb5c7bbcd786d0c8a71085522f0dad9b6b337f9d37b7e3b95241",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “A pipeline with a clear result”?",
+          "answer": "Remove duplicates with Distinct.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement UniqueSorted(List<int> values), returning a new List<int> using Distinct, OrderBy, and ToList. Preserve the input.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "LINQ supplies typed collection operations such as Where, Select, OrderBy, and Distinct through System.Linq. A lambda n=>n>0 describes a small function.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Sort explicitly using OrderBy.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Materialize with ToList before returning.\n\nThe pipeline communicates intent and returns an independent snapshot.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Distinct alone doesn't promise sorted order.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nMaterialize with ToList before returning.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static List<int> UniqueSorted(List<int> values){return values.Distinct().OrderBy(n=>n).ToList();}\npublic static void Main(string[] args){"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The pipeline communicates intent and returns an independent snapshot.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static List<int> UniqueSorted(List<int> values){return values.Distinct().OrderBy(n=>n).ToList();}\npublic static void Main(string[] args){\n\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Remove duplicates with Distinct.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Sort explicitly using OrderBy.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDistinct alone doesn't promise sorted order.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Materialize with ToList before returning.\n\nThe pipeline communicates intent and returns an independent snapshot.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "methods": {
+      "content_key": "b788095679c2c29e62a79b153b49d828c1631a9123850999190397fd7e94c647",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Give a reusable job a name”?",
+          "answer": "Guard both invalid ranges.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement SessionsWithDuration(int minutes,int duration=5). Return zero for negative minutes or non-positive duration, else complete sessions.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A method signature names its result type and parameter types. static methods can be called without an instance; instance methods operate on a particular object's state.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use an early return for invalid input.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Divide only on the valid path.\n\nA clear signature and validation make the calculation usable by several interfaces.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A return value and console output are different responsibilities.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nDivide only on the valid path.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static int SessionsWithDuration(int minutes,int duration=5){if(minutes<0||duration<=0)return 0;return minutes/duration;}\npublic static void Main(string[] args){"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "A clear signature and validation make the calculation usable by several interfaces.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static int SessionsWithDuration(int minutes,int duration=5){if(minutes<0||duration<=0)return 0;return minutes/duration;}\npublic static void Main(string[] args){\n\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Guard both invalid ranges.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use an early return for invalid input.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nA return value and console output are different responsibilities.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Divide only on the valid path.\n\nA clear signature and validation make the calculation usable by several interfaces.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "out-parameters": {
+      "content_key": "1af2b72e8cb6df929672db11f74392f8ecb2b66b475ebc43250f939c984e0e67",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “A success flag and an output value”?",
+          "answer": "Parse into a temporary local.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement TryMinutes(string text,out int minutes). Accept trimmed integers 0–1440. On any failure set minutes=0 and return false.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Ordinary parameters pass values; for a class reference, the reference value is copied, not the entire object. out explicitly lets a method assign a caller's variable and requires assignment before returning.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Check the range after conversion.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Assign the out value on every return path.\n\nThe output parameter never contains an ambiguous stale result.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "An out parameter must be assigned even when the method returns false.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nAssign the out value on every return path.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static bool TryMinutes(string text,out int minutes){int n;if(!int.TryParse(text,out n)||n<0||n>1440){minutes=0;return false;}minutes=n;return true;}\npublic static void Main(string[] args){"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The output parameter never contains an ambiguous stale result.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static bool TryMinutes(string text,out int minutes){int n;if(!int.TryParse(text,out n)||n<0||n>1440){minutes=0;return false;}minutes=n;return true;}\npublic static void Main(string[] args){\n\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Parse into a temporary local.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Check the range after conversion.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nAn out parameter must be assigned even when the method returns false.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Assign the out value on every return path.\n\nThe output parameter never contains an ambiguous stale result.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "namespaces": {
+      "content_key": "8f68398127ee175862201d947ad00c6a55e13438fb9e44fff83589ae5c3492a6",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Keep related names together”?",
+          "answer": "Put the helper outside Program.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Define namespace Planning with public static class Tools and public static int Sessions(int minutes), returning zero for negative minutes, otherwise minutes/5.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A namespace groups types and prevents collisions. using shortens names; it doesn't download a package or copy source. A project may split classes into files compiled together.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Expose both the class and its method publicly.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Keep validation inside Sessions.\n\nA named public interface can move into a library without changing callers.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A using directive isn't a package installation.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nKeep validation inside Sessions.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\nnamespace Planning{public static class Tools{public static int Sessions(int minutes){return minutes<0?0:minutes/5;}}}\npublic class Program {\n\npublic static void Main(string[] args){"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "A named public interface can move into a library without changing callers.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\nnamespace Planning{public static class Tools{public static int Sessions(int minutes){return minutes<0?0:minutes/5;}}}\npublic class Program {\n\npublic static void Main(string[] args){\n\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Put the helper outside Program.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Expose both the class and its method publicly.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nA using directive isn't a package installation.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Keep validation inside Sessions.\n\nA named public interface can move into a library without changing callers.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "exceptions": {
+      "content_key": "40cd80bb9fb9d600130cdc52885ae75e2f606f23bcdc26ffa53f385e99390478",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Recover at a useful boundary”?",
+          "answer": "Replace null with empty text.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement ReadFirst(string text), reading one line through StringReader inside a using block. Return empty text for null or no line.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Exceptions report failures that can't be represented by an ordinary result at that point. Catch a specific type when you can recover; don't hide every exception or continue with partially valid state.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Create the reader inside using(...).",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "ReadLine can itself return null.\n\nResource lifetime is explicit even when later reader code fails.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't catch all errors merely to pretend an operation succeeded.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReadLine can itself return null.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static string ReadFirst(string text){using(var input=new StringReader(text??\"\")){return input.ReadLine()??\"\";}}\npublic static void Main(string[] args){"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Resource lifetime is explicit even when later reader code fails.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static string ReadFirst(string text){using(var input=new StringReader(text??\"\")){return input.ReadLine()??\"\";}}\npublic static void Main(string[] args){\n\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Replace null with empty text.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Create the reader inside using(...).",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDon't catch all errors merely to pretend an operation succeeded.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "ReadLine can itself return null.\n\nResource lifetime is explicit even when later reader code fails.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "classes": {
+      "content_key": "5bd30850168c194279d46f977c0b8d08ae9446630448f6f16c5c37d3f8c33d5e",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Encapsulate state and its rules”?",
+          "answer": "Put the field inside the class.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement class Counter with private int value initialized to zero, public Increment(), and a public read-only int Value property.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A class is a reference type: assigning its variable copies a reference to the same object. Fields store state, and methods control permitted changes. private hides implementation details; public exposes the supported interface.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Expose a getter without a public setter.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Increment updates the private field.\n\nAn object's interface controls how its state changes.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Two references to one class instance aren't independent copies.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nIncrement updates the private field.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class Counter{private int value=0;public void Increment(){value++;}public int Value{get{return value;}}}\npublic class Program {\n\npublic static void Main(string[] args){"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "An object's interface controls how its state changes.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class Counter{private int value=0;public void Increment(){value++;}public int Value{get{return value;}}}\npublic class Program {\n\npublic static void Main(string[] args){\n\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Put the field inside the class.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Expose a getter without a public setter.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nTwo references to one class instance aren't independent copies.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Increment updates the private field.\n\nAn object's interface controls how its state changes.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "properties": {
+      "content_key": "8275510c55989f827bfb2fb29059aa32e1f0f2f9ead35dc3e91822c62c06a4c9",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Validate at the model boundary”?",
+          "answer": "Use private set on both properties.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement public TaskItem(string title), read-only-to-callers Title and Done properties, and Complete(). New tasks begin incomplete; Complete is idempotent.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Properties provide method-like access with field-like syntax. A private setter lets the class change a value while callers only observe it. A constructor is a useful place to normalize input and reject invalid initial state.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Set the title in the constructor.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Complete should assign true rather than toggle.\n\nThe interface exposes a deliberate transition rather than arbitrary flags.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A Complete operation shouldn't toggle an already completed task back open.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nComplete should assign true rather than toggle.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class TaskItem{public string Title{get;private set;}public bool Done{get;private set;}public TaskItem(string title){Title=title;Done=false;}public void Complete(){Done=true;}}\npublic class Program {\n\npublic static void Main(string[] args){"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The interface exposes a deliberate transition rather than arbitrary flags.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class TaskItem{public string Title{get;private set;}public bool Done{get;private set;}public TaskItem(string title){Title=title;Done=false;}public void Complete(){Done=true;}}\npublic class Program {\n\npublic static void Main(string[] args){\n\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Use private set on both properties.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Set the title in the constructor.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nA Complete operation shouldn't toggle an already completed task back open.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Complete should assign true rather than toggle.\n\nThe interface exposes a deliberate transition rather than arbitrary flags.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "interfaces": {
+      "content_key": "9a5a8022bda2a35fd1f29a644d0d32a9e55607e7a6ffa662a792836cb57ea6fb",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Describe the capability you need”?",
+          "answer": "The class implements the named interface.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement public interface ILabel { string Text(); } and class MoonLabel returning Moon Book. Implement Program.Render(ILabel label) returning [TEXT].",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "An interface names operations without choosing their implementation. Different classes can satisfy the same contract. This supports substituting a memory store in tests or a file store in production.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Call the capability rather than hardcoding Moon Book in Render.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Surround the returned text with brackets.\n\nThe renderer works for any implementation of the small contract.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A concrete-type check would defeat this substitution.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nSurround the returned text with brackets.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic interface ILabel{string Text();}public class MoonLabel:ILabel{public string Text(){return \"Moon Book\";}}public class AlternateLabel:ILabel{public string Text(){return \"Other\";}}\npublic class Program {\npublic static string Render(ILabel label){return \"[\"+label.Text()+\"]\";}\npublic static void Main(string[] args){"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The renderer works for any implementation of the small contract.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic interface ILabel{string Text();}public class MoonLabel:ILabel{public string Text(){return \"Moon Book\";}}public class AlternateLabel:ILabel{public string Text(){return \"Other\";}}\npublic class Program {\npublic static string Render(ILabel label){return \"[\"+label.Text()+\"]\";}\npublic static void Main(string[] args){\n\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "The class implements the named interface.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Call the capability rather than hardcoding Moon Book in Render.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nA concrete-type check would defeat this substitution.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Surround the returned text with brackets.\n\nThe renderer works for any implementation of the small contract.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "enums-events": {
+      "content_key": "ccd61e7dde3466756ed183d4169c2072b82d719839f4454376cacc405fbcab2a",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Named states and small callbacks”?",
+          "answer": "Guard null first.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement RunTwice(Action action), invoking a non-null callback exactly twice and safely doing nothing for null.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "An enum gives names to related states, avoiding undocumented integer flags. A delegate represents a callable method; Action is a common built-in delegate for a callback without a return value.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Call the delegate with ().",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Don't introduce a loop that runs more than twice.\n\nThe callback is decoupled from whatever UI triggers it.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A callback that captures a UI object must not be kept longer than its intended lifetime.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nDon't introduce a loop that runs more than twice.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static void RunTwice(Action action){if(action==null)return;action();action();}\npublic static void Main(string[] args){"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The callback is decoupled from whatever UI triggers it.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static void RunTwice(Action action){if(action==null)return;action();action();}\npublic static void Main(string[] args){\n\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Guard null first.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Call the delegate with ().",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nA callback that captures a UI object must not be kept longer than its intended lifetime.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Don't introduce a loop that runs more than twice.\n\nThe callback is decoupled from whatever UI triggers it.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "optional-winforms": {
+      "content_key": "66de58dfcfb39fb0575b77240f660d4bf9627c6996a10a8f4b9fc6cb87f42e46",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Optional horizon: a WinForms window”?",
+          "answer": "Guard null.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement OnClicks(Action click,int count), invoking the callback count times for nonnegative counts, and doing nothing for negative counts or a null action.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Windows Forms is a Windows-only .NET GUI toolkit. It isn't required for this Linux-friendly console course. A button's Click event calls a handler; Application.Run starts the message loop.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use a bounded loop.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Keep UI-specific code outside this helper.\n\nThe callback contract is verified independently of Windows.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A Windows GUI cannot be validated by merely running a Linux console fallback.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nKeep UI-specific code outside this helper.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static void OnClicks(Action click,int count){if(click==null)return;for(int i=0;i<count;i++)click();}\npublic static void Main(string[] args){"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The callback contract is verified independently of Windows.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\n\npublic class Program {\npublic static void OnClicks(Action click,int count){if(click==null)return;for(int i=0;i<count;i++)click();}\npublic static void Main(string[] args){\n\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Guard null.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use a bounded loop.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nA Windows GUI cannot be validated by merely running a Linux console fallback.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Keep UI-specific code outside this helper.\n\nThe callback contract is verified independently of Windows.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "task-model": {
+      "content_key": "46a13f74e9dbcb756212ad0a16307abf9cc3aa7450bbb596c9dcc11f87d0d1aa",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Tasks · a protected organizer”?",
+          "answer": "Normalize before checking duplicates.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Complete Organizer.Add, Complete, and Remove using the supplied fields/properties. Enforce trimmed unique titles, 1–80 code units, no internal CR/newline/tab, and at most twenty tasks. Return false on rejection; Complete and Remove use one-based numbers.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "The organizer owns up to twenty tasks. Titles are trimmed, unique, single-line text up to eighty UTF-16 code units. A TaskItem protects Title and Done with private setters.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Check the number before subtracting one.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class TaskItem{public string Title{get;private set;}public bool Done{get;private set;}public TaskItem(string title){Title=title;}public void Complete(){Done=true;}}"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Append only after every validation succeeds.\n\nThe object owns its rules instead of relying on every UI caller to remember them.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A read-only enumerable doesn't justify exposing mutable fields on each record.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nAppend only after every validation succeeds.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class TaskItem{public string Title{get;private set;}public bool Done{get;private set;}public TaskItem(string title){Title=title;}public void Complete(){Done=true;}}\npublic class Organizer{private List<TaskItem> rows=new List<TaskItem>();public int Count{get{return rows.Count;}}public IEnumerable<TaskItem> Entries{get{return rows.AsReadOnly();}}\npublic bool Add(string text){if(text==null)return false;string title=text.Trim();if(title.Length==0||title.Length>80||title.IndexOfAny(new[]{'\\r','\\n','\\t'})>=0||rows.Count>=20||rows.Any(t=>t.Title==title))return false;rows.Add(new TaskItem(title));return true;}\npublic bool Complete(int number){if(number<1||number>rows.Count)return false;rows[number-1].Complete();return true;}\npublic bool Remove(int number){if(number<1||number>rows.Count)return false;rows.RemoveAt(number-1);return true;}\n}\npublic class Program {\n"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The object owns its rules instead of relying on every UI caller to remember them.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class TaskItem{public string Title{get;private set;}public bool Done{get;private set;}public TaskItem(string title){Title=title;}public void Complete(){Done=true;}}\npublic class Organizer{private List<TaskItem> rows=new List<TaskItem>();public int Count{get{return rows.Count;}}public IEnumerable<TaskItem> Entries{get{return rows.AsReadOnly();}}\npublic bool Add(string text){if(text==null)return false;string title=text.Trim();if(title.Length==0||title.Length>80||title.IndexOfAny(new[]{'\\r','\\n','\\t'})>=0||rows.Count>=20||rows.Any(t=>t.Title==title))return false;rows.Add(new TaskItem(title));return true;}\npublic bool Complete(int number){if(number<1||number>rows.Count)return false;rows[number-1].Complete();return true;}\npublic bool Remove(int number){if(number<1||number>rows.Count)return false;rows.RemoveAt(number-1);return true;}\n}\npublic class Program {\n\npublic static void Main(string[] args){\n\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Normalize before checking duplicates.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Check the number before subtracting one.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nA read-only enumerable doesn't justify exposing mutable fields on each record.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Append only after every validation succeeds.\n\nThe object owns its rules instead of relying on every UI caller to remember them.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "task-commands": {
+      "content_key": "86bdad14e04f0f3dfaa70cb17debe96163eaffc747a35746a9ca5eb44b04ce19",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Tasks · clear console actions”?",
+          "answer": "Use ordinal StartsWith for command prefixes.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement Command(Organizer book,string line): ADD title, DONE n, REMOVE n, and LIST. Success messages are Added., Marked complete., Removed.; invalid add returns Could not add task.; invalid selection returns Invalid task number. LIST uses 1. [ ] TITLE or [x]; empty returns Your list is quiet. Otherwise Unknown command.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Translate text into model operations. ADD takes the rest of the line as a title; DONE and REMOVE take a complete integer; LIST formats a stable snapshot in insertion order.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Parse the full selection suffix before calling the model.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class TaskItem{public string Title{get;private set;}public bool Done{get;private set;}public TaskItem(string title){Title=title;}public void Complete(){Done=true;}}\npublic class Organizer{private List<TaskItem> rows=new List<TaskItem>();public int Count{get{return rows.Count;}}public IEnumerable<TaskItem> Entries{get{return rows.AsReadOnly();}}"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Join formatted lines with newline, not an extra final blank line.\n\nText mistakes produce messages without corrupting the model.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't use Contains to recognize commands: a title could contain the same word.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nJoin formatted lines with newline, not an extra final blank line.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class TaskItem{public string Title{get;private set;}public bool Done{get;private set;}public TaskItem(string title){Title=title;}public void Complete(){Done=true;}}\npublic class Organizer{private List<TaskItem> rows=new List<TaskItem>();public int Count{get{return rows.Count;}}public IEnumerable<TaskItem> Entries{get{return rows.AsReadOnly();}}\npublic bool Add(string text){if(text==null)return false;string title=text.Trim();if(title.Length==0||title.Length>80||title.IndexOfAny(new[]{'\\r','\\n','\\t'})>=0||rows.Count>=20||rows.Any(t=>t.Title==title))return false;rows.Add(new TaskItem(title));return true;}\npublic bool Complete(int number){if(number<1||number>rows.Count)return false;rows[number-1].Complete();return true;}\npublic bool Remove(int number){if(number<1||number>rows.Count)return false;rows.RemoveAt(number-1);return true;}\n}\npublic class Program {\npublic static string Command(Organizer book,string line){\nif(line==\"LIST\"){if(book.Count==0)return \"Your list is quiet.\";return string.Join(\"\\n\",book.Entries.Select((t,i)=>$\"{i+1}. [{(t.Done?\"x\":\" \")}] {t.Title}\"));}\nif(line.StartsWith(\"ADD \",StringComparison.Ordinal))return book.Add(line.Substring(4))?\"Added.\":\"Could not add task.\";"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Text mistakes produce messages without corrupting the model.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class TaskItem{public string Title{get;private set;}public bool Done{get;private set;}public TaskItem(string title){Title=title;}public void Complete(){Done=true;}}\npublic class Organizer{private List<TaskItem> rows=new List<TaskItem>();public int Count{get{return rows.Count;}}public IEnumerable<TaskItem> Entries{get{return rows.AsReadOnly();}}\npublic bool Add(string text){if(text==null)return false;string title=text.Trim();if(title.Length==0||title.Length>80||title.IndexOfAny(new[]{'\\r','\\n','\\t'})>=0||rows.Count>=20||rows.Any(t=>t.Title==title))return false;rows.Add(new TaskItem(title));return true;}\npublic bool Complete(int number){if(number<1||number>rows.Count)return false;rows[number-1].Complete();return true;}\npublic bool Remove(int number){if(number<1||number>rows.Count)return false;rows.RemoveAt(number-1);return true;}\n}\npublic class Program {\npublic static string Command(Organizer book,string line){\nif(line==\"LIST\"){if(book.Count==0)return \"Your list is quiet.\";return string.Join(\"\\n\",book.Entries.Select((t,i)=>$\"{i+1}. [{(t.Done?\"x\":\" \")}] {t.Title}\"));}\nif(line.StartsWith(\"ADD \",StringComparison.Ordinal))return book.Add(line.Substring(4))?\"Added.\":\"Could not add task.\";\nif(line.StartsWith(\"DONE \",StringComparison.Ordinal)||line.StartsWith(\"REMOVE \",StringComparison.Ordinal)){bool remove=line.StartsWith(\"REMOVE \",StringComparison.Ordinal);int n;if(!int.TryParse(line.Substring(remove?7:5),out n))return \"Invalid task number.\";return (remove?book.Remove(n):book.Complete(n))?(remove?\"Removed.\":\"Marked complete.\"):\"Invalid task number.\";}return \"Unknown command.\"; }\npublic static void Main(string[] args){\n\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Use ordinal StartsWith for command prefixes.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Parse the full selection suffix before calling the model.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDon't use Contains to recognize commands: a title could contain the same word.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Join formatted lines with newline, not an extra final blank line.\n\nText mistakes produce messages without corrupting the model.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "moon-tasks": {
+      "content_key": "9dc09e618897525c8ce91545053de4f68cbeae201409f0491b55494ab2ff0ad1",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Tasks · remember your work”?",
+          "answer": "Use a staged Organizer and its Add method to validate file records.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Finish Save(Organizer,string) and Load(string,out Organizer). Save the MOON_TASKS_V1 header, count, then status-tab-title lines through a temporary neighbor before replacing/moving the target. Load checks exact count <=20, valid flags and model rules, returning false/null on failure. Preserve the supplied complete CLI; failed LOAD must leave it unchanged.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "The complete app adds SAVE, LOAD, and QUIT. Its versioned UTF-8 file records a count and status-tab-title rows. Load validates every row into a staged Organizer and replaces the live model only on success.\n\nCheck method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Write the temporary file completely before replacement; catch expected I/O failures.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\nCheck 2: input 'ADD Read tonight\\nDONE 1\\nSAVE\\nADD Build\\nLOAD\\nLIST\\nQUIT\\n'; expected output 'Moon Tasks ready.\\nAdded.\\nMarked complete.\\nSaved.\\nAdded.\\nLoaded.\\n1. [x] Read tonight\\nGood night.\\n'.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class TaskItem{public string Title{get;private set;}public bool Done{get;private set;}public TaskItem(string title){Title=title;}public void Complete(){Done=true;}}\npublic class Organizer{private List<TaskItem> rows=new List<TaskItem>();public int Count{get{return rows.Count;}}public IEnumerable<TaskItem> Entries{get{return rows.AsReadOnly();}}\npublic bool Add(string text){if(text==null)return false;string title=text.Trim();if(title.Length==0||title.Length>80||title.IndexOfAny(new[]{'\\r','\\n','\\t'})>=0||rows.Count>=20||rows.Any(t=>t.Title==title))return false;rows.Add(new TaskItem(title));return true;}"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Require exact header/count/flags and only publish the staged model after every row passes.\n\nThe complete CLI combines OOP, LINQ, checked parsing, and recoverable persistence without an external library.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't replace the live model on a failed or partial load. Don't delete the old target to force an overwrite.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nRequire exact header/count/flags and only publish the staged model after every row passes.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class TaskItem{public string Title{get;private set;}public bool Done{get;private set;}public TaskItem(string title){Title=title;}public void Complete(){Done=true;}}\npublic class Organizer{private List<TaskItem> rows=new List<TaskItem>();public int Count{get{return rows.Count;}}public IEnumerable<TaskItem> Entries{get{return rows.AsReadOnly();}}\npublic bool Add(string text){if(text==null)return false;string title=text.Trim();if(title.Length==0||title.Length>80||title.IndexOfAny(new[]{'\\r','\\n','\\t'})>=0||rows.Count>=20||rows.Any(t=>t.Title==title))return false;rows.Add(new TaskItem(title));return true;}\npublic bool Complete(int number){if(number<1||number>rows.Count)return false;rows[number-1].Complete();return true;}\npublic bool Remove(int number){if(number<1||number>rows.Count)return false;rows.RemoveAt(number-1);return true;}\n}\npublic class Program {\npublic static bool Save(Organizer book,string path){string temp=path+\".tmp\";try{var lines=new List<string>{\"MOON_TASKS_V1\",book.Count.ToString(System.Globalization.CultureInfo.InvariantCulture)};lines.AddRange(book.Entries.Select(t=>(t.Done?\"1\":\"0\")+\"\\t\"+t.Title));File.WriteAllLines(temp,lines,new System.Text.UTF8Encoding(false,true));if(File.Exists(path))File.Replace(temp,path,null);else File.Move(temp,path);return true;}catch(IOException){return false;}catch(UnauthorizedAccessException){return false;}finally{try{if(File.Exists(temp))File.Delete(temp);}catch(IOException){}catch(UnauthorizedAccessException){}}}\npublic static bool Load(string path,out Organizer result){result=null;try{string[] lines=File.ReadAllLines(path,new System.Text.UTF8Encoding(false,true));int count;if(lines.Length<2||lines[0]!=\"MOON_TASKS_V1\"||!int.TryParse(lines[1],out count)||count<0||count>20||lines.Length!=count+2)return false;var staged=new Organizer();for(int i=0;i<count;i++){string row=lines[i+2];if(row.Length<3||row[1]!='\\t'||(row[0]!='0'&&row[0]!='1')||!staged.Add(row.Substring(2)))return false;if(row[0]=='1')staged.Complete(i+1);}result=staged;return true;}catch(IOException){return false;}catch(UnauthorizedAccessException){return false;}catch(System.Text.DecoderFallbackException){return false;}}\npublic static string Command(Organizer book,string line){\nif(line==\"LIST\"){if(book.Count==0)return \"Your list is quiet.\";return string.Join(\"\\n\",book.Entries.Select((t,i)=>$\"{i+1}. [{(t.Done?\"x\":\" \")}] {t.Title}\"));}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The complete CLI combines OOP, LINQ, checked parsing, and recoverable persistence without an external library.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.IO;\npublic class TaskItem{public string Title{get;private set;}public bool Done{get;private set;}public TaskItem(string title){Title=title;}public void Complete(){Done=true;}}\npublic class Organizer{private List<TaskItem> rows=new List<TaskItem>();public int Count{get{return rows.Count;}}public IEnumerable<TaskItem> Entries{get{return rows.AsReadOnly();}}\npublic bool Add(string text){if(text==null)return false;string title=text.Trim();if(title.Length==0||title.Length>80||title.IndexOfAny(new[]{'\\r','\\n','\\t'})>=0||rows.Count>=20||rows.Any(t=>t.Title==title))return false;rows.Add(new TaskItem(title));return true;}\npublic bool Complete(int number){if(number<1||number>rows.Count)return false;rows[number-1].Complete();return true;}\npublic bool Remove(int number){if(number<1||number>rows.Count)return false;rows.RemoveAt(number-1);return true;}\n}\npublic class Program {\npublic static bool Save(Organizer book,string path){string temp=path+\".tmp\";try{var lines=new List<string>{\"MOON_TASKS_V1\",book.Count.ToString(System.Globalization.CultureInfo.InvariantCulture)};lines.AddRange(book.Entries.Select(t=>(t.Done?\"1\":\"0\")+\"\\t\"+t.Title));File.WriteAllLines(temp,lines,new System.Text.UTF8Encoding(false,true));if(File.Exists(path))File.Replace(temp,path,null);else File.Move(temp,path);return true;}catch(IOException){return false;}catch(UnauthorizedAccessException){return false;}finally{try{if(File.Exists(temp))File.Delete(temp);}catch(IOException){}catch(UnauthorizedAccessException){}}}\npublic static bool Load(string path,out Organizer result){result=null;try{string[] lines=File.ReadAllLines(path,new System.Text.UTF8Encoding(false,true));int count;if(lines.Length<2||lines[0]!=\"MOON_TASKS_V1\"||!int.TryParse(lines[1],out count)||count<0||count>20||lines.Length!=count+2)return false;var staged=new Organizer();for(int i=0;i<count;i++){string row=lines[i+2];if(row.Length<3||row[1]!='\\t'||(row[0]!='0'&&row[0]!='1')||!staged.Add(row.Substring(2)))return false;if(row[0]=='1')staged.Complete(i+1);}result=staged;return true;}catch(IOException){return false;}catch(UnauthorizedAccessException){return false;}catch(System.Text.DecoderFallbackException){return false;}}\npublic static string Command(Organizer book,string line){\nif(line==\"LIST\"){if(book.Count==0)return \"Your list is quiet.\";return string.Join(\"\\n\",book.Entries.Select((t,i)=>$\"{i+1}. [{(t.Done?\"x\":\" \")}] {t.Title}\"));}\nif(line.StartsWith(\"ADD \",StringComparison.Ordinal))return book.Add(line.Substring(4))?\"Added.\":\"Could not add task.\";\nif(line.StartsWith(\"DONE \",StringComparison.Ordinal)||line.StartsWith(\"REMOVE \",StringComparison.Ordinal)){bool remove=line.StartsWith(\"REMOVE \",StringComparison.Ordinal);int n;if(!int.TryParse(line.Substring(remove?7:5),out n))return \"Invalid task number.\";return (remove?book.Remove(n):book.Complete(n))?(remove?\"Removed.\":\"Marked complete.\"):\"Invalid task number.\";}return \"Unknown command.\"; }\npublic static void Main(string[] args){\nstring path=args.Length>0?args[0]:\"moon-tasks.txt\";var book=new Organizer();Console.WriteLine(\"Moon Tasks ready.\");string line;while((line=Console.ReadLine())!=null){if(line==\"QUIT\"){Console.WriteLine(\"Good night.\");break;}if(line.Length==0)continue;if(line.Length>256){Console.WriteLine(\"Command too long.\");continue;}if(line==\"SAVE\"){Console.WriteLine(Save(book,path)?\"Saved.\":\"Couldn't save yet.\");continue;}if(line==\"LOAD\"){Organizer restored;if(Load(path,out restored)){book=restored;Console.WriteLine(\"Loaded.\");}else Console.WriteLine(\"Couldn't load; your list is unchanged.\");continue;}Console.WriteLine(Command(book,line));}\n}\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Use a staged Organizer and its Add method to validate file records.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Check method signatures and access levels. Validate values before changing state; keep console formatting separate from logic.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Write the temporary file completely before replacement; catch expected I/O failures.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nFor input 'ADD Read tonight\\nDONE 1\\nSAVE\\nADD Build\\nLOAD\\nLIST\\nQUIT\\n', the required output is 'Moon Tasks ready.\\nAdded.\\nMarked complete.\\nSaved.\\nAdded.\\nLoaded.\\n1. [x] Read tonight\\nGood night.\\n'.\n\nDon't replace the live model on a failed or partial load. Don't delete the old target to force an overwrite.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Require exact header/count/flags and only publish the staged model after every row passes.\n\nThe complete CLI combines OOP, LINQ, checked parsing, and recoverable persistence without an external library.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    }
+  }
+}

@@ -3,6 +3,7 @@ from PySide6.QtGui import QColor, QLinearGradient, QPainter, QPen, QRadialGradie
 from PySide6.QtWidgets import QWidget, QApplication
 from config import MOTION_MS, CARD_RADIUS, ACCENT, SURFACE_LIGHT, BG_DEEP
 from ui.theme import column, alpha
+from ui.appearance import color, is_light
 
 
 class Card(QWidget):
@@ -25,6 +26,12 @@ class Card(QWidget):
         if interactive:
             self.setCursor(Qt.CursorShape.PointingHandCursor)
             self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+            self.clicked.connect(self.play_tap)
+
+    def play_tap(self):
+        engine = getattr(self.window(), "sound_engine", None)
+        if engine:
+            engine.play("tap")
 
     def mouseReleaseEvent(self, event):
         if self.interactive and event.button() == Qt.MouseButton.LeftButton and self.rect().contains(event.position().toPoint()):
@@ -86,10 +93,20 @@ class Card(QWidget):
         super().leaveEvent(event)
 
     def hideEvent(self, event):
+        from ui.widgets.transitions import finish_transition
+        finish_transition(self)
         self.anim.stop()
         if self.pulse_group:
             self.pulse_group.stop()
         super().hideEvent(event)
+
+    def focusInEvent(self, event):
+        self.update()
+        super().focusInEvent(event)
+
+    def focusOutEvent(self, event):
+        self.update()
+        super().focusOutEvent(event)
 
     def paintEvent(self, event):
         p = QPainter(self)
@@ -97,17 +114,20 @@ class Card(QWidget):
         rect = QRectF(4, 5 - 2*self._hover, self.width()-8, self.height()-10)
         p.setPen(Qt.PenStyle.NoPen)
         for offset, opacity in ((5, 65), (3, 85)):
-            p.setBrush(alpha(BG_DEEP, opacity))
+            p.setBrush(QColor(63, 35, 57, int(opacity * .12)) if is_light() else alpha(BG_DEEP, opacity))
             p.drawRoundedRect(rect.translated(0, offset), CARD_RADIUS, CARD_RADIUS)
         gradient = QLinearGradient(rect.topLeft(), rect.bottomRight())
         if self.light:
-            gradient.setColorAt(0, QColor(SURFACE_LIGHT))
-            gradient.setColorAt(1, QColor("#cbbdc4"))
+            gradient.setColorAt(0, QColor(color(SURFACE_LIGHT)))
+            gradient.setColorAt(1, QColor("#ead0dd" if is_light() else "#cbbdc4"))
+        elif is_light():
+            gradient.setColorAt(0, QColor("#fffafd" if self.hero else "#ffffff"))
+            gradient.setColorAt(1, QColor("#f2e8f0" if self.hero else "#faf6fa"))
         else:
-            gradient.setColorAt(0, QColor(67 if self.hero else 49, 49 if self.hero else 42, 62 if self.hero else 51, 205))
-            gradient.setColorAt(1, QColor(25, 21, 32, 190))
+            gradient.setColorAt(0, QColor(48 if self.hero else 36, 36 if self.hero else 30, 45 if self.hero else 39, 240))
+            gradient.setColorAt(1, QColor(25, 21, 32, 240))
         p.setBrush(gradient)
-        p.setPen(QPen(alpha(ACCENT, 35 + 65*self._hover), 1))
+        p.setPen(QPen(alpha(ACCENT, 38 + 85*max(self._hover, float(self.hasFocus()))), 1))
         p.drawRoundedRect(rect, CARD_RADIUS, CARD_RADIUS)
         p.save()
         from PySide6.QtGui import QPainterPath
@@ -119,7 +139,7 @@ class Card(QWidget):
         haze.setColorAt(1, alpha(ACCENT, 0))
         p.fillRect(rect, haze)
         shine = QLinearGradient(rect.topLeft(), rect.bottomLeft())
-        shine.setColorAt(0, QColor(246, 245, 244, 18))
+        shine.setColorAt(0, QColor(246, 245, 244, 7))
         shine.setColorAt(.45, QColor(246, 245, 244, 0))
         p.fillRect(rect, shine)
         p.restore()

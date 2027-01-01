@@ -8,6 +8,7 @@ from strings import tr
 from core.prestige import rank_for_xp
 from ui.theme import alpha, label, eyebrow, meter, FONT
 from ui.widgets.card import Card
+from ui.appearance import color
 
 
 class Constellation(QWidget):
@@ -54,9 +55,9 @@ class Constellation(QWidget):
                 shape.moveTo(q) if i == 0 else shape.lineTo(q)
             shape.closeSubpath()
             p.setPen(QPen(alpha(ACCENT, 180 if lit else 60), .8))
-            p.setBrush(QColor(TEXT) if lit else alpha(ACCENT, 30))
+            p.setBrush(QColor(color(TEXT)) if lit else alpha(ACCENT, 30))
             p.drawPath(shape)
-            p.setPen(QColor(TEXT if lit else MUTED))
+            p.setPen(QColor(color(TEXT if lit else MUTED)))
             p.drawText(QRectF(point.x()-50, point.y()+15, 100, 25), Qt.AlignmentFlag.AlignCenter,
                        titles.get(course_id, course_id))
         # A small hand-drawn trophy, never an emoji or a platform-dependent glyph.
@@ -70,7 +71,7 @@ class Constellation(QWidget):
         p.drawPath(cup)
         p.drawLine(QPointF(x,y+1), QPointF(x,y+7))
         p.drawLine(QPointF(x-5,y+7), QPointF(x+5,y+7))
-        p.setPen(QColor(ACCENT if trophy else MUTED))
+        p.setPen(QColor(color(ACCENT if trophy else MUTED)))
         p.drawText(QRectF(10,self.height()-30,w-75,25), Qt.AlignmentFlag.AlignLeft,
                    tr("weekly_trophies", count=self.store.trophies))
 

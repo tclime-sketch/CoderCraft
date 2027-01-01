@@ -1,0 +1,2094 @@
+{
+  "version": 1,
+  "language": "javascript",
+  "lessons": {
+    "hello": {
+      "content_key": "00e5bc29c7eab678d6f7ed419a1a2bfc647da491b974999b0a8f6ac4dbaba0c7",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Your first console message”?",
+          "answer": "Each console.log prints one line.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Use two console.log calls. Print Hello, moon! then I am learning JavaScript. on separate lines.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "JavaScript gives instructions to a computer. In this course, Node.js runs your code locally; a browser is not involved. Install Node.js 20+ separately if the Run button reports it missing. No npm packages or network access are needed for these lessons.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Put each message inside matching quotes.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output 'Hello, moon!\\nI am learning JavaScript.\\n'.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "console.log('Hello, moon!');"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Match capitalization, punctuation, and the order of the two messages.\n\nYour program prints two separate messages in the requested order.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "JavaScript is case-sensitive: use console.log, not Console.Log. Close both quotes and parentheses.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nMatch capitalization, punctuation, and the order of the two messages.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Your program prints two separate messages in the requested order.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "console.log('Hello, moon!');\nconsole.log('I am learning JavaScript.');"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Each console.log prints one line.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Put each message inside matching quotes.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is 'Hello, moon!\\nI am learning JavaScript.\\n'.\n\nJavaScript is case-sensitive: use console.log, not Console.Log. Close both quotes and parentheses.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Match capitalization, punctuation, and the order of the two messages.\n\nYour program prints two separate messages in the requested order.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "bindings": {
+      "content_key": "4a11782e23dc8f05dcd66f8709079aebd50ca7996fbc18f214810bf9a549908f",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Keep a value with const and let”?",
+          "answer": "Use let for a value you reassign.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Create a score starting at 7, increase it by 3, then print the final score (10).",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A binding is a name for a value. const name = 'Ada' creates a binding you cannot reassign. let steps = 1 creates one you can update. Prefer const until reassignment is needed.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "score += 3 adds three to the old value.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output '10\\n'.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "let score = 7;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Print score after changing it.\n\nThe binding retains the updated numeric score.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Do not redeclare the same let name in the same scope. A quoted '5' is text, not the number 5.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nPrint score after changing it.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "let score = 7;\nscore += 3;"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The binding retains the updated numeric score.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "let score = 7;\nscore += 3;\nconsole.log(score);"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Use let for a value you reassign.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "score += 3 adds three to the old value.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is '10\\n'.\n\nDo not redeclare the same let name in the same scope. A quoted '5' is text, not the number 5.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Print score after changing it.\n\nThe binding retains the updated numeric score.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "numbers": {
+      "content_key": "309639240b73baa59b6a43b44a097d8eb749ad8405f0c2d193c23ffdc0526e16",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Turn input text into a number”?",
+          "answer": "Convert input with Number.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Read a whole number of minutes (0–120). Print the number of complete five-minute sessions, then leftover minutes, each on its own line.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A console exercise receives text on standard input. The supplied fs.readFileSync(0, 'utf8') reads all of it; 0 means the input stream. trim() removes surrounding whitespace. You do not need to memorize this input boilerplate yet.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use Math.floor(minutes / 5) and minutes % 5.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input '12\\n'; expected output '2\\n2\\n'.\nCheck 2: input '0\\n'; expected output '0\\n0\\n'.\nCheck 3: input '120\\n'; expected output '24\\n0\\n'.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "const fs = require('node:fs');"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Print sessions first and the remainder second.\n\nExplicit conversion lets the same program calculate results for different inputs.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Printing a prompt adds output the checker did not request. Number('') is 0, not missing input.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nPrint sessions first and the remainder second.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "const fs = require('node:fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\nconst minutes = Number(input);"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Explicit conversion lets the same program calculate results for different inputs.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "const fs = require('node:fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\nconst minutes = Number(input);\nconsole.log(Math.floor(minutes / 5));\nconsole.log(minutes % 5);"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Convert input with Number.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use Math.floor(minutes / 5) and minutes % 5.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '12\\n', the required output is '2\\n2\\n'.\n\nFor input '0\\n', the required output is '0\\n0\\n'.\n\nPrinting a prompt adds output the checker did not request. Number('') is 0, not missing input.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Print sessions first and the remainder second.\n\nExplicit conversion lets the same program calculate results for different inputs.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "strings": {
+      "content_key": "9ca97d2aa7759945df898d071b1960a103c283c019d218427ffc503e091b0258",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Trim and combine text”?",
+          "answer": "The supplied input variable is already trimmed.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Read a name, trim surrounding whitespace, and print Welcome, NAME! with the actual name.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Strings hold text. trim() returns a new string without leading or trailing whitespace; it does not change the original. toUpperCase() also returns new text.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use a template literal or string concatenation.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input '  Ada  \\n'; expected output 'Welcome, Ada!\\n'.\nCheck 2: input 'Lin\\n'; expected output 'Welcome, Lin!\\n'.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "const fs = require('node:fs');"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Keep the comma, one space, and final exclamation mark.\n\nThe greeting uses the supplied name instead of a fixed example.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Single-quoted strings do not interpolate ${name}. Use backticks or concatenate with +.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nKeep the comma, one space, and final exclamation mark.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "const fs = require('node:fs');\nconst input = fs.readFileSync(0, 'utf8').trim();"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The greeting uses the supplied name instead of a fixed example.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "const fs = require('node:fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\nconsole.log(`Welcome, ${input}!`);"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "The supplied input variable is already trimmed.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use a template literal or string concatenation.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '  Ada  \\n', the required output is 'Welcome, Ada!\\n'.\n\nFor input 'Lin\\n', the required output is 'Welcome, Lin!\\n'.\n\nSingle-quoted strings do not interpolate ${name}. Use backticks or concatenate with +.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Keep the comma, one space, and final exclamation mark.\n\nThe greeting uses the supplied name instead of a fixed example.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "choices": {
+      "content_key": "f38b475fdb07d7774b52c8d6be69e9afae50b558c195fcb5db4cd6094182aeb4",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Choose a branch”?",
+          "answer": "Compare minutes with 5.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement advice(minutes): return 'Study' for minutes >= 5 and 'Rest' otherwise. Keep module.exports so the checker can call advice directly. Do not print inside the function.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "if runs a block only when its condition is true. else supplies the alternative. A function receives a value through a parameter and sends its answer back with return.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use if/else or a conditional expression.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "function advice(minutes) {"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return the word; do not console.log it.\n\nBoth branches and the boundary behave correctly.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "An assignment (=) changes a value; strict equality (===) compares values.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn the word; do not console.log it.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "function advice(minutes) {\n  return minutes >= 5 ? 'Study' : 'Rest';\n}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Both branches and the boundary behave correctly.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "function advice(minutes) {\n  return minutes >= 5 ? 'Study' : 'Rest';\n}\nmodule.exports = { advice };\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Compare minutes with 5.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use if/else or a conditional expression.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nAn assignment (=) changes a value; strict equality (===) compares values.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return the word; do not console.log it.\n\nBoth branches and the boundary behave correctly.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "validation": {
+      "content_key": "ef20d9bf0711041c8daf0f1d83925f8b89a519c5f53f7ad70e42ab75317cb239",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Validate before using a value”?",
+          "answer": "Start with Number.isInteger(value).",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement validScore(value): true only for integer numbers from 0 through 100 inclusive. Keep module.exports so the checker can call validScore directly. Do not print inside the function.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "JavaScript numbers include NaN and Infinity. A value that looks numeric may be text. Number.isInteger(value) checks for an actual finite integer without converting strings.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Join all three conditions with &&.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "function validScore(value) {"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Include both endpoints using >= and <=.\n\nValidation rejects coercion and out-of-range values.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Do not use value >= 0 || value <= 100: that accepts almost every number.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nInclude both endpoints using >= and <=.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "function validScore(value) {\n  return Number.isInteger(value) && value >= 0 && value <= 100;\n}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Validation rejects coercion and out-of-range values.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "function validScore(value) {\n  return Number.isInteger(value) && value >= 0 && value <= 100;\n}\nmodule.exports = { validScore };\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Start with Number.isInteger(value).",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Join all three conditions with &&.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDo not use value >= 0 || value <= 100: that accepts almost every number.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Include both endpoints using >= and <=.\n\nValidation rejects coercion and out-of-range values.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "for-loops": {
+      "content_key": "73ce1e00561d9e305ceddfabfe63e8628bae27870f1ad83690b2d443c51c28f6",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Add a sequence one step at a time”?",
+          "answer": "Start total at zero before the loop.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Read n (an integer from 0 to 80). Add all integers from 1 through n and print the total once.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A for loop groups a starting value, a condition, and an update. for (let i = 1; i <= n; i++) visits 1 through n. The body runs once for each included value.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Visit every i from 1 through n, inclusive.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input '4\\n'; expected output '10\\n'.\nCheck 2: input '0\\n'; expected output '0\\n'.\nCheck 3: input '80\\n'; expected output '3240\\n'.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "const fs = require('node:fs');\nconst input = fs.readFileSync(0, 'utf8').trim();"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Add i each iteration, and print after the loop.\n\nEach integer contributes exactly once, including correct behavior for an empty range.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Using i < n omits n. Printing inside the loop produces many lines instead of one total.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nAdd i each iteration, and print after the loop.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "const fs = require('node:fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\nconst n = Number(input);\nlet total = 0;"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Each integer contributes exactly once, including correct behavior for an empty range.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "const fs = require('node:fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\nconst n = Number(input);\nlet total = 0;\nfor (let i = 1; i <= n; i++) total += i;\nconsole.log(total);"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Start total at zero before the loop.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Visit every i from 1 through n, inclusive.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '4\\n', the required output is '10\\n'.\n\nFor input '0\\n', the required output is '0\\n'.\n\nUsing i < n omits n. Printing inside the loop produces many lines instead of one total.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Add i each iteration, and print after the loop.\n\nEach integer contributes exactly once, including correct behavior for an empty range.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "while-loops": {
+      "content_key": "ac4d9913c9ff69c5fa75dff9e8c34086547de978fb5e372d87ea94856e806bd9",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Repeat until a condition changes”?",
+          "answer": "Repeat while remaining > 0.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Read n (0–5). Print a countdown from n to 1, one value per line, then print Go!.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A while loop tests its condition before each iteration. It is useful when you describe a stopping condition instead of an entire collection.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Print the number before decreasing it.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input '3\\n'; expected output '3\\n2\\n1\\nGo!\\n'.\nCheck 2: input '0\\n'; expected output 'Go!\\n'.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "const fs = require('node:fs');\nconst input = fs.readFileSync(0, 'utf8').trim();"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "After the loop, console.log('Go!').\n\nThe counter terminates and the final message is printed once.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Forgetting remaining-- creates an infinite loop. Keep the final Go! outside the body.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nAfter the loop, console.log('Go!').",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "const fs = require('node:fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\nlet remaining = Number(input);\nwhile (remaining > 0) {\n  console.log(remaining);\n  remaining--;"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The counter terminates and the final message is printed once.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "const fs = require('node:fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\nlet remaining = Number(input);\nwhile (remaining > 0) {\n  console.log(remaining);\n  remaining--;\n}\nconsole.log('Go!');"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Repeat while remaining > 0.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Print the number before decreasing it.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '3\\n', the required output is '3\\n2\\n1\\nGo!\\n'.\n\nFor input '0\\n', the required output is 'Go!\\n'.\n\nForgetting remaining-- creates an infinite loop. Keep the final Go! outside the body.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "After the loop, console.log('Go!').\n\nThe counter terminates and the final message is printed once.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "functions": {
+      "content_key": "8ae6aefbd70a4e260db37ccf1659b3b91bba1298ee60b3598ecc0e18f334eac4",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Return a useful result”?",
+          "answer": "Handle the negative case first.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement sessions(minutes): return 0 for negative minutes, otherwise Math.floor(minutes / 5). Keep module.exports so the checker can call sessions directly. Do not print inside the function.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A function bundles one job behind a name. Parameters receive input; return sends a result to the caller. A function without return produces undefined, even if it prints something.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Divide by five and round downward.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "function sessions(minutes) {"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return the result without printing.\n\nThe helper returns a reusable value for any valid input.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "return ends the current function. console.log is not a substitute for returning.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn the result without printing.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "function sessions(minutes) {\n  return minutes < 0 ? 0 : Math.floor(minutes / 5);\n}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The helper returns a reusable value for any valid input.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "function sessions(minutes) {\n  return minutes < 0 ? 0 : Math.floor(minutes / 5);\n}\nmodule.exports = { sessions };\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Handle the negative case first.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Divide by five and round downward.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nreturn ends the current function. console.log is not a substitute for returning.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return the result without printing.\n\nThe helper returns a reusable value for any valid input.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "arrays": {
+      "content_key": "0281192d695d541ba3cb1f0d65cbef441e02d663d420c1153c1385890f8d529e",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Walk through a list”?",
+          "answer": "Create an accumulator initialized to zero.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement totalMinutes(values): return the sum of an array of numbers, with 0 for an empty array. Keep module.exports so the checker can call totalMinutes directly. Do not print inside the function.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "An array is an ordered list: ['read', 'code']. Indices start at 0, and length counts items. The last index is length - 1. Accessing a missing index produces undefined.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Add each numeric value, not its index.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "function totalMinutes(values) {\n  let total = 0;"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return the accumulator after the loop.\n\nThe sum works for empty and nonempty lists without mutation.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "for...in visits keys, not array values. Prefer for...of for this sum.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn the accumulator after the loop.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "function totalMinutes(values) {\n  let total = 0;\n  for (const value of values) total += value;\n  return total;"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The sum works for empty and nonempty lists without mutation.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "function totalMinutes(values) {\n  let total = 0;\n  for (const value of values) total += value;\n  return total;\n}\nmodule.exports = { totalMinutes };\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Create an accumulator initialized to zero.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Add each numeric value, not its index.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nfor...in visits keys, not array values. Prefer for...of for this sum.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return the accumulator after the loop.\n\nThe sum works for empty and nonempty lists without mutation.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "objects": {
+      "content_key": "10ebbc53ec2dc8ca9890e630a87d8076288777bcb5461f19e224fb49244de407",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Give related data a shape”?",
+          "answer": "Read task.title and task.done.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement describeTask(task): return 'TITLE [done]' if task.done is true, else 'TITLE [open]'. Keep module.exports so the checker can call describeTask directly. Do not print inside the function.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "An object groups named properties: { title: 'Read', done: false }. Use task.title to read the title, or task['title'] for a computed key.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Choose one status word from the boolean.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "function describeTask(task) {"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Combine the title, one space, and a bracketed status.\n\nObjects keep the data readable while formatting stays separate.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A property named done is different from the string 'done'. Do not overwrite the input to format it.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nCombine the title, one space, and a bracketed status.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "function describeTask(task) {\n  return `${task.title} [${task.done ? 'done' : 'open'}]`;\n}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Objects keep the data readable while formatting stays separate.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "function describeTask(task) {\n  return `${task.title} [${task.done ? 'done' : 'open'}]`;\n}\nmodule.exports = { describeTask };\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Read task.title and task.done.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Choose one status word from the boolean.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nA property named done is different from the string 'done'. Do not overwrite the input to format it.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Combine the title, one space, and a bracketed status.\n\nObjects keep the data readable while formatting stays separate.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "transformations": {
+      "content_key": "3f4486d699ff3fe9fff9486be94f2d1873ef4cdf12baf48181da8b1ad773f4cf",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Filter, then map”?",
+          "answer": "Keep tasks with !task.done.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement openTitles(tasks): return a new array of titles for tasks whose done property is false. Keep module.exports so the checker can call openTitles directly. Do not print inside the function.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "filter keeps items whose callback returns true. map transforms each retained item into a new value. Neither method changes the original array by itself.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Map each retained task to its title.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "function openTitles(tasks) {"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return the resulting array, not joined text.\n\nFiltering and transformation each do one clear job.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "An arrow body with braces needs return. filter should keep tasks, not return their titles.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn the resulting array, not joined text.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "function openTitles(tasks) {\n  return tasks.filter(task => !task.done).map(task => task.title);\n}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Filtering and transformation each do one clear job.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "function openTitles(tasks) {\n  return tasks.filter(task => !task.done).map(task => task.title);\n}\nmodule.exports = { openTitles };\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Keep tasks with !task.done.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Map each retained task to its title.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nAn arrow body with braces needs return. filter should keep tasks, not return their titles.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return the resulting array, not joined text.\n\nFiltering and transformation each do one clear job.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "json": {
+      "content_key": "3431449827d370681a5954bd421e3cee401a8e3d192d7ccca6cb4aeea28b95f3",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Convert between JSON and values”?",
+          "answer": "Call JSON.parse on the text parameter.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement readTitles(text): parse a JSON array of task objects and return their titles as an array. Keep module.exports so the checker can call readTitles directly. Do not print inside the function.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "JSON is text for data exchange. JSON.stringify(value) creates JSON text; JSON.parse(text) reads it back into JavaScript values. JSON has arrays, objects, strings, numbers, booleans, and null, but not functions.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use map to select the title properties.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "function readTitles(text) {"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return an array, not a JSON string.\n\nParsing and transforming remain separate operations.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "JSON.parse is not eval. Do not execute data as code, and do not expect parse to read a file.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn an array, not a JSON string.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "function readTitles(text) {\n  return JSON.parse(text).map(task => task.title);\n}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Parsing and transforming remain separate operations.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "function readTitles(text) {\n  return JSON.parse(text).map(task => task.title);\n}\nmodule.exports = { readTitles };\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Call JSON.parse on the text parameter.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use map to select the title properties.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nJSON.parse is not eval. Do not execute data as code, and do not expect parse to read a file.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return an array, not a JSON string.\n\nParsing and transforming remain separate operations.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "exceptions": {
+      "content_key": "366ddbc6cbe9f82f81bee25135844be32d674f689a7410aeb519c5988eb994ce",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Recover from bad input”?",
+          "answer": "Wrap parsing in try/catch.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement safeList(text): return the parsed value if it is an array, else []; return [] for invalid JSON. Keep module.exports so the checker can call safeList directly. Do not print inside the function.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "try runs code that may fail. catch receives an exception if something throws. JSON.parse throws for malformed data; accessing a property on null also throws.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Check Array.isArray before accepting the value.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "function safeList(text) {\n  try {\n    const value = JSON.parse(text);"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return [] both for parse failures and wrong shapes.\n\nBad text and unexpected shapes have explicit outcomes.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Do not catch and ignore every error in a real app. Use a documented fallback for this specific operation.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn [] both for parse failures and wrong shapes.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "function safeList(text) {\n  try {\n    const value = JSON.parse(text);\n    return Array.isArray(value) ? value : [];\n  } catch (error) {\n    return [];"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Bad text and unexpected shapes have explicit outcomes.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "function safeList(text) {\n  try {\n    const value = JSON.parse(text);\n    return Array.isArray(value) ? value : [];\n  } catch (error) {\n    return [];\n  }\n}\nmodule.exports = { safeList };\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Wrap parsing in try/catch.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Check Array.isArray before accepting the value.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDo not catch and ignore every error in a real app. Use a documented fallback for this specific operation.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return [] both for parse failures and wrong shapes.\n\nBad text and unexpected shapes have explicit outcomes.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "files": {
+      "content_key": "7de9e747e29c571751b52f6259ecd6752fcf024d30be714e09271d61fca688fc",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Read and write local files”?",
+          "answer": "Load the built-in node:fs module.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement saveNote(path, text): write text using UTF-8, then return the exact text read back from that path. Keep module.exports so the checker can call saveNote directly. Do not print inside the function.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Node.js provides built-in modules through require. const fs = require('node:fs') loads file operations without downloading anything. writeFileSync(path, text, 'utf8') writes text; readFileSync(path, 'utf8') returns it.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Write and read using the supplied path and 'utf8'.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "function saveNote(path, text) {\n  const fs = require('node:fs');"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return the read text without trimming newlines.\n\nThe helper handles caller-selected paths and preserves text exactly.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Do not hard-code a path or write to a user's home directory. File operations can throw if permissions fail.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn the read text without trimming newlines.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "function saveNote(path, text) {\n  const fs = require('node:fs');\n  fs.writeFileSync(path, text, 'utf8');\n  return fs.readFileSync(path, 'utf8');"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The helper handles caller-selected paths and preserves text exactly.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "function saveNote(path, text) {\n  const fs = require('node:fs');\n  fs.writeFileSync(path, text, 'utf8');\n  return fs.readFileSync(path, 'utf8');\n}\nmodule.exports = { saveNote };\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Load the built-in node:fs module.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Write and read using the supplied path and 'utf8'.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDo not hard-code a path or write to a user's home directory. File operations can throw if permissions fail.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return the read text without trimming newlines.\n\nThe helper handles caller-selected paths and preserves text exactly.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "modules": {
+      "content_key": "d6fabf212d16b042e0a4f7bcf1d455ddd0a01580a32f41f1bf19f88b1c1e44fa",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Expose a small module contract”?",
+          "answer": "Handle nonpositive counts before calling repeat.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement repeatMessage(text, count): return text repeated count times; return '' if count <= 0. Keep module.exports so the checker can call repeatMessage directly. Do not print inside the function.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A CommonJS module exports values through module.exports. require('./helper.cjs') loads another local module and returns its exports. Built-in modules use names like node:fs; no npm package is needed.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "text.repeat(count) creates a string.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "function repeatMessage(text, count) {"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return the result and keep the module.exports line.\n\nThe module provides a reusable helper without import-time output.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Assigning exports = {...} does not replace module.exports. Keep demos behind the main guard.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn the result and keep the module.exports line.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "function repeatMessage(text, count) {\n  return count <= 0 ? '' : text.repeat(count);\n}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The module provides a reusable helper without import-time output.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "function repeatMessage(text, count) {\n  return count <= 0 ? '' : text.repeat(count);\n}\nmodule.exports = { repeatMessage };\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Handle nonpositive counts before calling repeat.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "text.repeat(count) creates a string.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nAssigning exports = {...} does not replace module.exports. Keep demos behind the main guard.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return the result and keep the module.exports line.\n\nThe module provides a reusable helper without import-time output.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "callbacks": {
+      "content_key": "2c3ecf3e49b051b1b619e5454e7df081ec8521971b4dd41fc6a39d255df6cd59",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Pass a behavior as a value”?",
+          "answer": "map already visits items in order.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement transformAll(values, transform): return a new array by calling transform once per item in order. Keep module.exports so the checker can call transformAll directly. Do not print inside the function.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Functions are values: you can pass one to another function. A callback is simply a function someone else calls. map receives a callback and calls it once per item.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Pass the transform function as map's argument.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "function transformAll(values, transform) {"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return the new array and do not mutate values.\n\nThe caller supplies behavior without changing the traversal logic.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Do not call the callback twice to inspect its result: it may have side effects.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn the new array and do not mutate values.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "function transformAll(values, transform) {\n  return values.map(transform);\n}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The caller supplies behavior without changing the traversal logic.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "function transformAll(values, transform) {\n  return values.map(transform);\n}\nmodule.exports = { transformAll };\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "map already visits items in order.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Pass the transform function as map's argument.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDo not call the callback twice to inspect its result: it may have side effects.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return the new array and do not mutate values.\n\nThe caller supplies behavior without changing the traversal logic.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "promises": {
+      "content_key": "7fbf14081e8c90d36c778cca14b7b23c8211bcf05013aaae9613ef97879a5ca3",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Represent a result that arrives later”?",
+          "answer": "Start with Promise.resolve(value).",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement doubleLater(value): return a Promise that fulfills with value * 2. Keep module.exports so the checker can call doubleLater directly. Do not print inside the function.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A Promise represents an eventual result: fulfilled with a value, or rejected with an error. then registers a function for fulfillment and returns a new promise for its result.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use then to transform the value.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "function doubleLater(value) {"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return the promise chain so the checker can observe it.\n\nThe result is delivered through an observable promise.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "The eventual value is not available synchronously. Return the chain, not an outer variable.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn the promise chain so the checker can observe it.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "function doubleLater(value) {\n  return Promise.resolve(value).then(n => n * 2);\n}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The result is delivered through an observable promise.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "function doubleLater(value) {\n  return Promise.resolve(value).then(n => n * 2);\n}\nmodule.exports = { doubleLater };\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Start with Promise.resolve(value).",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use then to transform the value.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nThe eventual value is not available synchronously. Return the chain, not an outer variable.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return the promise chain so the checker can observe it.\n\nThe result is delivered through an observable promise.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "async-await": {
+      "content_key": "0bbc5c7acca7027893201da12c2983dfe20db0dfb9d471a9fdc251efe194d583",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Wait for local asynchronous work”?",
+          "answer": "Use node:fs/promises.readFile(path, 'utf8').",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement async loadText(path): return UTF-8 file contents, or '' when reading fails. Keep module.exports so the checker can call loadText directly. Do not print inside the function.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "An async function always returns a promise. await waits for a promise inside it, pausing that function rather than blocking every operation in Node.js. A rejection becomes a thrown error at the await, so ordinary try/catch can handle it.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Await inside try so rejection reaches catch.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "async function loadText(path) {\n  try {"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return the text on success and '' from catch.\n\nAsynchronous success and failure both have explicit results.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Do not forget await when a later step needs the file text. Do not replace every error with success in real applications.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn the text on success and '' from catch.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "async function loadText(path) {\n  try {\n    return await require('node:fs/promises').readFile(path, 'utf8');\n  } catch (error) {\n    return '';\n  }"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Asynchronous success and failure both have explicit results.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "async function loadText(path) {\n  try {\n    return await require('node:fs/promises').readFile(path, 'utf8');\n  } catch (error) {\n    return '';\n  }\n}\nmodule.exports = { loadText };\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Use node:fs/promises.readFile(path, 'utf8').",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Await inside try so rejection reaches catch.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDo not forget await when a later step needs the file text. Do not replace every error with success in real applications.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return the text on success and '' from catch.\n\nAsynchronous success and failure both have explicit results.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "classes": {
+      "content_key": "b750a22694f869e77ef511e5f7fc98439fea3912e11d606242c4a7ad9c68b8ae",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Give each instance its own state”?",
+          "answer": "Read and update this.value inside add.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Complete Counter: start value at 0; add() increases it by 1 and returns the new value. Export Counter.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A class is a blueprint for objects with related state and behavior. constructor sets up a new instance; this refers to the current instance inside its methods.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Increment before returning.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "class Counter {"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Each constructor call must initialize its own value.\n\nIndependent instances keep separate counters.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A shared outer variable is not independent state. Use new when constructing an instance.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nEach constructor call must initialize its own value.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "class Counter {\n  constructor() { this.value = 0; }\n  add() { return ++this.value; }"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Independent instances keep separate counters.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "class Counter {\n  constructor() { this.value = 0; }\n  add() { return ++this.value; }\n}\nmodule.exports = {Counter};"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Read and update this.value inside add.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Increment before returning.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nA shared outer variable is not independent state. Use new when constructing an instance.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Each constructor call must initialize its own value.\n\nIndependent instances keep separate counters.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "task-model": {
+      "content_key": "d4b3d9afb45c46f3b7b3dbc46aaaee92ab5306064c17057472ac1e00fd5556a5",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Tasks · add and complete”?",
+          "answer": "Validate the trimmed title before adding anything.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement addTask(tasks, title): trim title, reject blank or over-80-character titles with null, otherwise append and return {id: max current ID + 1 (1 if empty), title: trimmed, done: false}. Implement completeTask(tasks, id): set a matching task's done to true and return true, else false. Titles are strings; IDs are numbers. Keep exports.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "The final project is a local task organizer, built in four checkpoints. Start with the data model: an array of objects shaped {id, title, done}. This module should not print or access files.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Find the largest ID with reduce, then add one.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "function addTask(tasks, title) {\n  const clean = title.trim();\n  if (!clean || clean.length > 80) return null;\n  const id = tasks.reduce((largest, task) => Math.max(largest, task.id), 0) + 1;\n  const task = {id, title: clean, done: false};"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Use find for completion; update only the found task and return a boolean.\n\nThe model handles IDs and invalid additions without tying itself to a user interface.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Validate before push. Calling trim on a title should not mutate other tasks.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nUse find for completion; update only the found task and return a boolean.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "function addTask(tasks, title) {\n  const clean = title.trim();\n  if (!clean || clean.length > 80) return null;\n  const id = tasks.reduce((largest, task) => Math.max(largest, task.id), 0) + 1;\n  const task = {id, title: clean, done: false};\n  tasks.push(task);\n  return task;\n}\nfunction completeTask(tasks, id) {\n  const task = tasks.find(item => item.id === id);\n  if (!task) return false;"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The model handles IDs and invalid additions without tying itself to a user interface.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "function addTask(tasks, title) {\n  const clean = title.trim();\n  if (!clean || clean.length > 80) return null;\n  const id = tasks.reduce((largest, task) => Math.max(largest, task.id), 0) + 1;\n  const task = {id, title: clean, done: false};\n  tasks.push(task);\n  return task;\n}\nfunction completeTask(tasks, id) {\n  const task = tasks.find(item => item.id === id);\n  if (!task) return false;\n  task.done = true;\n  return true;\n}\nmodule.exports = {addTask, completeTask};\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Validate the trimmed title before adding anything.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Find the largest ID with reduce, then add one.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nValidate before push. Calling trim on a title should not mutate other tasks.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Use find for completion; update only the found task and return a boolean.\n\nThe model handles IDs and invalid additions without tying itself to a user interface.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "task-list": {
+      "content_key": "d1e3b2862159200112c3d65d9c86fbc465e26cb98af67aba4d6e70eba7460340",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Tasks · format the list”?",
+          "answer": "Handle the empty array first.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement formatTasks(tasks): return 'No tasks.' for an empty array; otherwise return one line per task as 'ID. [x] TITLE' or 'ID. [ ] TITLE', joined by newlines with no trailing newline. Keep exports.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Formatting turns a task model into text without changing its state. Use [x] for completed tasks and [ ] for open tasks. The title follows the ID and marker.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Map tasks to template-literal lines.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "function formatTasks(tasks) {"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "join('\\n') inserts separators without a trailing newline.\n\nThe list formatter is reusable and leaves the task model untouched.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Do not sort or mutate the input. Preserve order and spaces inside the status marker.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\njoin('\\n') inserts separators without a trailing newline.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "function formatTasks(tasks) {\n  if (!tasks.length) return 'No tasks.';\n  return tasks.map(task => `${task.id}. [${task.done ? 'x' : ' '}] ${task.title}`).join('\\n');"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The list formatter is reusable and leaves the task model untouched.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "function formatTasks(tasks) {\n  if (!tasks.length) return 'No tasks.';\n  return tasks.map(task => `${task.id}. [${task.done ? 'x' : ' '}] ${task.title}`).join('\\n');\n}\nmodule.exports = {formatTasks};\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Handle the empty array first.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Map tasks to template-literal lines.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDo not sort or mutate the input. Preserve order and spaces inside the status marker.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "join('\\n') inserts separators without a trailing newline.\n\nThe list formatter is reusable and leaves the task model untouched.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "task-storage": {
+      "content_key": "0a45d51b657e16eb3c79d21fdf148414af1aff41aea20dd84b4c19dc328562e0",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Tasks · validate before loading”?",
+          "answer": "Use validTasks before saving and after parsing.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "The validTasks helper is provided. Implement saveTasks(path, tasks): reject invalid tasks by throwing, otherwise write their JSON as UTF-8. Implement loadTasks(path): read and parse JSON, validate it, throw if invalid, otherwise return the array. Let filesystem errors propagate. Keep exports.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Files can contain malformed JSON or the wrong shape. Parsing is only the first step: check that the result is an array and that every task has a unique positive safe-integer ID, a nonblank title of at most 80 characters, and a boolean done value.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use JSON.stringify and JSON.parse with UTF-8 file operations.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "const fs = require('node:fs');\nfunction validTasks(value) {\n  if (!Array.isArray(value)) return false;\n  const ids = new Set();\n  return value.every(task => {\n    if (task === null || typeof task !== 'object' ||\n        !Number.isSafeInteger(task.id) || task.id < 1 || ids.has(task.id) ||"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Throw new Error('Invalid task list') for invalid data; do not catch and swallow failures here.\n\nInvalid data is rejected before the app replaces its current model.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Validate before overwriting a file. Never silently accept a malformed list as real progress.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nThrow new Error('Invalid task list') for invalid data; do not catch and swallow failures here.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "const fs = require('node:fs');\nfunction validTasks(value) {\n  if (!Array.isArray(value)) return false;\n  const ids = new Set();\n  return value.every(task => {\n    if (task === null || typeof task !== 'object' ||\n        !Number.isSafeInteger(task.id) || task.id < 1 || ids.has(task.id) ||\n        typeof task.title !== 'string' || !task.title.trim() ||\n        task.title.length > 80 || typeof task.done !== 'boolean') return false;\n    ids.add(task.id);\n    return true;\n  });\n}\nfunction saveTasks(path, tasks) {\n  if (!validTasks(tasks)) throw new Error('Invalid task list');\n  fs.writeFileSync(path, JSON.stringify(tasks), 'utf8');\n}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Invalid data is rejected before the app replaces its current model.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "const fs = require('node:fs');\nfunction validTasks(value) {\n  if (!Array.isArray(value)) return false;\n  const ids = new Set();\n  return value.every(task => {\n    if (task === null || typeof task !== 'object' ||\n        !Number.isSafeInteger(task.id) || task.id < 1 || ids.has(task.id) ||\n        typeof task.title !== 'string' || !task.title.trim() ||\n        task.title.length > 80 || typeof task.done !== 'boolean') return false;\n    ids.add(task.id);\n    return true;\n  });\n}\nfunction saveTasks(path, tasks) {\n  if (!validTasks(tasks)) throw new Error('Invalid task list');\n  fs.writeFileSync(path, JSON.stringify(tasks), 'utf8');\n}\nfunction loadTasks(path) {\n  const value = JSON.parse(fs.readFileSync(path, 'utf8'));\n  if (!validTasks(value)) throw new Error('Invalid task list');\n  return value;\n}\nmodule.exports = {validTasks, saveTasks, loadTasks};\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Use validTasks before saving and after parsing.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use JSON.stringify and JSON.parse with UTF-8 file operations.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nValidate before overwriting a file. Never silently accept a malformed list as real progress.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Throw new Error('Invalid task list') for invalid data; do not catch and swallow failures here.\n\nInvalid data is rejected before the app replaces its current model.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "task-cli": {
+      "content_key": "c0230b224dbd8a553666db3894f9ffc6f5bdb4702d77294f5167316ec35f3cee",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Tasks · your own command-line app”?",
+          "answer": "Start with an empty task list and an output-message array; iterate over input lines.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement run(input, path). Begin with []. Process trimmed lines, skipping blanks: ADD TITLE calls addTask and emits 'Added ID' or 'Invalid title.'; DONE ID accepts digits only, calls completeTask and emits 'Completed.' or 'Task not found.'; LIST emits formatTasks; SAVE emits 'Saved.' or 'Could not save.'; LOAD replaces tasks only on success and emits 'Loaded.' or 'Could not load.'; QUIT stops. Other commands emit 'Unknown command.'. Return messages joined by '\\n', with no trailing newline. Keep imports, exports, and the guarded launch.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "The final checkpoint connects your model, formatting, and storage modules. Companion .cjs files contain the earlier reference helpers and are included when you export this project as a ZIP.\n\nUse the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use the companion helpers and wrap SAVE/LOAD in try/catch. Validate DONE with /^\\d+$/.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "const fs = require('node:fs');\nconst {addTask, completeTask} = require('./model.cjs');\nconst {formatTasks} = require('./format.cjs');\nconst {saveTasks, loadTasks} = require('./storage.cjs');\nfunction run(input, path) {\n  let tasks = [];\n  const messages = [];\n  for (const raw of input.split(/\\r?\\n/)) {\n    const line = raw.trim();\n    if (!line) continue;\n    if (line.startsWith('ADD ')) {\n      const task = addTask(tasks, line.slice(4));"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Only replace tasks after a successful load; break on QUIT and join messages with '\\n'.\n\nYour exported app connects reusable, tested helpers into a persistent local command-line organizer.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Do not parse DONE with parseInt alone: it accepts partial input such as 1oops. Only accept a whole sequence of digits. Keep failed loads from replacing current tasks.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nOnly replace tasks after a successful load; break on QUIT and join messages with '\\n'.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "const fs = require('node:fs');\nconst {addTask, completeTask} = require('./model.cjs');\nconst {formatTasks} = require('./format.cjs');\nconst {saveTasks, loadTasks} = require('./storage.cjs');\nfunction run(input, path) {\n  let tasks = [];\n  const messages = [];\n  for (const raw of input.split(/\\r?\\n/)) {\n    const line = raw.trim();\n    if (!line) continue;\n    if (line.startsWith('ADD ')) {\n      const task = addTask(tasks, line.slice(4));\n      messages.push(task ? `Added ${task.id}` : 'Invalid title.');\n    } else if (line.startsWith('DONE ')) {\n      const text = line.slice(5);\n      const id = /^\\d+$/.test(text) ? Number(text) : NaN;\n      messages.push(completeTask(tasks, id) ? 'Completed.' : 'Task not found.');\n    } else if (line === 'LIST') {\n      messages.push(formatTasks(tasks));\n    } else if (line === 'SAVE') {\n      try { saveTasks(path, tasks); messages.push('Saved.'); }\n      catch (error) { messages.push('Could not save.'); }\n    } else if (line === 'LOAD') {\n      try { tasks = loadTasks(path); messages.push('Loaded.'); }\n      catch (error) { messages.push('Could not load.'); }\n    } else if (line === 'QUIT') {\n      break;\n    } else {"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Your exported app connects reusable, tested helpers into a persistent local command-line organizer.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "const fs = require('node:fs');\nconst {addTask, completeTask} = require('./model.cjs');\nconst {formatTasks} = require('./format.cjs');\nconst {saveTasks, loadTasks} = require('./storage.cjs');\nfunction run(input, path) {\n  let tasks = [];\n  const messages = [];\n  for (const raw of input.split(/\\r?\\n/)) {\n    const line = raw.trim();\n    if (!line) continue;\n    if (line.startsWith('ADD ')) {\n      const task = addTask(tasks, line.slice(4));\n      messages.push(task ? `Added ${task.id}` : 'Invalid title.');\n    } else if (line.startsWith('DONE ')) {\n      const text = line.slice(5);\n      const id = /^\\d+$/.test(text) ? Number(text) : NaN;\n      messages.push(completeTask(tasks, id) ? 'Completed.' : 'Task not found.');\n    } else if (line === 'LIST') {\n      messages.push(formatTasks(tasks));\n    } else if (line === 'SAVE') {\n      try { saveTasks(path, tasks); messages.push('Saved.'); }\n      catch (error) { messages.push('Could not save.'); }\n    } else if (line === 'LOAD') {\n      try { tasks = loadTasks(path); messages.push('Loaded.'); }\n      catch (error) { messages.push('Could not load.'); }\n    } else if (line === 'QUIT') {\n      break;\n    } else {\n      messages.push('Unknown command.');\n    }\n  }\n  return messages.join('\\n');\n}\n\nmodule.exports = {run};\nif (require.main === module) {\n  console.log(run(fs.readFileSync(0, 'utf8'), process.argv[2] || 'moon-tasks.json'));\n}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Start with an empty task list and an output-message array; iterate over input lines.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Use the supplied Node.js/CommonJS contract. Track each value, and distinguish a function's return value from console output.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use the companion helpers and wrap SAVE/LOAD in try/catch. Validate DONE with /^\\d+$/.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDo not parse DONE with parseInt alone: it accepts partial input such as 1oops. Only accept a whole sequence of digits. Keep failed loads from replacing current tasks.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Only replace tasks after a successful load; break on QUIT and join messages with '\\n'.\n\nYour exported app connects reusable, tested helpers into a persistent local command-line organizer.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    }
+  }
+}

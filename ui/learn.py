@@ -6,7 +6,7 @@ from PySide6.QtWidgets import QWidget, QHBoxLayout
 from config import ACCENT, MUTED
 from strings import tr
 from core.learning_path import level_unlocked, resume_target
-from ui.theme import label, eyebrow, button, column, scroll_page, alpha
+from ui.theme import label, eyebrow, button, column, scroll_page, alpha, meter
 from ui.widgets.card import Card
 from ui.widgets.moon import Moon
 from ui.widgets.language_logo import language_logo
@@ -79,9 +79,14 @@ class Learn(QWidget):
         hero.box.addWidget(eyebrow(tr("trail_eyebrow")))
         title = QHBoxLayout()
         title.addWidget(language_logo(course, 52))
-        title.addWidget(label(course.title, 34, weight=500), 1)
+        title.addWidget(label(course.title, 32, weight=600, wrap=True), 1)
         hero.box.addLayout(title)
         hero.box.addWidget(label(course.outcome, 15, MUTED, wrap=True))
+        done = len(controller.store.completed(course.id) & {l.id for l in course.lessons})
+        hero.box.addWidget(label(tr("course_meta", levels=len(course.levels), lessons=len(course.lessons))
+                                 + "  ·  " + tr("course_progress", done=done, total=len(course.lessons)),
+                                 12, MUTED, wrap=True))
+        hero.box.addWidget(meter(done, len(course.lessons)))
         target = resume_target(controller.courses, controller.store, course.id)
         if target:
             hero.box.addWidget(button(tr("next_thing", title=target.lesson.title),

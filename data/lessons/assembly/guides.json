@@ -1,0 +1,2094 @@
+{
+  "version": 1,
+  "language": "assembly",
+  "lessons": {
+    "return-value": {
+      "content_key": "31a998fc5b7cd5455829389e3e3841b32db2e23fb21ca860e88055cb90cba1ac",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “A register and a return”?",
+          "answer": "Write to RAX.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Return the constant 42, ignoring a and b. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Assembly describes instructions close to the processor. This course uses NASM syntax on x86-64 Linux or Windows. Install NASM and 64-bit GCC separately; MinGW-w64 supplies GCC on Windows.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use mov rax, 42.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Finish with ret.\n\nA complete function now hands a known result back to its caller.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Leaving out ret runs into unrelated memory. Return through the caller rather than invoking an OS syscall.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nFinish with ret.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "A complete function now hands a known result back to its caller.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, 42\n    ret\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Write to RAX.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use mov rax, 42.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nLeaving out ret runs into unrelated memory. Return through the caller rather than invoking an OS syscall.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Finish with ret.\n\nA complete function now hands a known result back to its caller.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "arguments": {
+      "content_key": "67065a8a7691798c51197db91be283c1c17c44fd93de1603c9f651d94f243d5b",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Meet the two calling conventions”?",
+          "answer": "ARG_B names the second input register.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Return b unchanged. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "An ABI is the agreement between compiled functions: where arguments arrive, where results go, and which registers must be preserved. Linux SysV puts the first two integer arguments in RDI and RSI. Windows x64 puts them in RCX and RDX. Both return this course's integer result in RAX.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Copy it into RAX.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return without changing the value.\n\nThe same function now reads its argument correctly on both platforms.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "RCX is not the first argument on Linux; RDI is not the first on Windows. Do not mix 32-bit and 64-bit names.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn without changing the value.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The same function now reads its argument correctly on both platforms.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_B\n    ret\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "ARG_B names the second input register.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Copy it into RAX.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nRCX is not the first argument on Linux; RDI is not the first on Windows. Do not mix 32-bit and 64-bit names.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return without changing the value.\n\nThe same function now reads its argument correctly on both platforms.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "add": {
+      "content_key": "ff8f27bc8bd0e141c519bace1a2e5e0190202d711a2d3c2b313c05769c857a60",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Add without losing an input”?",
+          "answer": "Copy a into RAX.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Return a + b. Inputs are between -1000 and 1000. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "NASM's usual operand order is destination, source. add rax, ARG_B changes RAX into its old value plus ARG_B. It does not create a new destination automatically.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Add b to RAX.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Do not print; ret returns the sum.\n\nThe result depends on both supplied inputs, not a printed sample.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "add rax, ARG_B uses the old RAX; initialize RAX before adding.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nDo not print; ret returns the sum.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The result depends on both supplied inputs, not a printed sample.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_A\n    add rax, ARG_B\n    ret\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Copy a into RAX.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Add b to RAX.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nadd rax, ARG_B uses the old RAX; initialize RAX before adding.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Do not print; ret returns the sum.\n\nThe result depends on both supplied inputs, not a printed sample.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "subtract": {
+      "content_key": "610bb0dc038aba298be20be9a6a8b18601c551d28b3edb40274c0f6f5867034d",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Subtract and negate”?",
+          "answer": "Start from b.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Return b - a for inputs between -1000 and 1000. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "sub destination, source replaces destination with destination minus source. Order matters: a - b is generally not b - a. neg rax changes the sign of a value in RAX.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Subtract a.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Use 64-bit RAX and finish with ret.\n\nOperand order now matches the requested subtraction.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Swapping operands reverses the sign. Keep calculations within the stated small input range.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nUse 64-bit RAX and finish with ret.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Operand order now matches the requested subtraction.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_B\n    sub rax, ARG_A\n    ret\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Start from b.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Subtract a.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nSwapping operands reverses the sign. Keep calculations within the stated small input range.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Use 64-bit RAX and finish with ret.\n\nOperand order now matches the requested subtraction.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "multiply": {
+      "content_key": "bf6a8220d93b439c9c6ac2041aaca6c94bad01915d0ac1fb27735c5b79948615",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Multiply signed values”?",
+          "answer": "Copy a to RAX.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Return a * b. Inputs are between -1000 and 1000. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "The two-operand imul form multiplies its destination by its source, retaining the low 64 bits. For the small values in this course, the signed result fits and is exact.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Multiply RAX by b with imul.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return the signed result.\n\nMultiplication handles positive, negative, and zero inputs.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "This lesson uses two-operand imul, not the one-operand form that also writes RDX.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn the signed result.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Multiplication handles positive, negative, and zero inputs.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_A\n    imul rax, ARG_B\n    ret\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Copy a to RAX.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Multiply RAX by b with imul.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nThis lesson uses two-operand imul, not the one-operand form that also writes RDX.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return the signed result.\n\nMultiplication handles positive, negative, and zero inputs.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "division": {
+      "content_key": "338094edd2b5bb042d0dc21f9c1d2e6e1ffbf51bfee623a0a77aaa40e4f4f2a2",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Prepare a signed division”?",
+          "answer": "Save b into R10 before cqo.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Return a / b, truncated toward zero; return 0 when b is 0. Inputs are between -1000 and 1000. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Signed idiv divides the combined RDX:RAX dividend by its operand. cqo sign-extends RAX into RDX:RAX. The quotient returns in RAX and the remainder in RDX. Integer division truncates toward zero.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Test for zero before dividing.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Load a into RAX, cqo, then idiv r10.\n\nThe ABI-specific input registers no longer interfere with signed division.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Do not clear RDX for a negative dividend. Do not use ARG_B after cqo without saving it first.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nLoad a into RAX, cqo, then idiv r10.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r10, ARG_B\n    mov rax, ARG_A\n    test r10, r10\n    jz .zero"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The ABI-specific input registers no longer interfere with signed division.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r10, ARG_B\n    mov rax, ARG_A\n    test r10, r10\n    jz .zero\n    cqo\n    idiv r10\n    ret\n.zero:\n    xor rax, rax\n    ret\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Save b into R10 before cqo.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Test for zero before dividing.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDo not clear RDX for a negative dividend. Do not use ARG_B after cqo without saving it first.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Load a into RAX, cqo, then idiv r10.\n\nThe ABI-specific input registers no longer interfere with signed division.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "remainder": {
+      "content_key": "0bcd134374297a0e425aef430d2cbc77d19e74e4e8d5432941e9ccf821f60323",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Find what is left over”?",
+          "answer": "Use the same guarded division setup.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Return the signed remainder of a / b; return 0 for b = 0. Inputs are between -1000 and 1000. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "idiv produces two results: the quotient in RAX and the remainder in RDX. To return the remainder from solve, copy RDX into RAX before ret.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "idiv leaves the remainder in RDX.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Copy RDX to RAX before ret.\n\nThe helper returns the remainder rather than the quotient.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Returning immediately after idiv returns the quotient, not the remainder.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nCopy RDX to RAX before ret.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r10, ARG_B\n    mov rax, ARG_A\n    test r10, r10\n    jz .zero\n    cqo"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The helper returns the remainder rather than the quotient.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r10, ARG_B\n    mov rax, ARG_A\n    test r10, r10\n    jz .zero\n    cqo\n    idiv r10\n    mov rax, rdx\n    ret\n.zero:\n    xor rax, rax\n    ret\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Use the same guarded division setup.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "idiv leaves the remainder in RDX.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nReturning immediately after idiv returns the quotient, not the remainder.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Copy RDX to RAX before ret.\n\nThe helper returns the remainder rather than the quotient.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "lea": {
+      "content_key": "6f9ae1d008dce4e9764656744deeb3d443c900e45f6f702a37c6761ce86e7ee4",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Calculate a scaled expression”?",
+          "answer": "Copy a into a scratch register.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Return 3*a + b for inputs between -100 and 100. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "lea loads an effective address expression without reading memory. In arithmetic contexts, lea rax, [r10 + r10*2] computes three times R10. The brackets describe a calculation here, not a load from that address.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Calculate three times it with LEA or IMUL.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Add b and return.\n\nA scaled expression computes a result without accessing memory.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "mov rax, [r10] reads memory; lea rax, [r10] only copies the computed address.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nAdd b and return.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "A scaled expression computes a result without accessing memory.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r10, ARG_A\n    lea rax, [r10 + r10*2]\n    add rax, ARG_B\n    ret\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Copy a into a scratch register.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Calculate three times it with LEA or IMUL.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nmov rax, [r10] reads memory; lea rax, [r10] only copies the computed address.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Add b and return.\n\nA scaled expression computes a result without accessing memory.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "maximum": {
+      "content_key": "bfacdda3cd763fdfce3ba99fe173fe1fe7a1cf8c85a51beff28dbadd335dd5fa",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Compare signed values”?",
+          "answer": "Initialize the answer with a.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Return the larger of a and b. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "cmp a, b sets condition flags as if subtracting b from a, without storing the subtraction. Conditional jumps inspect those flags. For signed inputs, jge means greater than or equal; unsigned comparisons use different jumps.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Compare a with b using signed condition flags.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Replace it with b only when b is larger.\n\nThe branch handles equality and negative values.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Unsigned ja/jb do not implement signed maximum for negative inputs.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReplace it with b only when b is larger.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_A"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The branch handles equality and negative values.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_A\n    cmp rax, ARG_B\n    jge .done\n    mov rax, ARG_B\n.done:\n    ret\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Initialize the answer with a.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Compare a with b using signed condition flags.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nUnsigned ja/jb do not implement signed maximum for negative inputs.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Replace it with b only when b is larger.\n\nThe branch handles equality and negative values.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "absolute": {
+      "content_key": "32efef8ae9ab812e73ed81cc59519d71b96d181f5a12025ae9cf79816976e025",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Branch around a negation”?",
+          "answer": "Copy a to RAX.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Return the absolute value of a; b is unused. a is between -1000 and 1000. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "test rax, rax updates flags based on the bits already in RAX without changing the value. For a small signed input, jge after this test means nonnegative. Negate only a negative value.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Skip neg when it is already nonnegative.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return through the shared .done label.\n\nBoth signs reach the same nonnegative result.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Do not negate positive values. Do not assume signed minimum has a representable absolute value.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn through the shared .done label.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_A"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Both signs reach the same nonnegative result.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_A\n    test rax, rax\n    jge .done\n    neg rax\n.done:\n    ret\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Copy a to RAX.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Skip neg when it is already nonnegative.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDo not negate positive values. Do not assume signed minimum has a representable absolute value.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return through the shared .done label.\n\nBoth signs reach the same nonnegative result.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "clamp": {
+      "content_key": "86c578000b8e5b96e3a211a5bb11961bc0fe247eaf6883b3902e893e1cb560ae",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Bound a score”?",
+          "answer": "Handle negative values first.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Return a clamped to 0–100 inclusive; b is unused. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Clamping restricts a value to an interval: below the minimum becomes the minimum; above the maximum becomes the maximum; everything inside stays unchanged.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Then check whether the value is over 100.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return the original value when both checks allow it.\n\nAll three intervals produce the documented result.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Use signed comparisons on a signed score. Do not turn every valid score into 100.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn the original value when both checks allow it.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_A\n    test rax, rax\n    jl .zero\n    cmp rax, 100\n    jle .done"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "All three intervals produce the documented result.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_A\n    test rax, rax\n    jl .zero\n    cmp rax, 100\n    jle .done\n    mov rax, 100\n.done:\n    ret\n.zero:\n    xor rax, rax\n    ret\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Handle negative values first.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Then check whether the value is over 100.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nUse signed comparisons on a signed score. Do not turn every valid score into 100.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return the original value when both checks allow it.\n\nAll three intervals produce the documented result.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "conditional-move": {
+      "content_key": "1d3ac31829bef88ba6e0ace3216ba13c07584522acf6023602b028c2126627fd",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Select without another branch”?",
+          "answer": "Start with a.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Return the smaller of a and b. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "cmovg copies its source into its destination only if signed comparison flags indicate greater. Unlike a jump, execution continues at the next instruction either way.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Compare against b.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Use CMOVG or a signed branch to select b when a is greater.\n\nA conditional result is selected without changing the function contract.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "cmov cannot take an immediate constant source. Put a constant in a register first.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nUse CMOVG or a signed branch to select b when a is greater.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "A conditional result is selected without changing the function contract.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_A\n    cmp rax, ARG_B\n    cmovg rax, ARG_B\n    ret\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Start with a.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Compare against b.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\ncmov cannot take an immediate constant source. Put a constant in a register first.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Use CMOVG or a signed branch to select b when a is greater.\n\nA conditional result is selected without changing the function contract.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "counted-loop": {
+      "content_key": "446f6b3b2878a9772bbd6241b277195bd5cb5d4cd493db1e3c0c773b5c9181a2",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Accumulate a series”?",
+          "answer": "Keep n in R11 and total in RAX.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Return 1 + ... + a for a between -5 and 80; return 0 for a <= 0. b is unused. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A loop needs a counter, a stopping test, and an update. For the sum 1 through n, begin total at zero and counter at 1. Add the counter, increase it, and repeat while it is at most n.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Skip the body when n <= 0.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Increment a counter and loop only while it is <= n.\n\nThe loop terminates with the correct accumulated sum.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A do-first loop without a guard incorrectly adds a term for n = 0.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nIncrement a counter and loop only while it is <= n.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    xor rax, rax\n    mov r11, ARG_A\n    test r11, r11\n    jle .done\n    mov r10, 1\n.again:"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The loop terminates with the correct accumulated sum.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    xor rax, rax\n    mov r11, ARG_A\n    test r11, r11\n    jle .done\n    mov r10, 1\n.again:\n    add rax, r10\n    inc r10\n    cmp r10, r11\n    jle .again\n.done:\n    ret\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Keep n in R11 and total in RAX.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Skip the body when n <= 0.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nA do-first loop without a guard incorrectly adds a term for n = 0.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Increment a counter and loop only while it is <= n.\n\nThe loop terminates with the correct accumulated sum.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "factorial": {
+      "content_key": "bf579a2c716b2ab4f7723cdcf1b3b1c767ca83a40de6251adf0bd4b11c7f391a",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Multiply in a loop”?",
+          "answer": "Initialize RAX to one.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Return factorial(a) for a from 0 to 10; b is unused. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Factorial multiplies the positive integers up to n. Unlike a sum, its accumulator starts at 1. The empty product for n = 0 is 1, which makes the boundary natural.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Multiply by counters from 1 through a.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Check the bound before each multiplication.\n\nA multiplicative accumulator handles the empty case correctly.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Starting at zero makes every product zero. Keep the loop bound within the stated range.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nCheck the bound before each multiplication.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r11, ARG_A\n    mov rax, 1\n    mov r10, 1\n.again:\n    cmp r10, r11"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "A multiplicative accumulator handles the empty case correctly.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r11, ARG_A\n    mov rax, 1\n    mov r10, 1\n.again:\n    cmp r10, r11\n    jg .done\n    imul rax, r10\n    inc r10\n    jmp .again\n.done:\n    ret\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Initialize RAX to one.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Multiply by counters from 1 through a.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nStarting at zero makes every product zero. Keep the loop bound within the stated range.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Check the bound before each multiplication.\n\nA multiplicative accumulator handles the empty case correctly.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "static-memory": {
+      "content_key": "ba897d69d273c554d1f742f62c291baa0bbce49d3cd826bacd725d8c34f79dfd",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Read a qword from data”?",
+          "answer": "The supplied data label is base_value.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Read the supplied qword base_value and return it plus a. b is unused. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "section .rodata holds read-only data on Linux; section .rdata is the corresponding Windows section. The supplied format conditional chooses one. dq defines 8-byte values.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Load its contents using [rel base_value].",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Add a to the loaded value.\n\nA defined static memory value participates in the calculation.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Reading a guessed or invalid address can crash the process. Do not return an address instead of its contents.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nAdd a to the loaded value.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, [rel base_value]\n    add rax, ARG_A\n    ret"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "A defined static memory value participates in the calculation.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, [rel base_value]\n    add rax, ARG_A\n    ret\n%ifidn __OUTPUT_FORMAT__,win64\nsection .rdata\n%else\nsection .rodata\n%endif\nbase_value: dq 25"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "The supplied data label is base_value.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Load its contents using [rel base_value].",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nReading a guessed or invalid address can crash the process. Do not return an address instead of its contents.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Add a to the loaded value.\n\nA defined static memory value participates in the calculation.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "table-index": {
+      "content_key": "3d863fb7d6db8924401e6c2d84b0bcb1e112fbe9aa9b65b9244b99442701a79d",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Check an index before loading”?",
+          "answer": "Reject a < 0 and a > 3 before loading.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Return table[a] for a = 0..3, else -1. The supplied table is [10, 20, 30, 40]; b is unused. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A qword occupies eight bytes. After loading a table address into R10, [r10 + index*8] selects one element. Always check the index before the load, not afterward.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Get the table address with LEA.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Use an eight-byte scale for qwords.\n\nBoth valid and invalid indices have defined behavior.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "The last valid index is 3, not 4. Check negative values before using a scaled address.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nUse an eight-byte scale for qwords.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r11, ARG_A\n    mov rax, -1\n    test r11, r11\n    jl .done\n    cmp r11, 3\n    jg .done\n    lea r10, [rel table]\n    mov rax, [r10 + r11*8]\n.done:"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Both valid and invalid indices have defined behavior.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r11, ARG_A\n    mov rax, -1\n    test r11, r11\n    jl .done\n    cmp r11, 3\n    jg .done\n    lea r10, [rel table]\n    mov rax, [r10 + r11*8]\n.done:\n    ret\n%ifidn __OUTPUT_FORMAT__,win64\nsection .rdata\n%else\nsection .rodata\n%endif\ntable: dq 10, 20, 30, 40"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Reject a < 0 and a > 3 before loading.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Get the table address with LEA.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nThe last valid index is 3, not 4. Check negative values before using a scaled address.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Use an eight-byte scale for qwords.\n\nBoth valid and invalid indices have defined behavior.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "bit-mask": {
+      "content_key": "de24d84b7606515522af5eb531b814a84649a2dcd2c8fcfb85cb6be2d72026d3",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Select bits with AND”?",
+          "answer": "Copy a to RAX.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Return a with only its low four bits kept (a AND 15). b is unused; a is nonnegative. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "and combines bits: a result bit is 1 only when both inputs have that bit set. A mask selects which bits to keep. For example, and rax, 15 keeps only the low four bits.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use AND with mask 15.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return the masked value.\n\nA mask retains exactly the requested bit field.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "AND is not signed arithmetic division. Check the bit positions you intend to retain.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn the masked value.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "A mask retains exactly the requested bit field.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_A\n    and rax, 15\n    ret\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Copy a to RAX.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use AND with mask 15.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nAND is not signed arithmetic division. Check the bit positions you intend to retain.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return the masked value.\n\nA mask retains exactly the requested bit field.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "shifts": {
+      "content_key": "df9096554350228d336f10112e902cad4fb104668580fd0ecdbc197d331c0eba",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Scale a bounded integer by shifting”?",
+          "answer": "Copy a before changing it.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Return 4*a + b for a and b between 0 and 100. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "shl shifts bits left, inserting zeros at the low end. For small nonnegative values without overflow, shifting left by two is multiplication by four. shr shifts right with zeros; sar preserves the sign bit for signed values.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Shift left by two.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Add b after the shift.\n\nA bounded shift expresses scaling without changing the ABI inputs.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A shift can discard high bits. Signed right-shift rounding is not identical to IDIV for every negative input.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nAdd b after the shift.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "A bounded shift expresses scaling without changing the ABI inputs.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_A\n    shl rax, 2\n    add rax, ARG_B\n    ret\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Copy a before changing it.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Shift left by two.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nA shift can discard high bits. Signed right-shift rounding is not identical to IDIV for every negative input.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Add b after the shift.\n\nA bounded shift expresses scaling without changing the ABI inputs.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "local-call": {
+      "content_key": "dfc4c42306dd89a1e088de0b6ec281c8f1822c0e48d783b743e513b458f3cb89",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Call a local helper”?",
+          "answer": "Reserve 40 bytes before the call.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Using the supplied twice helper, return 2*a. b is unused; a is between -100 and 100. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "call pushes a return address and transfers control to a helper. ret pops that address and continues after the call. A helper has a contract just like solve.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Move a to R10, then call twice.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Restore RSP by the same amount before ret.\n\nA correctly balanced local call returns to the original caller.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "An unmatched stack adjustment breaks RET. Shadow space is not optional for Windows ABI calls.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nRestore RSP by the same amount before ret.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    sub rsp, 40\n    mov r10, ARG_A\n    call twice"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "A correctly balanced local call returns to the original caller.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    sub rsp, 40\n    mov r10, ARG_A\n    call twice\n    add rsp, 40\n    ret\ntwice:\n    lea rax, [r10*2]\n    ret"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Reserve 40 bytes before the call.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Move a to R10, then call twice.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nAn unmatched stack adjustment breaks RET. Shadow space is not optional for Windows ABI calls.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Restore RSP by the same amount before ret.\n\nA correctly balanced local call returns to the original caller.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "preserved-register": {
+      "content_key": "1c4e836029e35d0309809d72961b39e0fe48bc6705e50c3611b1f9be36658679",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Preserve a nonvolatile register”?",
+          "answer": "Save RBX before changing it.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Return a + b + 1. If using RBX, preserve it with push/pop. Inputs are between -100 and 100. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Some registers belong to the caller across a call. RBX is nonvolatile on both supported ABIs. If solve changes RBX, it must save the old value and restore it before returning.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Compute the sum plus one, then copy to RAX.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Restore RBX and the stack before ret.\n\nThe function produces a result while respecting caller-owned state.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Returning with a changed RBX violates the caller's assumptions even if one printed sample looks right.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nRestore RBX and the stack before ret.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    push rbx\n    mov rbx, ARG_A"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The function produces a result while respecting caller-owned state.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    push rbx\n    mov rbx, ARG_A\n    add rbx, ARG_B\n    inc rbx\n    mov rax, rbx\n    pop rbx\n    ret\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Save RBX before changing it.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Compute the sum plus one, then copy to RAX.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nReturning with a changed RBX violates the caller's assumptions even if one printed sample looks right.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Restore RBX and the stack before ret.\n\nThe function produces a result while respecting caller-owned state.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "budget-normalize": {
+      "content_key": "e5e232836c5c33308dd1950a765c5166abd94a26b467096ba1d7dae613a21ef4",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Budget · normalize the balance”?",
+          "answer": "Reuse the clamp pattern.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Return a clamped to 0–1000. b is unused. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Moon Budget is a native console calculator built in four checkpoints. The final function receives a balance and a spending request, returning the remaining balance or a defined error sentinel.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use 1000 as the upper endpoint.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Preserve every in-range input exactly.\n\nThe project now starts from a valid bounded balance.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Do not change values already in range. Bound checks should precede later spending arithmetic.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nPreserve every in-range input exactly.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_A\n    test rax, rax\n    jl .zero\n    cmp rax, 1000\n    jle .done"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The project now starts from a valid bounded balance.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, ARG_A\n    test rax, rax\n    jl .zero\n    cmp rax, 1000\n    jle .done\n    mov rax, 1000\n.done:\n    ret\n.zero:\n    xor rax, rax\n    ret\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Reuse the clamp pattern.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use 1000 as the upper endpoint.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDo not change values already in range. Bound checks should precede later spending arithmetic.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Preserve every in-range input exactly.\n\nThe project now starts from a valid bounded balance.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "budget-spend": {
+      "content_key": "3cb57907ca9bf964c45d70d7dae59d7204dcca7bb83ee9e7c6349feb46f4e0ea",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Budget · reject an overdraft”?",
+          "answer": "Reject b < 0.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "With a guaranteed in 0–1000, return a-b if 0 <= b <= a; otherwise return -1. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A spending calculation has two failure cases: a negative request and a request larger than the balance. For this checkpoint, a is already a valid balance from 0–1000.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Reject b > a.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Only subtract on the valid path.\n\nAn overdraft and a negative request cannot become normal balances.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Reject negative spending instead of interpreting it as an accidental deposit.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nOnly subtract on the valid path.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, -1\n    test ARG_B, ARG_B\n    jl .done"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "An overdraft and a negative request cannot become normal balances.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, -1\n    test ARG_B, ARG_B\n    jl .done\n    cmp ARG_B, ARG_A\n    jg .done\n    mov rax, ARG_A\n    sub rax, ARG_B\n.done:\n    ret\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Reject b < 0.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Reject b > a.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nReject negative spending instead of interpreting it as an accidental deposit.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Only subtract on the valid path.\n\nAn overdraft and a negative request cannot become normal balances.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "budget-fee": {
+      "content_key": "533ca0ff4936c27e0b766c5c0ed3fafabe9c68de35cebd4204ee5cccd050276d",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Budget · include a transaction fee”?",
+          "answer": "Save b and reject negative requests.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "a is in 0–1000 and b in -10–1000. Return a-b-1 when b >= 0 and b+1 <= a; otherwise return -1. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A one-unit fee changes the spending contract. A request is affordable only if b + 1 <= a. A zero spending request still pays that fee in this lesson.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Add one for the fee before comparing.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Subtract the full charge only if it is affordable.\n\nThe affordability test and returned balance agree on the fee.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Comparing b against a without including the fee accepts an unaffordable boundary transaction.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nSubtract the full charge only if it is affordable.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, -1\n    mov r10, ARG_B\n    test r10, r10\n    jl .done\n    inc r10"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The affordability test and returned balance agree on the fee.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov rax, -1\n    mov r10, ARG_B\n    test r10, r10\n    jl .done\n    inc r10\n    cmp r10, ARG_A\n    jg .done\n    mov rax, ARG_A\n    sub rax, r10\n.done:\n    ret\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Save b and reject negative requests.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Add one for the fee before comparing.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nComparing b against a without including the fee accepts an unaffordable boundary transaction.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Subtract the full charge only if it is affordable.\n\nThe affordability test and returned balance agree on the fee.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "budget-app": {
+      "content_key": "5d967d56034f8639125470789799121614503655f80d2bf55772d5123230db22",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Budget · export your native calculator”?",
+          "answer": "Normalize a into R10 before handling b.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "For a and b in -10000..10000: clamp a to 0–1000; reject b < 0 or b+1 greater than that balance with -1. Otherwise return normalizedBalance-b-1. Implement the exported solve(a, b) function; return its signed 64-bit answer in RAX. Keep the ABI header and use ARG_A/ARG_B for inputs. The checker calls your machine code directly; it does not expect you to print.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "The final checkpoint combines normalization and fee-aware spending. First clamp a to 0–1000. Then reject b < 0 or a charge of b + 1 above that normalized balance. Otherwise return the remainder.\n\nKeep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Put b+1 into R11 after rejecting negative b.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return -1 for an unaffordable charge, otherwise subtract it from R10.\n\nYour exported machine-code helper works through a real console caller on both supported ABIs.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Compare against the normalized balance, not the original a. Restore any saved registers and stack space.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn -1 for an unaffordable charge, otherwise subtract it from R10.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r10, ARG_A\n    test r10, r10\n    jge .upper\n    xor r10, r10\n.upper:\n    cmp r10, 1000\n    jle .spend\n    mov r10, 1000\n.spend:\n    mov rax, -1\n    mov r11, ARG_B\n    test r11, r11"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Your exported machine-code helper works through a real console caller on both supported ABIs.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "bits 64\ndefault rel\n%ifidn __OUTPUT_FORMAT__,win64\n    %define ARG_A rcx\n    %define ARG_B rdx\n%else\n    %define ARG_A rdi\n    %define ARG_B rsi\n%endif\nglobal solve\nsection .text\nsolve:\n    mov r10, ARG_A\n    test r10, r10\n    jge .upper\n    xor r10, r10\n.upper:\n    cmp r10, 1000\n    jle .spend\n    mov r10, 1000\n.spend:\n    mov rax, -1\n    mov r11, ARG_B\n    test r11, r11\n    jl .done\n    inc r11\n    cmp r11, r10\n    jg .done\n    mov rax, r10\n    sub rax, r11\n.done:\n    ret\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Normalize a into R10 before handling b.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Keep the ABI header. Read ARG_A/ARG_B, use volatile scratch registers carefully, and return the signed result in RAX.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Put b+1 into R11 after rejecting negative b.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nCompare against the normalized balance, not the original a. Restore any saved registers and stack space.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return -1 for an unaffordable charge, otherwise subtract it from R10.\n\nYour exported machine-code helper works through a real console caller on both supported ABIs.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    }
+  }
+}

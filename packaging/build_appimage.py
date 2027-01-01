@@ -34,7 +34,7 @@ def source_archive():
     files = [ROOT / name for name in (
         "main.py", "config.py", "strings.py", "requirements.txt", "requirements-dev.txt",
         "README.md", "UPDATE_0.3.md", "UPDATE_0.4.md", "UPDATE_0.5.md", "UPDATE_0.6.md", "UPDATE_0.7.md",
-        "THIRD_PARTY_NOTICES.md", ".gitignore")]
+        "THIRD_PARTY_NOTICES.md", "UI_REFRESH.md", "WALKTHROUGH.md", ".gitignore")]
     for folder in folders:
         files.extend(p for p in (ROOT / folder).rglob("*")
                      if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc")
@@ -109,7 +109,7 @@ def build():
     for folder in ("core", "ui", "data", "assets"):
         shutil.copytree(ROOT / folder, app / folder, dirs_exist_ok=True,
                         ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
-    for name in ("main.py", "config.py", "strings.py", "README.md", "UPDATE_0.3.md", "UPDATE_0.4.md", "UPDATE_0.5.md", "UPDATE_0.6.md", "UPDATE_0.7.md", "THIRD_PARTY_NOTICES.md"):
+    for name in ("main.py", "config.py", "strings.py", "README.md", "UPDATE_0.3.md", "UPDATE_0.4.md", "UPDATE_0.5.md", "UPDATE_0.6.md", "UPDATE_0.7.md", "THIRD_PARTY_NOTICES.md", "UI_REFRESH.md", "WALKTHROUGH.md"):
         shutil.copy2(ROOT / name, app / name)
     for name in ("AppRun", "codercraft.desktop"):
         shutil.copy2(ROOT / "packaging" / name, APPDIR / name)

@@ -1,35 +1,121 @@
-from PySide6.QtWidgets import QWidget, QCheckBox
-from config import MUTED
+from PySide6.QtWidgets import QWidget, QCheckBox, QHBoxLayout, QButtonGroup, QSlider
+from PySide6.QtCore import Qt
+from config import MUTED, VERSION
 from strings import tr
-from ui.theme import label, eyebrow, column, scroll_page
+from ui.theme import label, eyebrow, column, scroll_page, page_heading, button
+from ui.appearance import is_light
 from ui.widgets.card import Card
 
 
 class About(QWidget):
     def __init__(self, controller):
         super().__init__()
+        self.controller = controller
         outer = column(self)
         scroll, _, box = scroll_page()
         outer.addWidget(scroll)
-        box.addWidget(label(tr("about_heading"), 32, weight=500, wrap=True))
-        box.addWidget(label(tr("about_body"), 16, MUTED, wrap=True))
+        page_heading(box, tr("about_heading"), tr("about_body"))
+        box.addWidget(eyebrow(f'{tr("app")} · {VERSION}'))
+        appearance = Card(hero=True)
+        appearance.box.addWidget(label(tr("appearance_title"), 22, weight=500, wrap=True))
+        appearance.box.addWidget(label(tr("appearance_note"), 14, MUTED, wrap=True))
+        choices = QHBoxLayout()
+        self.theme_choices = QButtonGroup(self)
+        for index, key in enumerate(("theme_dark", "theme_light")):
+            choice = button(tr(key))
+            choice.setProperty("chip", True)
+            choice.setCheckable(True)
+            self.theme_choices.addButton(choice, index)
+            choices.addWidget(choice)
+        appearance.box.addLayout(choices)
+        self.refresh_theme()
+        self.theme_choices.idClicked.connect(lambda index: controller.set_color_mode("light" if index else "dark"))
+        box.addWidget(appearance)
+        music = Card(hero=True)
+        music.box.addWidget(eyebrow(tr("music_title").upper()))
+        music.box.addWidget(label(tr("music_note"), 14, MUTED, wrap=True))
+        controls = QHBoxLayout()
+        self.music_play = button("", controller.toggle_music)
+        self.music_play.setProperty("silentClick", True)
+        controls.addWidget(self.music_play)
+        controls.addWidget(label(tr("music_volume"), 12, MUTED))
+        self.music_volume = QSlider(Qt.Orientation.Horizontal)
+        self.music_volume.setRange(0, 100)
+        self.music_volume.setAccessibleName(tr("music_volume"))
+        self.music_volume.valueChanged.connect(controller.set_music_volume)
+        controls.addWidget(self.music_volume, 1)
+        self.music_level = label("", 12, MUTED)
+        self.music_level.setMinimumWidth(38)
+        controls.addWidget(self.music_level)
+        music.box.addLayout(controls)
+        self.music_message = label("", 13, MUTED, wrap=True)
+        music.box.addWidget(self.music_message)
+        box.addWidget(music)
+        motion = Card()
+        motion.box.addWidget(label(tr("settings_preferences"), 22, weight=500))
+        toggle = QCheckBox(tr("reduce_motion"))
+        toggle.setObjectName("reduceMotion")
+        toggle.setChecked(controller.store.get("reduced_motion", False))
+        toggle.toggled.connect(controller.reduce_motion)
+        motion.box.addWidget(toggle)
+        motion.box.addWidget(label(tr("motion_note"), 13, MUTED, wrap=True))
+        box.addWidget(motion)
+        sounds = Card()
+        sounds.box.addWidget(label(tr("sounds_title"), 22, weight=500, wrap=True))
+        sound_toggle = self.sound_toggle = QCheckBox(tr("sounds_enable"))
+        sound_toggle.setObjectName("uiSounds")
+        sound_toggle.setChecked(controller.sound_engine.enabled)
+        sound_toggle.setEnabled(bool(controller.sound_engine.backend))
+        sound_toggle.toggled.connect(controller.set_ui_sounds)
+        sounds.box.addWidget(sound_toggle)
+        sounds.box.addWidget(label(tr("sounds_note"), 13, MUTED, wrap=True))
+        preview = self.sound_preview = button(tr("sounds_preview"), lambda: controller.sound_engine.play("success"))
+        preview.setProperty("silentClick", True)
+        preview.setEnabled(bool(controller.sound_engine.backend) and sound_toggle.isChecked())
+        sound_toggle.toggled.connect(preview.setEnabled)
+        sounds.box.addWidget(preview)
+        if not controller.sound_engine.backend:
+            sounds.box.addWidget(label(tr("sounds_unavailable"), 13, MUTED, wrap=True))
+        box.addWidget(sounds)
+        shortcuts = Card()
+        shortcuts.box.addWidget(eyebrow(tr("settings_shortcuts")))
+        shortcuts.box.addWidget(label(tr("settings_shortcuts_body"), 14, MUTED, wrap=True))
+        box.addWidget(shortcuts)
         for title, body in [("privacy_title", "privacy_body"), ("safety_title", "safety_body"),
                             ("reference_title", "reference_body")]:
             card = Card()
             card.box.addWidget(label(tr(title), 23, weight=500))
             card.box.addWidget(label(tr(body), 15, MUTED, wrap=True))
             box.addWidget(card)
-        motion = Card()
-        toggle = QCheckBox(tr("reduce_motion"))
-        toggle.setChecked(controller.store.get("reduced_motion", False))
-        toggle.toggled.connect(controller.reduce_motion)
-        motion.box.addWidget(toggle)
-        motion.box.addWidget(label(tr("reduce_motion_note"), 13, MUTED))
-        box.addWidget(motion)
         storage = Card()
         storage.box.addWidget(eyebrow(tr("storage_location").upper()))
-        storage.box.addWidget(label(str(controller.store.directory), 14, MUTED, wrap=True))
+        location = label(str(controller.store.directory), 14, MUTED, wrap=True)
+        location.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        storage.box.addWidget(location)
         storage.box.addWidget(eyebrow(tr("course_path").upper()))
-        storage.box.addWidget(label(str(controller.store.directory / "courses"), 14, MUTED, wrap=True))
+        course_location = label(str(controller.store.directory / "courses"), 14, MUTED, wrap=True)
+        course_location.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        storage.box.addWidget(course_location)
         box.addWidget(storage)
         box.addStretch()
+        self.refresh_audio()
+
+    def refresh_theme(self):
+        if hasattr(self, "theme_choices"):
+            self.theme_choices.button(1 if is_light() else 0).setChecked(True)
+
+    def refresh_audio(self):
+        engine = self.controller.music_engine
+        self.music_play.setText(tr("music_pause" if engine.playing else "music_play"))
+        self.music_play.setEnabled(engine.available)
+        self.music_volume.blockSignals(True)
+        self.music_volume.setValue(engine.volume)
+        self.music_volume.blockSignals(False)
+        self.music_level.setText(tr("music_level", value=engine.volume))
+        message = tr("music_missing") if not engine.available else tr("music_error") if engine.error else ""
+        self.music_message.setText(message)
+        self.music_message.setVisible(bool(message))
+        self.sound_toggle.blockSignals(True)
+        self.sound_toggle.setChecked(self.controller.sound_engine.enabled)
+        self.sound_toggle.blockSignals(False)
+        self.sound_preview.setEnabled(bool(self.controller.sound_engine.backend) and self.sound_toggle.isChecked())

@@ -4,6 +4,7 @@ from PySide6.QtGui import QColor, QLinearGradient, QPainter, QRadialGradient
 from PySide6.QtWidgets import QWidget
 from config import BG, BG_DEEP, ACCENT, TEXT
 from ui.theme import alpha
+from ui.appearance import color
 
 
 class NightSurface(QWidget):
@@ -17,8 +18,8 @@ class NightSurface(QWidget):
     def paintEvent(self, event):
         p = QPainter(self)
         gradient = QLinearGradient(0, 0, self.width(), self.height())
-        gradient.setColorAt(0, QColor(BG))
-        gradient.setColorAt(1, QColor(BG_DEEP))
+        gradient.setColorAt(0, QColor(color(BG)))
+        gradient.setColorAt(1, QColor(color(BG_DEEP)))
         p.fillRect(self.rect(), gradient)
         haze = QRadialGradient(self.width()*.72, 0, self.width()*.62)
         haze.setColorAt(0, alpha(ACCENT, 25))
@@ -27,5 +28,5 @@ class NightSurface(QWidget):
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         p.setPen(Qt.PenStyle.NoPen)
         for x, y, radius, star_alpha in self.stars:
-            p.setBrush(QColor(246, 235, 239, star_alpha))
+            p.setBrush(alpha(TEXT, star_alpha))
             p.drawEllipse(QRectF(x*self.width(), y*self.height(), radius, radius))

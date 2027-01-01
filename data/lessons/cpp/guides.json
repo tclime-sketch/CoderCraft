@@ -1,0 +1,2094 @@
+{
+  "version": 1,
+  "language": "cpp",
+  "lessons": {
+    "hello": {
+      "content_key": "9aea985c666934d6529da9d241bc85aeeb922115dafa259ced0349a6c42c8237",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “A small hello with streams”?",
+          "answer": "Output goes through std::cout.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Use std::cout to display Hello, moon! and I am learning C++. on separate lines.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "C++ source is compiled into an executable. Codercraft uses G++ with C++17 locally. #include <iostream> supplies standard streams. std::cout writes output; << sends a value into it. A newline is explicit: \"\\n\".\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Insert a quoted string using <<.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output 'Hello, moon!\\nI am learning C++.\\n'.\n\nRequired structure:\n• the standard output stream\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Put \\n after each message, then finish the statement with a semicolon.\n\nThe compiled program inserts both lines into the output stream in order.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "cout doesn't add a newline automatically. Keep the std:: prefix until you understand namespace imports.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nPut \\n after each message, then finish the statement with a semicolon.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The compiled program inserts both lines into the output stream in order.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\nint main(){ std::cout << \"Hello, moon!\\nI am learning C++.\\n\"; }\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Output goes through std::cout.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.\n\nRequired structure: the standard output stream",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Insert a quoted string using <<.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is 'Hello, moon!\\nI am learning C++.\\n'.\n\ncout doesn't add a newline automatically. Keep the std:: prefix until you understand namespace imports.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Put \\n after each message, then finish the statement with a semicolon.\n\nThe compiled program inserts both lines into the output stream in order.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "variables": {
+      "content_key": "d23098461d72dc56c241e2acb383bbde5432be79c569fdacc157272e0a2d9636",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Types and meaningful names”?",
+          "answer": "Include <string> for owned text.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Create std::string name = \"Luna\" and int lessons = 4. Display Luna completed 4 lessons. using those values.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Declare a type, a name, and an initial value: int lessons = 3;. Uninitialized local integers don't automatically contain zero. Prefer initialization at declaration.\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Declare both values before the output statement.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input ''; expected output 'Luna completed 4 lessons.\\n'.\n\nRequired structure:\n• a string named name\n• an initialized lesson count\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Chain name, the middle text, lessons, and the final text with <<.\n\nTyped initialized variables make the message reusable without unsafe format conversions.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Initialize local values before reading them. Text uses double quotes; one character uses single quotes.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nChain name, the middle text, lessons, and the final text with <<.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "#include <iostream>\n#include <string>"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Typed initialized variables make the message reusable without unsafe format conversions.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\n#include <string>\nint main(){ std::string name=\"Luna\"; int lessons=4; std::cout<<name<<\" completed \"<<lessons<<\" lessons.\\n\"; }\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Include <string> for owned text.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.\n\nRequired structure: a string named name; an initialized lesson count",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Declare both values before the output statement.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '', the required output is 'Luna completed 4 lessons.\\n'.\n\nInitialize local values before reading them. Text uses double quotes; one character uses single quotes.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Chain name, the middle text, lessons, and the final text with <<.\n\nTyped initialized variables make the message reusable without unsafe format conversions.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "arithmetic": {
+      "content_key": "eb93bc238d22582fc607d5e4772a5b1a259d205e620c25785d41fc2486792ada",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Complete groups and fractions”?",
+          "answer": "Use / for full sessions and % for leftover minutes.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Read non-negative minutes (at most 1000). Print Sessions: N and Remaining: M for five-minute lessons.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Integer / truncates toward zero; % gives a remainder. A floating-point operand changes division to floating-point arithmetic. static_cast<double>(total) is an explicit conversion before dividing.\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Both calculations use a divisor of five.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input '23\\n'; expected output 'Sessions: 4\\nRemaining: 3\\n'.\nCheck 2: input '0\\n'; expected output 'Sessions: 0\\nRemaining: 0\\n'.\n\nRequired structure:\n• a remainder calculation\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Display each result with its exact label and a newline.\n\nInteger arithmetic models complete groups directly and preserves the unused portion.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Converting after integer division can't recover a discarded fraction. Never divide by zero.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nDisplay each result with its exact label and a newline.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Integer arithmetic models complete groups directly and preserves the unused portion.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\nint main(){ int minutes=0; if(!(std::cin>>minutes)) return 0; std::cout<<\"Sessions: \"<<minutes/5<<\"\\nRemaining: \"<<minutes%5<<\"\\n\"; }\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Use / for full sessions and % for leftover minutes.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.\n\nRequired structure: a remainder calculation",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Both calculations use a divisor of five.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '23\\n', the required output is 'Sessions: 4\\nRemaining: 3\\n'.\n\nFor input '0\\n', the required output is 'Sessions: 0\\nRemaining: 0\\n'.\n\nConverting after integer division can't recover a discarded fraction. Never divide by zero.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Display each result with its exact label and a newline.\n\nInteger arithmetic models complete groups directly and preserves the unused portion.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "input": {
+      "content_key": "fc77b764659213faa20b776e1ad1d610ed5322d7c39dadaf166debe1a50bf983",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Read a whole line safely”?",
+          "answer": "getline returns false when no line can be read.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Read one entire line. If EOF arrives before a line, print No input. Otherwise display Note: followed by a space and the complete line.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "std::getline(std::cin, text) reads a full line, including internal spaces, into std::string. It returns a stream whose truth value tells you whether a line was read.\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Handle that failure with an early return.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input 'Read tonight\\n'; expected output 'Note: Read tonight\\n'.\nCheck 2: input '\\n'; expected output 'Note: \\n'.\nCheck 3: input ''; expected output 'No input.\\n'.\n\nRequired structure:\n• line-based input\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "On success insert the entire line into the output stream.\n\nLine-based input preserves a learner's whole thought and handles EOF deliberately.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Check the input operation before using its result. Empty input and an empty line are different situations.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nOn success insert the entire line into the output stream.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "#include <iostream>\n#include <string>"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Line-based input preserves a learner's whole thought and handles EOF deliberately.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\n#include <string>\nint main(){ std::string line; if(!std::getline(std::cin,line)){std::cout<<\"No input.\\n\";return 0;} std::cout<<\"Note: \"<<line<<\"\\n\"; }\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "getline returns false when no line can be read.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.\n\nRequired structure: line-based input",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Handle that failure with an early return.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input 'Read tonight\\n', the required output is 'Note: Read tonight\\n'.\n\nFor input '\\n', the required output is 'Note: \\n'.\n\nCheck the input operation before using its result. Empty input and an empty line are different situations.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "On success insert the entire line into the output stream.\n\nLine-based input preserves a learner's whole thought and handles EOF deliberately.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "conditions": {
+      "content_key": "fcc6f68f7923f557b76041d0fc7b067c646bd8c5782cd26fa8d971a49f70b335",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Choose a useful path”?",
+          "answer": "Start with the largest threshold.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Read minutes (0–1000). At least 15 prints Full lesson; otherwise at least 5 prints Quick review; otherwise print Rest tonight.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "if tests a boolean condition. else if adds another possibility; else handles the remainder. Comparisons include ==, !=, <, >, <=, and >=. Assignment uses = and should not accidentally replace a comparison.\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use >= to include each exact boundary.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input '15\\n'; expected output 'Full lesson\\n'.\nCheck 2: input '5\\n'; expected output 'Quick review\\n'.\nCheck 3: input '0\\n'; expected output 'Rest tonight\\n'.\n\nRequired structure:\n• an else-if branch\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Put the smallest-range message in else.\n\nThe ordered branches partition the inputs into three clear outcomes.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Use == for equality. A semicolon after if(...) creates an empty controlled statement.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nPut the smallest-range message in else.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The ordered branches partition the inputs into three clear outcomes.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\nint main(){int minutes=0;if(!(std::cin>>minutes))return 0;if(minutes>=15)std::cout<<\"Full lesson\\n\";else if(minutes>=5)std::cout<<\"Quick review\\n\";else std::cout<<\"Rest tonight\\n\";}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Start with the largest threshold.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.\n\nRequired structure: an else-if branch",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use >= to include each exact boundary.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '15\\n', the required output is 'Full lesson\\n'.\n\nFor input '5\\n', the required output is 'Quick review\\n'.\n\nUse == for equality. A semicolon after if(...) creates an empty controlled statement.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Put the smallest-range message in else.\n\nThe ordered branches partition the inputs into three clear outcomes.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "for-loops": {
+      "content_key": "31dd016fa38b204254d271bf097e5893fb4ed0ffa492b096bffa33dc73613598",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Accumulate one step at a time”?",
+          "answer": "Initialize total before the loop.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Read n from 0 to 80. Use a for loop to sum integers 1 through n and print the total once.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A for loop groups initialization, condition, and update. for(int i=1; i<=n; ++i) visits 1 through n. Put an accumulator outside the loop so it doesn't reset each iteration.\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Include n by using i<=n.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input '4\\n'; expected output '10\\n'.\nCheck 2: input '0\\n'; expected output '0\\n'.\nCheck 3: input '80\\n'; expected output '3240\\n'.\n\nRequired structure:\n• a for loop\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Add i each iteration, then print after the loop.\n\nEach included number contributes once, and an empty range leaves zero unchanged.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "i <= count is wrong when indexing a zero-based array of count elements. Resetting a total inside the loop loses previous work.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nAdd i each iteration, then print after the loop.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Each included number contributes once, and an empty range leaves zero unchanged.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\nint main(){int n=0,total=0;if(!(std::cin>>n))return 0;for(int i=1;i<=n;++i)total+=i;std::cout<<total<<\"\\n\";}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Initialize total before the loop.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.\n\nRequired structure: a for loop",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Include n by using i<=n.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '4\\n', the required output is '10\\n'.\n\nFor input '0\\n', the required output is '0\\n'.\n\ni <= count is wrong when indexing a zero-based array of count elements. Resetting a total inside the loop loses previous work.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Add i each iteration, then print after the loop.\n\nEach included number contributes once, and an empty range leaves zero unchanged.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "boolean-menu": {
+      "content_key": "94adb45980903d7824ae47525527ca3390bcc64f8ae045fc43cea35b2bd3249a",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Boolean logic and small menus”?",
+          "answer": "Give each accepted value a case label.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Read menu choice 1, 2, or another small integer. Use switch: 1 prints Read, 2 prints Build, default prints Unknown choice.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "&& requires both conditions; || accepts either; ! reverses a boolean. They short-circuit, so a failed precondition can prevent an unsafe second operation.\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Finish each known action with break.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input '1\\n'; expected output 'Read\\n'.\nCheck 2: input '2\\n'; expected output 'Build\\n'.\nCheck 3: input '9\\n'; expected output 'Unknown choice.\\n'.\n\nRequired structure:\n• a switch statement\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Use default for unsupported values.\n\nEach menu value has one predictable action rather than accidental fallthrough.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "& is a bitwise operator, not logical &&. Missing break can run several menu actions.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nUse default for unsupported values.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Each menu value has one predictable action rather than accidental fallthrough.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\nint main(){int choice=0;if(!(std::cin>>choice))return 0;switch(choice){case 1:std::cout<<\"Read\\n\";break;case 2:std::cout<<\"Build\\n\";break;default:std::cout<<\"Unknown choice.\\n\";}}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Give each accepted value a case label.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.\n\nRequired structure: a switch statement",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Finish each known action with break.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '1\\n', the required output is 'Read\\n'.\n\nFor input '2\\n', the required output is 'Build\\n'.\n\n& is a bitwise operator, not logical &&. Missing break can run several menu actions.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Use default for unsupported values.\n\nEach menu value has one predictable action rather than accidental fallthrough.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "study-planner": {
+      "content_key": "9145a88aff3197f4984d0ceb3fc6262f5d3655ce2a0cf4218f7eb961485cbb63",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Mini-project: an evening plan”?",
+          "answer": "Track the remaining budget and completed sessions separately.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Read a non-negative budget up to 120. Use while to spend five minutes per session. Print Sessions: N and Remaining: M; if N is zero, add Rest is welcome.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Combine checked input, a loop, and a message. The planner consumes five minutes per full session, keeping a count and a remainder.\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Subtract five and increase the count in each iteration.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1: input '12\\n'; expected output 'Sessions: 2\\nRemaining: 2\\n'.\nCheck 2: input '5\\n'; expected output 'Sessions: 1\\nRemaining: 0\\n'.\nCheck 3: input '0\\n'; expected output 'Sessions: 0\\nRemaining: 0\\nRest is welcome.\\n'.\n\nRequired structure:\n• a while loop\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Use a separate if after the two result lines for the rest message.\n\nThe bounded loop handles exact and empty budgets without a special-case calculation.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Use >= so exactly five minutes fits. Print the final counts outside the loop.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This is a short exercise: use the detailed hint below to reconstruct its statement(s).\n\nUse a separate if after the two result lines for the rest message.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": ""
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The bounded loop handles exact and empty budgets without a special-case calculation.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\nint main(){int budget=0,sessions=0;if(!(std::cin>>budget))return 0;while(budget>=5){budget-=5;++sessions;}std::cout<<\"Sessions: \"<<sessions<<\"\\nRemaining: \"<<budget<<\"\\n\";if(sessions==0)std::cout<<\"Rest is welcome.\\n\";}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Track the remaining budget and completed sessions separately.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.\n\nRequired structure: a while loop",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Subtract five and increase the count in each iteration.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "For input '12\\n', the required output is 'Sessions: 2\\nRemaining: 2\\n'.\n\nFor input '5\\n', the required output is 'Sessions: 1\\nRemaining: 0\\n'.\n\nUse >= so exactly five minutes fits. Print the final counts outside the loop.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Use a separate if after the two result lines for the rest message.\n\nThe bounded loop handles exact and empty budgets without a special-case calculation.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "strings": {
+      "content_key": "56b264f187207cee7ed28e058b6790dcdce554b53deeace81634ab921f3599e7",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Owned text with useful operations”?",
+          "answer": "Search for the requested lowercase text.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement bool contains_moon(const std::string& text). Return true only if the exact lowercase substring moon occurs. Don't print from the function.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "std::string owns its characters and provides size(), empty(), find(), and substr(). Unlike a C pointer comparison, == compares string contents.\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Compare the result against std::string::npos.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• a string search\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return whether text.find(\"moon\") differs from npos.\n\nThe owned string's search operation handles empty and missing cases without unsafe indexing.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't treat npos as a valid index. An out-of-range index with operator[] isn't automatically checked; at() is the checked alternative.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn whether text.find(\"moon\") differs from npos.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "#include <iostream>\n#include <string>\nbool contains_moon(const std::string& text){return text.find(\"moon\")!=std::string::npos;}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The owned string's search operation handles empty and missing cases without unsafe indexing.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\n#include <string>\nbool contains_moon(const std::string& text){return text.find(\"moon\")!=std::string::npos;}\nint main(){std::cout<<contains_moon(\"moonrise\")<<\"\\n\";}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Search for the requested lowercase text.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.\n\nRequired structure: a string search",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Compare the result against std::string::npos.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDon't treat npos as a valid index. An out-of-range index with operator[] isn't automatically checked; at() is the checked alternative.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return whether text.find(\"moon\") differs from npos.\n\nThe owned string's search operation handles empty and missing cases without unsafe indexing.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "vectors": {
+      "content_key": "37eeb99b4209f8c60ed747a5a3cd28595790c0a7b3f920b79387a4d76840e491",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “A collection that grows for you”?",
+          "answer": "Initialize a total before visiting the collection.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement int positive_sum(const std::vector<int>& values). Use a range-for loop to sum only positive values. Inputs and sums fit int; an empty vector returns zero.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "std::vector<T> owns an ordered collection of T values. push_back adds an item; size gives the active count. Its destructor releases storage automatically.\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Only add a value when it is greater than zero.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• a range-for loop\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return total after the range-for loop.\n\nThe function handles any vector length without manual allocation or empty-range indexing.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Use i < size(), not <=. A reference into a vector may become invalid after push_back.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn total after the range-for loop.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "#include <iostream>\n#include <vector>\nint positive_sum(const std::vector<int>& values){int total=0;for(int value:values)if(value>0)total+=value;return total;}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The function handles any vector length without manual allocation or empty-range indexing.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\n#include <vector>\nint positive_sum(const std::vector<int>& values){int total=0;for(int value:values)if(value>0)total+=value;return total;}\nint main(){std::cout<<positive_sum({2,-1,5})<<\"\\n\";}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Initialize a total before visiting the collection.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.\n\nRequired structure: a range-for loop",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Only add a value when it is greater than zero.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nUse i < size(), not <=. A reference into a vector may become invalid after push_back.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return total after the range-for loop.\n\nThe function handles any vector length without manual allocation or empty-range indexing.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "maps": {
+      "content_key": "9577602ca3d76794704643b35a34b78b292daa881df39a39727f0ecfa76c7302",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Look up a value by a meaningful key”?",
+          "answer": "Store the iterator returned by find.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement int xp_for(const std::map<std::string,int>& xp, const std::string& name). Use find and return 0 for an absent name, otherwise its stored value. Don't mutate the map.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "std::map associates keys with values and iterates in key order. std::unordered_map uses hashing and doesn't promise a meaningful iteration order.\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Compare it with xp.end() before dereferencing.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• a non-inserting lookup\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "The mapped value is it->second.\n\nThe lookup has a clear missing-value policy and no hidden insertion.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "operator[] isn't a const read operation because it can insert. Don't dereference end().",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nThe mapped value is it->second.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "#include <iostream>\n#include <map>\n#include <string>"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The lookup has a clear missing-value policy and no hidden insertion.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\n#include <map>\n#include <string>\nint xp_for(const std::map<std::string,int>& xp,const std::string& name){auto it=xp.find(name);return it==xp.end()?0:it->second;}\nint main(){std::cout<<xp_for({{\"Luna\",25}},\"Luna\")<<\"\\n\";}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Store the iterator returned by find.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.\n\nRequired structure: a non-inserting lookup",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Compare it with xp.end() before dereferencing.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\noperator[] isn't a const read operation because it can insert. Don't dereference end().",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "The mapped value is it->second.\n\nThe lookup has a clear missing-value policy and no hidden insertion.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "algorithms": {
+      "content_key": "9d220ff853199d2e6420aab5a49e73d8489727ecc523f3c1f45fb302f4f5cae8",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Let an algorithm do the routine work”?",
+          "answer": "Sort before calling unique.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement std::vector<int> unique_sorted(std::vector<int> values). Sort, remove duplicates, and return the new vector. Passing by value intentionally gives you a copy.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "The STL pairs containers with algorithms. std::sort rearranges a range described by begin() and end(). std::unique groups adjacent duplicates and returns a new logical endpoint; erase removes the unwanted tail.\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use the iterator returned by unique as the start of the erased tail.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• sorting\n• adjacent duplicate removal\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return the modified copy, leaving the original untouched.\n\nEach standard algorithm has a small clear job, and together they implement a reliable collection transformation.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "unique alone doesn't shrink the vector. Unsorted duplicates may not be adjacent.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn the modified copy, leaving the original untouched.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "#include <iostream>\n#include <vector>\n#include <algorithm>"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Each standard algorithm has a small clear job, and together they implement a reliable collection transformation.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nstd::vector<int> unique_sorted(std::vector<int> values){std::sort(values.begin(),values.end());values.erase(std::unique(values.begin(),values.end()),values.end());return values;}\nint main(){std::cout<<unique_sorted({3,1,3}).size()<<\"\\n\";}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Sort before calling unique.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.\n\nRequired structure: sorting; adjacent duplicate removal",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use the iterator returned by unique as the start of the erased tail.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nunique alone doesn't shrink the vector. Unsorted duplicates may not be adjacent.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return the modified copy, leaving the original untouched.\n\nEach standard algorithm has a small clear job, and together they implement a reliable collection transformation.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "functions": {
+      "content_key": "54956fd2ea123f67af2571b164fa2d9833dce31da498d9b93d0d93dc869289c2",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Return a result, not just output”?",
+          "answer": "Check invalid ranges first.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement int sessions(int minutes, int duration=5). Return 0 for negative minutes or non-positive duration; otherwise return complete sessions.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A function declares parameter types and a return type. return sends a value to the caller; printing merely displays it. Separate calculation from the interface so tests and future GUI callbacks can reuse your logic.\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Return early when duration<=0.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Use integer division only on the valid path.\n\nThe reusable function protects its preconditions before doing arithmetic.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Guard a divisor before dividing. A function's local value parameter is a copy.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nUse integer division only on the valid path.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "#include <iostream>\nint sessions(int minutes,int duration=5){if(minutes<0||duration<=0)return 0;return minutes/duration;}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The reusable function protects its preconditions before doing arithmetic.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\nint sessions(int minutes,int duration=5){if(minutes<0||duration<=0)return 0;return minutes/duration;}\nint main(){std::cout<<sessions(12)<<\"\\n\";}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Check invalid ranges first.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Return early when duration<=0.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nGuard a divisor before dividing. A function's local value parameter is a copy.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Use integer division only on the valid path.\n\nThe reusable function protects its preconditions before doing arithmetic.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "references": {
+      "content_key": "63e97c02c4d1a5f32b42cb2d3bf567f556a38aa43bff0d3540ed57bc9e7fea4b",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Another name for the same object”?",
+          "answer": "Save the first value before replacing it.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement void swap_values(int& left, int& right) using a temporary integer. It must also work if both references name the same variable.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A reference aliases an existing object. An int& parameter lets a function modify its caller's integer without pointer syntax. A reference must be initialized and normally cannot be reseated to another target.\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Assign right to left, then restore the saved value into right.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• a reference parameter\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "A local int temporary is enough; no allocation is needed.\n\nAliasing the caller's values enables the swap, while a temporary preserves the original information.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "References don't extend every object's lifetime. Don't expose a dangling reference to a destroyed local.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nA local int temporary is enough; no allocation is needed.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "#include <iostream>\nvoid swap_values(int& left,int& right){int saved=left;left=right;right=saved;}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Aliasing the caller's values enables the swap, while a temporary preserves the original information.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\nvoid swap_values(int& left,int& right){int saved=left;left=right;right=saved;}\nint main(){int a=2,b=7;swap_values(a,b);std::cout<<a<<\" \"<<b<<\"\\n\";}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Save the first value before replacing it.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.\n\nRequired structure: a reference parameter",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Assign right to left, then restore the saved value into right.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nReferences don't extend every object's lifetime. Don't expose a dangling reference to a destroyed local.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "A local int temporary is enough; no allocation is needed.\n\nAliasing the caller's values enables the swap, while a temporary preserves the original information.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "const-interfaces": {
+      "content_key": "627b4dd44dd4a95e386ec3d70a0f631c922053dffdd11f3cae72eb48b482ece0",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Promise what a function won't change”?",
+          "answer": "Return a new composed string.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement std::string greeting(const std::string& name) returning Hello, NAME. Preserve the input string.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "const std::string& passes access without copying and prevents mutation through that parameter. A const member function makes a similar promise about its object.\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use + to join string fragments.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• a const reference parameter\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "The const reference prevents accidental edits to name.\n\nThe interface communicates read-only intent while returning an independently owned result.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't remove const just to silence an error: understand which operation is trying to mutate. A declaration isn't a definition.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nThe const reference prevents accidental edits to name.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "#include <iostream>\n#include <string>\nstd::string greeting(const std::string& name){return \"Hello, \"+name+\".\";}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The interface communicates read-only intent while returning an independently owned result.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\n#include <string>\nstd::string greeting(const std::string& name){return \"Hello, \"+name+\".\";}\nint main(){std::cout<<greeting(\"Luna\")<<\"\\n\";}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Return a new composed string.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.\n\nRequired structure: a const reference parameter",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use + to join string fragments.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDon't remove const just to silence an error: understand which operation is trying to mutate. A declaration isn't a definition.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "The const reference prevents accidental edits to name.\n\nThe interface communicates read-only intent while returning an independently owned result.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "modules": {
+      "content_key": "cebe020de8f695fc957a8e6acbf1b2ff579dbdceaafd6e6222dfe2f0d8ee0ccc",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Separate a contract from its implementation”?",
+          "answer": "The declaration already names the namespace.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Define planner::sessions(int minutes) in namespace planner. Return 0 for negative minutes and otherwise minutes/5. Keep the declaration above main.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "In a small C++17 project, a header declares public types/functions and a .cpp file defines them. Include your header in the caller and implementation. Compile all source files, for example g++ -std=c++17 main.cpp planner.cpp -o planner.\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Define int planner::sessions(int minutes) after main.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• the namespaced definition\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Guard the negative case, then return integer division.\n\nA stable named interface can be moved into a real header/source pair without changing its callers.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Including a header doesn't link its .cpp automatically. Duplicate non-inline definitions across headers cause linker problems.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nGuard the negative case, then return integer division.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "#include <iostream>\nnamespace planner{int sessions(int minutes);}\nint main(){std::cout<<planner::sessions(12)<<\"\\n\";}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "A stable named interface can be moved into a real header/source pair without changing its callers.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\nnamespace planner{int sessions(int minutes);}\nint main(){std::cout<<planner::sessions(12)<<\"\\n\";}\nint planner::sessions(int minutes){return minutes<0?0:minutes/5;}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "The declaration already names the namespace.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.\n\nRequired structure: the namespaced definition",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Define int planner::sessions(int minutes) after main.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nIncluding a header doesn't link its .cpp automatically. Duplicate non-inline definitions across headers cause linker problems.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Guard the negative case, then return integer division.\n\nA stable named interface can be moved into a real header/source pair without changing its callers.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "classes": {
+      "content_key": "f4cc24a47d04257da96201f5b99ca0af27c8ab98f62af9ac240d2fc4484bf1b4",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Keep a rule next to its data”?",
+          "answer": "Fields are private by default in a class.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement class Counter with private int value_=0, public void increment(), and int value() const. Each instance must have independent state.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A class groups state and behavior. private members hide implementation details; public methods form its interface. A class can protect an invariant, such as a score never becoming negative.\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Place the three callable methods after public:.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• a Counter class\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Initialize value_ to zero and mark the observer const.\n\nInstances own independent state and expose only the operations that preserve their intended behavior.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "A const accessor needs const after its parameter list. Don't leave fundamental-type fields uninitialized.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nInitialize value_ to zero and mark the observer const.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "#include <iostream>\nclass Counter{int value_=0;public:void increment(){++value_;}int value()const{return value_;}};"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Instances own independent state and expose only the operations that preserve their intended behavior.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\nclass Counter{int value_=0;public:void increment(){++value_;}int value()const{return value_;}};\nint main(){Counter c;c.increment();std::cout<<c.value()<<\"\\n\";}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Fields are private by default in a class.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.\n\nRequired structure: a Counter class",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Place the three callable methods after public:.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nA const accessor needs const after its parameter list. Don't leave fundamental-type fields uninitialized.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Initialize value_ to zero and mark the observer const.\n\nInstances own independent state and expose only the operations that preserve their intended behavior.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "constructors": {
+      "content_key": "2b2d1bafecb3d0abe0cc9aad8d81b8dc2d5f55e1823655a287628fe0988c007f",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Construct a valid object”?",
+          "answer": "Keep the stored minutes private.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement class StudyPlan with explicit constructor StudyPlan(int minutes), clamping negative minutes to zero, and int sessions() const returning complete five-minute sessions.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A constructor runs when an object is created. Its member-initializer list initializes fields before the body runs. explicit prevents surprising implicit conversions from a single argument.\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Use a member-initializer list to clamp the initial value.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• an explicit constructor\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "The const sessions accessor only needs integer division.\n\nConstruction establishes the invariant once, so every observer can rely on it.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "References returned by accessors are only valid while their owning object lives. Don't store an accessor's reference from a temporary.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nThe const sessions accessor only needs integer division.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "#include <iostream>\nclass StudyPlan{int minutes_;public:explicit StudyPlan(int minutes):minutes_(minutes<0?0:minutes){}int sessions()const{return minutes_/5;}};"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Construction establishes the invariant once, so every observer can rely on it.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\nclass StudyPlan{int minutes_;public:explicit StudyPlan(int minutes):minutes_(minutes<0?0:minutes){}int sessions()const{return minutes_/5;}};\nint main(){std::cout<<StudyPlan(12).sessions()<<\"\\n\";}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Keep the stored minutes private.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.\n\nRequired structure: an explicit constructor",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Use a member-initializer list to clamp the initial value.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nReferences returned by accessors are only valid while their owning object lives. Don't store an accessor's reference from a temporary.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "The const sessions accessor only needs integer division.\n\nConstruction establishes the invariant once, so every observer can rely on it.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "raii": {
+      "content_key": "87b6f2ad8e7c2d3ec347173ede2700bc6b49947d6d950e8bf143ccf2b0ce0cb7",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Let ownership follow scope”?",
+          "answer": "Use make_unique<int> instead of raw new.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement std::unique_ptr<int> make_score(int value). Return a make_unique-owned int clamped to at least zero. The caller must receive ownership.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "RAII ties a resource's lifetime to an object's lifetime. std::vector releases storage, std::ifstream closes its file, and std::unique_ptr deletes its owned object when destroyed.\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Choose the clamped value before or inside the allocation call.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• an automatically managed allocation\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return the unique_ptr; returning transfers ownership to the caller.\n\nOwnership is explicit and automatically cleaned up, including when a later operation throws.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Never manually delete the pointer owned by unique_ptr. Don't dereference an empty or moved-from owner.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn the unique_ptr; returning transfers ownership to the caller.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "#include <iostream>\n#include <memory>\nstd::unique_ptr<int> make_score(int value){return std::make_unique<int>(value<0?0:value);}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Ownership is explicit and automatically cleaned up, including when a later operation throws.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\n#include <memory>\nstd::unique_ptr<int> make_score(int value){return std::make_unique<int>(value<0?0:value);}\nint main(){auto score=make_score(7);if(score)std::cout<<*score<<\"\\n\";}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Use make_unique<int> instead of raw new.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.\n\nRequired structure: an automatically managed allocation",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Choose the clamped value before or inside the allocation call.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nNever manually delete the pointer owned by unique_ptr. Don't dereference an empty or moved-from owner.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return the unique_ptr; returning transfers ownership to the caller.\n\nOwnership is explicit and automatically cleaned up, including when a later operation throws.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "errors": {
+      "content_key": "5577571079351971a7c5fc0a5d9405c2389cdba20005e6f670a9dd1a07993668",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Handle an expected failure”?",
+          "answer": "Parse into a temporary value, not directly into out.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement bool parse_cents(const std::string& text, int& out). Accept exactly one integer from 1 to 1000000 with optional surrounding whitespace. Reject junk/overflow without modifying out.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "Some operations throw exceptions to report failure. Catch a specific exception at an appropriate boundary rather than hiding every problem. Stack unwinding destroys local RAII objects, which is another reason to prefer owning containers over manual resources.\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Try reading an extra non-whitespace character after the integer.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• a checked input parser\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Only assign out after conversion, full-consumption, and range checks succeed.\n\nThe function has a transactional input contract: failure never overwrites the caller's valid value.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't treat a parsed numeric prefix as complete valid input. Keep the original value unchanged on a failed parse.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nOnly assign out after conversion, full-consumption, and range checks succeed.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "#include <iostream>\n#include <sstream>\n#include <string>"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The function has a transactional input contract: failure never overwrites the caller's valid value.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\n#include <sstream>\n#include <string>\nbool parse_cents(const std::string& text,int& out){std::istringstream in(text);int value=0;char extra;if(!(in>>value)||(in>>extra)||value<1||value>1000000)return false;out=value;return true;}\nint main(){int n=0;if(parse_cents(\"250\",n))std::cout<<n<<\"\\n\";}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Parse into a temporary value, not directly into out.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.\n\nRequired structure: a checked input parser",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Try reading an extra non-whitespace character after the integer.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDon't treat a parsed numeric prefix as complete valid input. Keep the original value unchanged on a failed parse.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Only assign out after conversion, full-consumption, and range checks succeed.\n\nThe function has a transactional input contract: failure never overwrites the caller's valid value.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "optional-qt": {
+      "content_key": "65f9590a8833bbc535a8e4c362078baa18a40b11288e5c0241f90053340936d1",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Optional horizon: a Qt window”?",
+          "answer": "The first call's result becomes the second call's input.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement int apply_twice(const std::function<int(int)>& action,int value), applying the callback twice. No Qt installation is needed for this checkpoint.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "C++ standard containers don't create windows. Qt is an external GUI toolkit with widgets, layouts, signals, and slots. Your required capstone remains a console app, so Qt is optional.\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "A callable uses ordinary function-call syntax.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Return action(action(value)).\n\nYour logic works with different callables, the same abstraction that later connects model operations to a GUI.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Qt runtime libraries alone aren't development headers. Never capture a reference in a callback that outlives its target.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nReturn action(action(value)).",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "#include <iostream>\n#include <functional>\nint apply_twice(const std::function<int(int)>& action,int value){return action(action(value));}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Your logic works with different callables, the same abstraction that later connects model operations to a GUI.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\n#include <functional>\nint apply_twice(const std::function<int(int)>& action,int value){return action(action(value));}\nint main(){std::cout<<apply_twice([](int n){return n+1;},3)<<\"\\n\";}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "The first call's result becomes the second call's input.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "A callable uses ordinary function-call syntax.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nQt runtime libraries alone aren't development headers. Never capture a reference in a callback that outlives its target.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Return action(action(value)).\n\nYour logic works with different callables, the same abstraction that later connects model operations to a GUI.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "ledger-model": {
+      "content_key": "0f44406f769ef185215fb67097fd8ee3ff42209ca08a59f25819f209ae58300c",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Ledger · a protected model”?",
+          "answer": "Trim into a local string and reject invalid values before push_back.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement Ledger::add, total, and entries using the provided private vector. Add trims outer whitespace; rejects blank, internal newline/CR, titles over 60 bytes, cents outside 1–1000000, and a 21st expense. Return bool on addition. total returns the sum; entries returns a const reference.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "The ledger stores at most twenty expenses. Each expense has a title and an integer number of cents. Integer cents avoid pretending that binary floating-point exactly represents money.\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "The total is a simple loop over the private vector.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• the ledger class\n• validated insertion into the owned vector\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>\n#include <string>\n#include <vector>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Keep entries read-only by returning const std::vector<Expense>&.\n\nThe model owns its invariants, exact integer total, and storage lifetime independently of any interface.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Guard an all-whitespace string before using its positions. Validate before appending so rejection leaves the model unchanged.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nKeep entries read-only by returning const std::vector<Expense>&.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "#include <iostream>\n#include <string>\n#include <vector>\nstruct Expense{std::string title;int cents;};\nclass Ledger{std::vector<Expense> rows_;public:\n bool add(std::string title,int cents){auto a=title.find_first_not_of(\" \\t\\r\\n\");if(a==std::string::npos)return false;auto b=title.find_last_not_of(\" \\t\\r\\n\");title=title.substr(a,b-a+1);if(title.size()>60||title.find_first_of(\"\\r\\n\")!=std::string::npos||cents<1||cents>1000000||rows_.size()>=20)return false;rows_.push_back({title,cents});return true;}\n int total()const{int sum=0;for(const auto& row:rows_)sum+=row.cents;return sum;}"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The model owns its invariants, exact integer total, and storage lifetime independently of any interface.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\n#include <string>\n#include <vector>\nstruct Expense{std::string title;int cents;};\nclass Ledger{std::vector<Expense> rows_;public:\n bool add(std::string title,int cents){auto a=title.find_first_not_of(\" \\t\\r\\n\");if(a==std::string::npos)return false;auto b=title.find_last_not_of(\" \\t\\r\\n\");title=title.substr(a,b-a+1);if(title.size()>60||title.find_first_of(\"\\r\\n\")!=std::string::npos||cents<1||cents>1000000||rows_.size()>=20)return false;rows_.push_back({title,cents});return true;}\n int total()const{int sum=0;for(const auto& row:rows_)sum+=row.cents;return sum;}\n const std::vector<Expense>& entries()const{return rows_;}\n};\nint main(){Ledger book;book.add(\"Tea\",250);std::cout<<book.total()<<\"\\n\";}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Trim into a local string and reject invalid values before push_back.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.\n\nRequired structure: the ledger class; validated insertion into the owned vector",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "The total is a simple loop over the private vector.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nGuard an all-whitespace string before using its positions. Validate before appending so rejection leaves the model unchanged.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Keep entries read-only by returning const std::vector<Expense>&.\n\nThe model owns its invariants, exact integer total, and storage lifetime independently of any interface.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "ledger-commands": {
+      "content_key": "f623a6ac5a6c382ac4c346f430148644909932efceb70c2f95a9c9dd22368928",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Ledger · useful console commands”?",
+          "answer": "Use exact equality for TOTAL and a string stream for parameterized commands.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Implement command(Ledger&, const std::string&). TOTAL returns Total cents: N. ADD cents title calls add and returns Added. or Invalid expense. REMOVE n calls remove and returns Removed. or Invalid number. Reject trailing junk after REMOVE. Other commands return Unknown command.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "A terminal interface converts commands into calls on the model. Keep parsing separate from storage rules. A failed parse must not accidentally add or remove a record.\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Only mutate after parsing succeeds.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\n\nRequired structure:\n• command parsing\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>\n#include <sstream>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "For REMOVE, parse a signed temporary, reject trailing data and non-positive values, then call the model.\n\nThe interface translates text into validated operations without duplicating the model's rules.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't erase end() or subtract one from an unchecked unsigned zero. Reject trailing junk in numeric commands.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nFor REMOVE, parse a signed temporary, reject trailing data and non-positive values, then call the model.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "#include <iostream>\n#include <sstream>\n#include <string>\n#include <vector>\nstruct Expense{std::string title;int cents;};\nclass Ledger{std::vector<Expense> rows_;public:bool add(std::string title,int cents){auto a=title.find_first_not_of(\" \\t\\r\\n\");if(a==std::string::npos)return false;auto b=title.find_last_not_of(\" \\t\\r\\n\");title=title.substr(a,b-a+1);if(title.size()>60||title.find_first_of(\"\\r\\n\")!=std::string::npos||cents<1||cents>1000000||rows_.size()>=20)return false;rows_.push_back({title,cents});return true;}bool remove(std::size_t n){if(n==0||n>rows_.size())return false;rows_.erase(rows_.begin()+static_cast<std::ptrdiff_t>(n-1));return true;}int total()const{int sum=0;for(const auto& r:rows_)sum+=r.cents;return sum;}const std::vector<Expense>& entries()const{return rows_;}};"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "The interface translates text into validated operations without duplicating the model's rules.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\n#include <sstream>\n#include <string>\n#include <vector>\nstruct Expense{std::string title;int cents;};\nclass Ledger{std::vector<Expense> rows_;public:bool add(std::string title,int cents){auto a=title.find_first_not_of(\" \\t\\r\\n\");if(a==std::string::npos)return false;auto b=title.find_last_not_of(\" \\t\\r\\n\");title=title.substr(a,b-a+1);if(title.size()>60||title.find_first_of(\"\\r\\n\")!=std::string::npos||cents<1||cents>1000000||rows_.size()>=20)return false;rows_.push_back({title,cents});return true;}bool remove(std::size_t n){if(n==0||n>rows_.size())return false;rows_.erase(rows_.begin()+static_cast<std::ptrdiff_t>(n-1));return true;}int total()const{int sum=0;for(const auto& r:rows_)sum+=r.cents;return sum;}const std::vector<Expense>& entries()const{return rows_;}};\nstd::string command(Ledger& book,const std::string& line){if(line==\"TOTAL\")return \"Total cents: \"+std::to_string(book.total());std::istringstream in(line);std::string cmd;in>>cmd;if(cmd==\"ADD\"){int cents=0;std::string title;if(!(in>>cents)||!std::getline(in>>std::ws,title))return \"Invalid expense.\";return book.add(title,cents)?\"Added.\":\"Invalid expense.\";}if(cmd==\"REMOVE\"){long long n=0;char extra;if(!(in>>n)||(in>>extra)||n<1||n>20)return \"Invalid number.\";return book.remove(static_cast<std::size_t>(n))?\"Removed.\":\"Invalid number.\";}return \"Unknown command.\";}\nint main(){Ledger book;std::cout<<command(book,\"ADD 250 Tea\")<<\"\\n\"<<command(book,\"TOTAL\")<<\"\\n\";}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Use exact equality for TOTAL and a string stream for parameterized commands.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.\n\nRequired structure: command parsing",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Only mutate after parsing succeeds.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nDon't erase end() or subtract one from an unchecked unsigned zero. Reject trailing junk in numeric commands.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "For REMOVE, parse a signed temporary, reject trailing data and non-positive values, then call the model.\n\nThe interface translates text into validated operations without duplicating the model's rules.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    },
+    "moon-ledger": {
+      "content_key": "cdf94a294eadd279059ebb5624ba8f7e1ca6ff27c6563975dc71bdbd4691cedd",
+      "questions": [
+        {
+          "question": "1. A tiny nudge for “Moon Ledger · remember tomorrow”?",
+          "answer": "Save through a temporary stream and check its state after close.",
+          "reaction": "A tiny nudge, not the answer. You can do one small thing first.",
+          "code": ""
+        },
+        {
+          "question": "2. What exactly am I trying to make?",
+          "answer": "Finish the supplied app's save and load helpers. Save the MOON_LEDGER_V1 header, count, and quoted records to path.tmp, check close, then rename. Load into a staged Ledger, reject bad headers/counts/rows/trailing data, and assign to book only on success. Keep the provided complete console interface. Both helpers return bool and failed LOAD preserves work.",
+          "reaction": "Good question. Let's make the finish line clear before writing more.",
+          "code": ""
+        },
+        {
+          "question": "3. Which idea from the lesson should I use?",
+          "answer": "The final app adds LIST, SAVE, LOAD, and QUIT. Standard file streams close automatically, but you still check writes and close before declaring success. Save to a neighboring temporary file, then rename it; on systems that refuse replacing an existing target, report failure instead of deleting the old save.\n\nTrack object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.",
+          "reaction": "That is the connection: the lesson's idea becomes your next action.",
+          "code": ""
+        },
+        {
+          "question": "4. How should I begin?",
+          "answer": "Load every record into a fresh Ledger, using add to apply the model rules.",
+          "reaction": "Start with this one decision. You don't need the entire program in your head.",
+          "code": ""
+        },
+        {
+          "question": "5. How can I tell whether my approach is right?",
+          "answer": "Check 1 calls your functions and verifies their behavior; printing a sample is not enough.\nCheck 2: input 'ADD 250 Tea\\nADD 1200 Book\\nTOTAL\\nSAVE\\nREMOVE 1\\nLOAD\\nLIST\\nQUIT\\n'; expected output 'Moon Ledger ready.\\nAdded.\\nAdded.\\nTotal cents: 1450\\nSaved.\\nRemoved.\\nLoaded.\\n1. Tea: 250\\n2. Book: 1200\\nGood night.\\n'.\n\nRequired structure:\n• quoted text serialization\n• transactional load commit\n\nTrace one case by hand before trying the boundary cases.",
+          "reaction": "Predict, run, compare. Those three steps make a useful compass.",
+          "code": ""
+        },
+        {
+          "question": "6. Can you show the first part of the worked approach?",
+          "answer": "This is the opening portion of the reference approach, not a complete submission. Read each line and connect it to the task. For a very short exercise this may already be one complete statement.",
+          "reaction": "Now we are making the plan concrete, a line at a time.",
+          "code": "#include <iostream>\n#include <string>\n#include <vector>\n#include <sstream>"
+        },
+        {
+          "question": "7. What should happen next?",
+          "answer": "Check the version/count, reject trailing data, then assign book=staged only after complete validation.\n\nYour console application combines STL ownership, classes, parsing, and recoverable persistence. Its model is ready for an optional future Qt interface.",
+          "reaction": "You're connecting the pieces. Say what changes after each step.",
+          "code": ""
+        },
+        {
+          "question": "8. What mistake should I watch out for?",
+          "answer": "Don't replace the live model after only the first valid file row. Reject truncated or extra records before committing.",
+          "reaction": "A mistake is information, not a verdict. Check this part deliberately.",
+          "code": ""
+        },
+        {
+          "question": "9. Can we put most of the approach together?",
+          "answer": "This longer reference excerpt is still incomplete. Work out the remaining part and test the contract.\n\nCheck the version/count, reject trailing data, then assign book=staged only after complete validation.",
+          "reaction": "Nearly there. Explain the missing step to yourself before looking at the last answer.",
+          "code": "#include <iostream>\n#include <string>\n#include <vector>\n#include <sstream>\n#include <fstream>\n#include <iomanip>\n#include <cstdio>\nstruct Expense{std::string title;int cents;};\nclass Ledger{std::vector<Expense> rows_;public:bool add(std::string title,int cents){auto a=title.find_first_not_of(\" \\t\\r\\n\");if(a==std::string::npos)return false;auto b=title.find_last_not_of(\" \\t\\r\\n\");title=title.substr(a,b-a+1);if(title.size()>60||title.find_first_of(\"\\r\\n\")!=std::string::npos||cents<1||cents>1000000||rows_.size()>=20)return false;rows_.push_back({title,cents});return true;}bool remove(std::size_t n){if(n==0||n>rows_.size())return false;rows_.erase(rows_.begin()+static_cast<std::ptrdiff_t>(n-1));return true;}int total()const{int sum=0;for(const auto& r:rows_)sum+=r.cents;return sum;}const std::vector<Expense>& entries()const{return rows_;}};"
+        },
+        {
+          "question": "10. Walk me through the full worked answer.",
+          "answer": "Your console application combines STL ownership, classes, parsing, and recoverable persistence. Its model is ready for an optional future Qt interface.\n\nThis is one reference solution, not the only valid way to solve the task. When you finish, I will hide the guide and give you a fresh starter for Make Sure You Got It.",
+          "reaction": "We built it together. Next, you get to prove you can build it yourself.",
+          "code": "#include <iostream>\n#include <string>\n#include <vector>\n#include <sstream>\n#include <fstream>\n#include <iomanip>\n#include <cstdio>\nstruct Expense{std::string title;int cents;};\nclass Ledger{std::vector<Expense> rows_;public:bool add(std::string title,int cents){auto a=title.find_first_not_of(\" \\t\\r\\n\");if(a==std::string::npos)return false;auto b=title.find_last_not_of(\" \\t\\r\\n\");title=title.substr(a,b-a+1);if(title.size()>60||title.find_first_of(\"\\r\\n\")!=std::string::npos||cents<1||cents>1000000||rows_.size()>=20)return false;rows_.push_back({title,cents});return true;}bool remove(std::size_t n){if(n==0||n>rows_.size())return false;rows_.erase(rows_.begin()+static_cast<std::ptrdiff_t>(n-1));return true;}int total()const{int sum=0;for(const auto& r:rows_)sum+=r.cents;return sum;}const std::vector<Expense>& entries()const{return rows_;}};\nbool save(const Ledger& book,const std::string& path){std::string temp=path+\".tmp\";std::ofstream file(temp);if(!file)return false;file<<\"MOON_LEDGER_V1\\n\"<<book.entries().size()<<'\\n';for(const auto& row:book.entries())file<<row.cents<<' '<<std::quoted(row.title)<<'\\n';file.close();if(!file){std::remove(temp.c_str());return false;}if(std::rename(temp.c_str(),path.c_str())!=0){std::remove(temp.c_str());return false;}return true;}\nbool load(Ledger& book,const std::string& path){std::ifstream file(path);std::string header;if(!std::getline(file,header)||header!=\"MOON_LEDGER_V1\")return false;int count=0;if(!(file>>count)||count<0||count>20)return false;Ledger staged;for(int i=0;i<count;++i){int cents=0;std::string title;if(!(file>>cents>>std::quoted(title))||!staged.add(title,cents))return false;}file>>std::ws;if(!file.eof()||file.bad())return false;book=staged;return true;}\nstd::string command(Ledger& book,const std::string& line,const std::string& path=\"ledger.txt\"){if(line==\"TOTAL\")return \"Total cents: \"+std::to_string(book.total());if(line==\"SAVE\")return save(book,path)?\"Saved.\":\"Couldn't save yet.\";if(line==\"LOAD\")return load(book,path)?\"Loaded.\":\"Couldn't load; your ledger is unchanged.\";if(line==\"LIST\"){if(book.entries().empty())return \"Your ledger is quiet.\";std::ostringstream out;for(std::size_t i=0;i<book.entries().size();++i){if(i)out<<'\\n';out<<i+1<<\". \"<<book.entries()[i].title<<\": \"<<book.entries()[i].cents;}return out.str();}std::istringstream in(line);std::string cmd;in>>cmd;if(cmd==\"ADD\"){int cents=0;std::string title;if(!(in>>cents)||!std::getline(in>>std::ws,title))return \"Invalid expense.\";return book.add(title,cents)?\"Added.\":\"Invalid expense.\";}if(cmd==\"REMOVE\"){long long n=0;char extra;if(!(in>>n)||(in>>extra)||n<1||n>20)return \"Invalid number.\";return book.remove(static_cast<std::size_t>(n))?\"Removed.\":\"Invalid number.\";}return \"Unknown command.\";}\nint main(int argc,char** argv){Ledger book;std::string line,path=argc>1?argv[1]:\"ledger.txt\";std::cout<<\"Moon Ledger ready.\\n\";while(std::getline(std::cin,line)){if(line==\"QUIT\"){std::cout<<\"Good night.\\n\";break;}if(!line.empty())std::cout<<(line.size()>200?\"Command too long.\":command(book,line,path))<<\"\\n\";}}\n"
+        }
+      ],
+      "check_hints": [
+        {
+          "answer": "Save through a temporary stream and check its state after close.",
+          "reaction": "One small nudge. Try an idea before opening another hint."
+        },
+        {
+          "answer": "Track object lifetimes, values and references. Preserve the requested interface and avoid assuming an unchecked index is valid.\n\nRequired structure: quoted text serialization; transactional load commit",
+          "reaction": "Keep the contract in view. This is the shape your solution needs."
+        },
+        {
+          "answer": "Load every record into a fresh Ledger, using add to apply the model rules.",
+          "reaction": "Here is a more concrete approach. Trace one change at a time."
+        },
+        {
+          "answer": "Your functions are called directly: make their returned values and state match the task, not just a printed example.\n\nFor input 'ADD 250 Tea\\nADD 1200 Book\\nTOTAL\\nSAVE\\nREMOVE 1\\nLOAD\\nLIST\\nQUIT\\n', the required output is 'Moon Ledger ready.\\nAdded.\\nAdded.\\nTotal cents: 1450\\nSaved.\\nRemoved.\\nLoaded.\\n1. Tea: 250\\n2. Book: 1200\\nGood night.\\n'.\n\nDon't replace the live model after only the first valid file row. Reject truncated or extra records before committing.",
+          "reaction": "Check this example and this common trap before your next attempt."
+        },
+        {
+          "answer": "Check the version/count, reject trailing data, then assign book=staged only after complete validation.\n\nYour console application combines STL ownership, classes, parsing, and recoverable persistence. Its model is ready for an optional future Qt interface.",
+          "reaction": "This is my most direct hint. Put the pieces together yourself; I won't open the worked solution here."
+        }
+      ]
+    }
+  }
+}

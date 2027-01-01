@@ -38,6 +38,11 @@ https://github.com/google/fonts/tree/main/ofl/googlesanscode.
 - tinycss2: BSD 3-Clause; webencodings: BSD. Package metadata and notices are
   preserved in the runtime. Sources: https://github.com/Kozea/tinycss2 and
   https://github.com/gsnedders/python-webencodings.
+- miniaudio 1.73 (Python bindings, miniaudio and stb_vorbis): MIT.
+  Full notice: `assets/licenses/miniaudio-MIT.txt`.
+  Source: https://github.com/irmen/pyminiaudio.
+  CFFI and pycparser dependency notices are preserved in installed package metadata.
+  Only local playback/decoding is used, not capture or network streaming.
 - AppImage runtime / appimagetool: respective upstream licenses embedded in the
   distributed tools. Sources: https://github.com/AppImage/type2-runtime and
   https://github.com/AppImage/appimagetool.
@@ -52,3 +57,10 @@ chip badge) come from Devicon v2.17.0
 (https://github.com/devicons/devicon), distributed under the MIT license.
 The complete license is included in `assets/languages/LICENSE`. Language names
 and logos belong to their respective owners; no endorsement is implied.
+
+## Original audio
+
+`assets/music/quiet-orbit.ogg` is an original synthesized ambient composition;
+`assets/sounds/` contains original non-musical UI effects. Neither uses sampled
+recordings or transcriptions of existing music. Reproduction scripts live in
+`packaging/author_ambient_music.py` and `packaging/author_ui_sounds.py`.

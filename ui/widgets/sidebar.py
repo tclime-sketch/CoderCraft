@@ -1,23 +1,53 @@
-from PySide6.QtCore import Signal, Qt, QRectF
+from PySide6.QtCore import Signal, Qt, QRectF, Property, QPropertyAnimation, QEasingCurve
 from PySide6.QtGui import QPainter, QColor, QPen, QPainterPath, QIcon
-from PySide6.QtWidgets import QWidget, QHBoxLayout, QPushButton
+from PySide6.QtWidgets import QWidget, QHBoxLayout, QPushButton, QApplication
 from strings import tr
 from config import ACCENT, MUTED, ACCENT_CONTAINER, BORDER, SURFACE_HIGH, ASSETS
-from ui.theme import label
+from ui.theme import label, eyebrow
 from ui.widgets.card import Card
+from ui.appearance import color, set_style
 
 
 class NavIcon(QWidget):
     def __init__(self, kind, parent=None):
         super().__init__(parent)
         self.kind, self.active = kind, False
+        self._selection = 0.0
+        self.selection_animation = QPropertyAnimation(self, b"selection", self)
+        self.selection_animation.setDuration(300)
+        self.selection_animation.setEasingCurve(QEasingCurve.Type.OutCubic)
         self.setFixedSize(24, 24)
         self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+
+    def get_selection(self):
+        return self._selection
+
+    def set_selection(self, value):
+        self._selection = value
+        self.update()
+
+    selection = Property(float, get_selection, set_selection)
+
+    def select(self, active):
+        if self.active == active:
+            return
+        self.active = active
+        self.selection_animation.stop()
+        if QApplication.instance().property("reducedMotion"):
+            self.set_selection(float(active))
+            return
+        self.selection_animation.setStartValue(self._selection)
+        self.selection_animation.setEndValue(float(active))
+        self.selection_animation.start()
 
     def paintEvent(self, event):
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        p.setPen(QPen(QColor(ACCENT if self.active else MUTED), 1.5, Qt.PenStyle.SolidLine,
+        base, selected = QColor(color(MUTED)), QColor(color(ACCENT))
+        tint = QColor.fromRgbF(
+            *[a + (b-a)*self._selection for a, b in zip(base.getRgbF()[:3], selected.getRgbF()[:3])])
+        p.translate(0, -self._selection * 1.5)
+        p.setPen(QPen(tint, 1.5 + .25*self._selection, Qt.PenStyle.SolidLine,
                       Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin))
         p.setBrush(Qt.BrushStyle.NoBrush)
         if self.kind == "home":
@@ -46,7 +76,7 @@ class Sidebar(Card):
 
     def __init__(self, parent=None):
         super().__init__(parent, padding=14)
-        self.setFixedWidth(184)
+        self.setFixedWidth(202)
         brand = QHBoxLayout()
         brand.setSpacing(6)
         logo = label("", 12)
@@ -61,12 +91,14 @@ class Sidebar(Card):
         subtitle = label(tr("tagline"), 11, MUTED, wrap=True)
         subtitle.setContentsMargins(12, 0, 6, 16)
         self.box.addWidget(subtitle)
+        self.box.addWidget(eyebrow(tr("nav_workspace")))
         self.buttons, self.icons = {}, {}
         for key in ("home", "learn", "projects", "progress", "about"):
             button = QPushButton()
             button.setFixedHeight(49)
             button.setCursor(Qt.CursorShape.PointingHandCursor)
             button.setAccessibleName(tr(key))
+            button.setToolTip(tr(key) + f" · Alt+{len(self.buttons)+1}")
             layout = QHBoxLayout(button)
             layout.setContentsMargins(16, 0, 12, 0)
             icon = NavIcon(key)
@@ -83,15 +115,15 @@ class Sidebar(Card):
         footer.box.addWidget(label(tr("tip_title"), 8, ACCENT, 600, wrap=True))
         footer.box.addWidget(label(tr("tip_body"), 12, MUTED, wrap=True))
         self.box.addWidget(footer)
+        self.box.addWidget(label(tr("nav_shortcut"), 10, MUTED, wrap=True))
         self.box.addWidget(label(tr("offline"), 8, MUTED, 500), alignment=Qt.AlignmentFlag.AlignCenter)
 
     def select(self, key):
         for name, (button, text) in self.buttons.items():
             active = name == key
-            self.icons[name].active = active
-            self.icons[name].update()
-            text.setStyleSheet(f"color: {ACCENT if active else MUTED}; background: transparent;")
-            button.setStyleSheet(
+            self.icons[name].select(active)
+            set_style(text, f"color: {ACCENT if active else MUTED}; background: transparent;")
+            set_style(button,
                 "QPushButton { background: " + (ACCENT_CONTAINER if active else "transparent") +
                 "; border: 1px solid " + (BORDER if active else "transparent") +
                 "; border-radius: 19px; padding: 0; }"

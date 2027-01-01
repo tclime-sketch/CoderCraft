@@ -58,6 +58,7 @@ class CheckResult:
     expected: str | None = None
     diff: str = ""
     guidance: list[str] = field(default_factory=list)
+    test_index: int | None = None
 
     @property
     def passed(self) -> bool:
